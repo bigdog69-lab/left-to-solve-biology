@@ -1,0 +1,154 @@
+PASS 10 to 11 83 modules, 255 packets, 254 links, 4080 scalar residuals
+Scalar near steps [78, 142] peak budget ppm up 984289 ebh window 220
+source 10 PASS 4080 Jacobian residuals on 255 steps, 39 near the removable point
+Reference voltage crosses 10 mV on step(s) [78, 142]
+row 0 max digit ratio <= 45613 /10^6 at step 208 max fraction of Jacobian tolerance <= 125 /10^6 at step 208
+row 1 max digit ratio <= 670043 /10^6 at step 167 max fraction of Jacobian tolerance <= 125 /10^6 at step 226
+row 2 max digit ratio <= 821978 /10^6 at step 140 max fraction of Jacobian tolerance <= 132 /10^6 at step 101
+row 3 max digit ratio <= 376911 /10^6 at step 195 max fraction of Jacobian tolerance <= 125 /10^6 at step 195
+PASS four signed coefficient mutations rejected
+PASS 255 transports, 4080 matrix residuals, largest times 10^36 33199544434993370380931042
+PASS direct ppm up [160969, 307713, 53647] signed ppm up [42640, 297491, 12202] clock fs up 1808
+PASS six negative controls for F, evaluation, tube, wrap, voltage and projection
+PASS seven mutations rejected (link, wrong target, velocity, three caps, clock)
+PASS three mutations rejected (phase, launch tilt, signed width)
+PASS 5414 smaller positive degrees rejected, including 254 one-degree cuts {'coefficient': 5155, 'u': 211, 'eam': 33, 'ebh': 14, 'm': 1}
+PASS 11 to 12 83 modules, 254 packets, 253 links, 4064 scalar residuals
+Scalar near steps [78, 141] peak budget ppm up 993130 ebh window 184
+source 11 PASS 4064 Jacobian residuals on 254 steps, 39 near the removable point
+Reference voltage crosses 10 mV on step(s) [78, 141]
+row 0 max digit ratio <= 45995 /10^6 at step 252 max fraction of Jacobian tolerance <= 125 /10^6 at step 252
+row 1 max digit ratio <= 647040 /10^6 at step 196 max fraction of Jacobian tolerance <= 125 /10^6 at step 132
+row 2 max digit ratio <= 809307 /10^6 at step 71 max fraction of Jacobian tolerance <= 125 /10^6 at step 5
+row 3 max digit ratio <= 377563 /10^6 at step 194 max fraction of Jacobian tolerance <= 126 /10^6 at step 94
+PASS four signed coefficient mutations rejected
+PASS 254 transports, 4064 matrix residuals, largest times 10^36 33186552075888139975825820
+PASS direct ppm up [155332, 299814, 51721] signed ppm up [42545, 290058, 12198] clock fs up 1755
+PASS six negative controls for F, evaluation, tube, wrap, voltage and projection
+PASS seven mutations rejected (link, wrong target, velocity, three caps, clock)
+PASS three mutations rejected (phase, launch tilt, signed width)
+PASS 5390 smaller positive degrees rejected, including 253 one-degree cuts {'coefficient': 5134, 'u': 209, 'eam': 33, 'ebh': 13, 'm': 1}
+PASS 12 to 13 83 modules, 254 packets, 253 links, 4064 scalar residuals
+Scalar near steps [78, 141] peak budget ppm up 973006 u window 65
+source 12 PASS 4064 Jacobian residuals on 254 steps, 39 near the removable point
+Reference voltage crosses 10 mV on step(s) [78, 141]
+row 0 max digit ratio <= 45764 /10^6 at step 251 max fraction of Jacobian tolerance <= 125 /10^6 at step 89
+row 1 max digit ratio <= 636644 /10^6 at step 196 max fraction of Jacobian tolerance <= 124 /10^6 at step 79
+row 2 max digit ratio <= 820675 /10^6 at step 71 max fraction of Jacobian tolerance <= 164 /10^6 at step 137
+row 3 max digit ratio <= 373906 /10^6 at step 194 max fraction of Jacobian tolerance <= 125 /10^6 at step 141
+PASS four signed coefficient mutations rejected
+PASS 254 transports, 4064 matrix residuals, largest times 10^36 33183227731972814832739793
+PASS direct ppm up [153826, 297660, 51207] signed ppm up [42527, 288030, 12197] clock fs up 1740
+PASS six negative controls for F, evaluation, tube, wrap, voltage and projection
+PASS seven mutations rejected (link, wrong target, velocity, three caps, clock)
+PASS three mutations rejected (phase, launch tilt, signed width)
+PASS 5389 smaller positive degrees rejected, including 253 one-degree cuts {'coefficient': 5133, 'u': 213, 'eam': 26, 'ebh': 16, 'm': 1}
+PASS 13 to 14 83 modules, 254 packets, 253 links, 4064 scalar residuals
+Scalar near steps [78, 141] peak budget ppm up 982715 u window 65
+source 13 PASS 4064 Jacobian residuals on 254 steps, 39 near the removable point
+Reference voltage crosses 10 mV on step(s) [78, 141]
+row 0 max digit ratio <= 45706 /10^6 at step 251 max fraction of Jacobian tolerance <= 125 /10^6 at step 125
+row 1 max digit ratio <= 633732 /10^6 at step 196 max fraction of Jacobian tolerance <= 124 /10^6 at step 79
+row 2 max digit ratio <= 823921 /10^6 at step 71 max fraction of Jacobian tolerance <= 149 /10^6 at step 137
+row 3 max digit ratio <= 380243 /10^6 at step 192 max fraction of Jacobian tolerance <= 125 /10^6 at step 192
+PASS four signed coefficient mutations rejected
+PASS 254 transports, 4064 matrix residuals, largest times 10^36 33182159136912250808941264
+PASS direct ppm up [153404, 297054, 51062] signed ppm up [42523, 287460, 12197] clock fs up 1736
+PASS six negative controls for F, evaluation, tube, wrap, voltage and projection
+PASS seven mutations rejected (link, wrong target, velocity, three caps, clock)
+PASS three mutations rejected (phase, launch tilt, signed width)
+PASS 5389 smaller positive degrees rejected, including 253 one-degree cuts {'coefficient': 5134, 'u': 212, 'eam': 25, 'ebh': 17, 'm': 1}
+PASS 14 to 15 83 modules, 254 packets, 253 links, 4064 scalar residuals
+Scalar near steps [78, 141] peak budget ppm up 985482 u window 65
+source 14 PASS 4064 Jacobian residuals on 254 steps, 39 near the removable point
+Reference voltage crosses 10 mV on step(s) [78, 141]
+row 0 max digit ratio <= 45690 /10^6 at step 251 max fraction of Jacobian tolerance <= 125 /10^6 at step 125
+row 1 max digit ratio <= 632909 /10^6 at step 196 max fraction of Jacobian tolerance <= 124 /10^6 at step 79
+row 2 max digit ratio <= 824844 /10^6 at step 71 max fraction of Jacobian tolerance <= 145 /10^6 at step 137
+row 3 max digit ratio <= 379997 /10^6 at step 192 max fraction of Jacobian tolerance <= 125 /10^6 at step 192
+PASS four signed coefficient mutations rejected
+PASS 254 transports, 4064 matrix residuals, largest times 10^36 33181987117794768806940051
+PASS direct ppm up [153285, 296883, 51021] signed ppm up [42523, 287299, 12197] clock fs up 1735
+PASS six negative controls for F, evaluation, tube, wrap, voltage and projection
+PASS seven mutations rejected (link, wrong target, velocity, three caps, clock)
+PASS three mutations rejected (phase, launch tilt, signed width)
+PASS 5389 smaller positive degrees rejected, including 253 one-degree cuts {'coefficient': 5133, 'u': 213, 'eam': 25, 'ebh': 17, 'm': 1}
+PASS 15 to 16 83 modules, 254 packets, 253 links, 4064 scalar residuals
+Scalar near steps [78, 141] peak budget ppm up 986269 u window 65
+source 15 PASS 4064 Jacobian residuals on 254 steps, 39 near the removable point
+Reference voltage crosses 10 mV on step(s) [78, 141]
+row 0 max digit ratio <= 45685 /10^6 at step 251 max fraction of Jacobian tolerance <= 125 /10^6 at step 125
+row 1 max digit ratio <= 632675 /10^6 at step 196 max fraction of Jacobian tolerance <= 124 /10^6 at step 79
+row 2 max digit ratio <= 825106 /10^6 at step 71 max fraction of Jacobian tolerance <= 144 /10^6 at step 137
+row 3 max digit ratio <= 380628 /10^6 at step 193 max fraction of Jacobian tolerance <= 125 /10^6 at step 193
+PASS four signed coefficient mutations rejected
+PASS 254 transports, 4064 matrix residuals, largest times 10^36 33181637402189747624602879
+PASS direct ppm up [153251, 296835, 51010] signed ppm up [42522, 287253, 12197] clock fs up 1735
+PASS six negative controls for F, evaluation, tube, wrap, voltage and projection
+PASS seven mutations rejected (link, wrong target, velocity, three caps, clock)
+PASS three mutations rejected (phase, launch tilt, signed width)
+PASS 5389 smaller positive degrees rejected, including 253 one-degree cuts {'coefficient': 5133, 'u': 213, 'eam': 25, 'ebh': 17, 'm': 1}
+PASS 16 to 17 83 modules, 254 packets, 253 links, 4064 scalar residuals
+Scalar near steps [78, 141] peak budget ppm up 986492 u window 65
+source 16 PASS 4064 Jacobian residuals on 254 steps, 39 near the removable point
+Reference voltage crosses 10 mV on step(s) [78, 141]
+row 0 max digit ratio <= 45684 /10^6 at step 251 max fraction of Jacobian tolerance <= 125 /10^6 at step 125
+row 1 max digit ratio <= 632609 /10^6 at step 196 max fraction of Jacobian tolerance <= 124 /10^6 at step 79
+row 2 max digit ratio <= 825180 /10^6 at step 71 max fraction of Jacobian tolerance <= 144 /10^6 at step 137
+row 3 max digit ratio <= 380605 /10^6 at step 193 max fraction of Jacobian tolerance <= 125 /10^6 at step 193
+PASS four signed coefficient mutations rejected
+PASS 254 transports, 4064 matrix residuals, largest times 10^36 33181394563438390461304012
+PASS direct ppm up [153240, 296821, 51007] signed ppm up [42521, 287240, 12197] clock fs up 1735
+PASS six negative controls for F, evaluation, tube, wrap, voltage and projection
+PASS seven mutations rejected (link, wrong target, velocity, three caps, clock)
+PASS three mutations rejected (phase, launch tilt, signed width)
+PASS 5389 smaller positive degrees rejected, including 253 one-degree cuts {'coefficient': 5133, 'u': 213, 'eam': 25, 'ebh': 17, 'm': 1}
+PASS 17 to 18 83 modules, 254 packets, 253 links, 4064 scalar residuals
+Scalar near steps [78, 141] peak budget ppm up 986555 u window 65
+source 17 PASS 4064 Jacobian residuals on 254 steps, 39 near the removable point
+Reference voltage crosses 10 mV on step(s) [78, 141]
+row 0 max digit ratio <= 45683 /10^6 at step 251 max fraction of Jacobian tolerance <= 125 /10^6 at step 125
+row 1 max digit ratio <= 632591 /10^6 at step 196 max fraction of Jacobian tolerance <= 124 /10^6 at step 79
+row 2 max digit ratio <= 825201 /10^6 at step 71 max fraction of Jacobian tolerance <= 143 /10^6 at step 137
+row 3 max digit ratio <= 380599 /10^6 at step 193 max fraction of Jacobian tolerance <= 125 /10^6 at step 193
+PASS four signed coefficient mutations rejected
+PASS 254 transports, 4064 matrix residuals, largest times 10^36 33181139089910807665900667
+PASS direct ppm up [153239, 296817, 51006] signed ppm up [42522, 287237, 12197] clock fs up 1735
+PASS six negative controls for F, evaluation, tube, wrap, voltage and projection
+PASS seven mutations rejected (link, wrong target, velocity, three caps, clock)
+PASS three mutations rejected (phase, launch tilt, signed width)
+PASS 5389 smaller positive degrees rejected, including 253 one-degree cuts {'coefficient': 5133, 'u': 213, 'eam': 25, 'ebh': 17, 'm': 1}
+PASS 18 to 19 83 modules, 254 packets, 253 links, 4064 scalar residuals
+Scalar near steps [78, 141] peak budget ppm up 986573 u window 65
+source 18 PASS 4064 Jacobian residuals on 254 steps, 39 near the removable point
+Reference voltage crosses 10 mV on step(s) [78, 141]
+row 0 max digit ratio <= 45683 /10^6 at step 251 max fraction of Jacobian tolerance <= 125 /10^6 at step 125
+row 1 max digit ratio <= 632585 /10^6 at step 196 max fraction of Jacobian tolerance <= 124 /10^6 at step 79
+row 2 max digit ratio <= 825207 /10^6 at step 71 max fraction of Jacobian tolerance <= 143 /10^6 at step 137
+row 3 max digit ratio <= 380597 /10^6 at step 193 max fraction of Jacobian tolerance <= 125 /10^6 at step 193
+PASS four signed coefficient mutations rejected
+PASS 254 transports, 4064 matrix residuals, largest times 10^36 33181839304911986071542284
+PASS direct ppm up [153238, 296816, 51005] signed ppm up [42522, 287236, 12197] clock fs up 1735
+PASS six negative controls for F, evaluation, tube, wrap, voltage and projection
+PASS seven mutations rejected (link, wrong target, velocity, three caps, clock)
+PASS three mutations rejected (phase, launch tilt, signed width)
+PASS 5389 smaller positive degrees rejected, including 253 one-degree cuts {'coefficient': 5133, 'u': 213, 'eam': 25, 'ebh': 17, 'm': 1}
+PASS 19 to 20 83 modules, 254 packets, 253 links, 4064 scalar residuals
+Scalar near steps [78, 141] peak budget ppm up 986578 u window 65
+source 19 PASS 4064 Jacobian residuals on 254 steps, 39 near the removable point
+Reference voltage crosses 10 mV on step(s) [78, 141]
+row 0 max digit ratio <= 45683 /10^6 at step 251 max fraction of Jacobian tolerance <= 125 /10^6 at step 125
+row 1 max digit ratio <= 632584 /10^6 at step 196 max fraction of Jacobian tolerance <= 124 /10^6 at step 79
+row 2 max digit ratio <= 825209 /10^6 at step 71 max fraction of Jacobian tolerance <= 143 /10^6 at step 137
+row 3 max digit ratio <= 380597 /10^6 at step 193 max fraction of Jacobian tolerance <= 125 /10^6 at step 193
+PASS four signed coefficient mutations rejected
+PASS 254 transports, 4064 matrix residuals, largest times 10^36 33181496672470280512250301
+PASS direct ppm up [153237, 296816, 51005] signed ppm up [42521, 287235, 12197] clock fs up 1735
+PASS six negative controls for F, evaluation, tube, wrap, voltage and projection
+PASS seven mutations rejected (link, wrong target, velocity, three caps, clock)
+PASS three mutations rejected (phase, launch tilt, signed width)
+PASS 5389 smaller positive degrees rejected, including 253 one-degree cuts {'coefficient': 5133, 'u': 213, 'eam': 25, 'ebh': 17, 'm': 1}
+PASS 830 modules, 2541 windows, 2531 links, 40656 residuals each for scalar, J and F
+PASS scalar and F peak fractions ppm up 993130 6640
+PASS 2541 transports, ten launches and landings, peak signed ppm up [42640, 297491, 12202] sum of clock radii fs up 17444 sum of individual ceilings fs 17449
+PASS 200 targeted mutations and 53916 endpoint-preserving degree reductions rejected

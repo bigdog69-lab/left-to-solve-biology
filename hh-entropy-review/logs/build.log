@@ -1,0 +1,2892 @@
+Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6).
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474.
+Per module: lean -j1 -s65536 -DElab.async=false -DwarningAsError=true -o M.olean M.lean
+Final successful compiler reports, grouped alphabetically with RoundTwelve last.
+compiled AccumulationEleven
+'HH11.Nearby.crossingInterval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.trapped_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.Nearby.accumulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.Nearby.line_accumulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled AllTimeTwelve
+'HH12.AllTime.homeo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.swept_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.all_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled AnCore
+'HHTrial.An.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHTrial.An.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled AnTrial
+'HHTrial.an_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Arrival9
+'HH9.arrive' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ArrivalBounds9
+'HH9.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.position' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.speedTrial' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ArrivalChecks9
+'HH9.S7.arrival_checked' depends on axioms: [propext]
+'HH9.S8.arrival_checked' depends on axioms: [propext]
+compiled ArrivalTen0
+'HH10.S0.arrival_checked' depends on axioms: [propext]
+'HH10.S0.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S0.riseP' depends on axioms: [propext]
+'HH10.S0.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S0.speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ArrivalTen1
+'HH10.S1.arrival_checked' depends on axioms: [propext]
+'HH10.S1.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S1.riseP' depends on axioms: [propext]
+'HH10.S1.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S1.speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ArrivalTen2
+'HH10.S2.arrival_checked' depends on axioms: [propext]
+'HH10.S2.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S2.riseP' depends on axioms: [propext]
+'HH10.S2.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S2.speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ArrivalTen20
+'HH10.S20.arrival_checked' depends on axioms: [propext]
+'HH10.S20.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S20.riseP' depends on axioms: [propext]
+'HH10.S20.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S20.speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ArrivalTen21
+'HH10.S21.arrival_checked' depends on axioms: [propext]
+'HH10.S21.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S21.riseP' depends on axioms: [propext]
+'HH10.S21.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S21.speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ArrivalTen22
+'HH10.S22.arrival_checked' depends on axioms: [propext]
+'HH10.S22.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S22.riseP' depends on axioms: [propext]
+'HH10.S22.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S22.speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ArrivalTen23
+'HH10.S23.arrival_checked' depends on axioms: [propext]
+'HH10.S23.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S23.riseP' depends on axioms: [propext]
+'HH10.S23.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S23.speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ArrivalTen24
+'HH10.S24.arrival_checked' depends on axioms: [propext]
+'HH10.S24.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S24.riseP' depends on axioms: [propext]
+'HH10.S24.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S24.speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ArrivalTen25
+'HH10.S25.arrival_checked' depends on axioms: [propext]
+'HH10.S25.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S25.riseP' depends on axioms: [propext]
+'HH10.S25.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S25.speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ArrivalTenCore
+'HH10.EndCheck.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.EndCheck.rounded_position' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.EndCheck.position' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.EndCheck.speedTrial' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ArrivalTests9
+compiled AssemblyTwelve
+'HH12.Ten.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.every_current' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Audit
+compiled Audit9
+compiled Base8
+compiled BinaryFactor9
+'HH9.robust_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Block
+compiled BoundsTwelve
+'HH12.flow_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.AllTime.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.AllTime.scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.AllTime.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.restricted_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Box
+'HHBox.I.hfrac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHBox.I.hdiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHBox.I.hmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Box8
+'HH8.box_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH8.resid8' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Box9
+'HH9.box_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled BranchEleven
+'HH11.Nearby.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Budget8
+'HH8.budget_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Budget9
+'HH9.budget_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled BundleEleven
+'HH11.Nearby.bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.embeddedInterval' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled BundleTen
+'HH10.loopResult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.passage' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Certified
+'HHTrial.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Certified9
+'HH9.rate_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.audit_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Chain8A
+'HH8.blockA' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Chain8B
+'HH8.blockB' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Chain8C
+'HH8.blockC' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Chain8D
+'HH8.blockD' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Chain8E
+'HH8.blockE' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Chain8F
+'HH8.blockF' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Chain8G
+'HH8.blockG' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Chain8H
+'HH8.blockH' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Chain8I
+'HH8.blockI' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Chain8J
+'HH8.blockJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Chain8K
+'HH8.blockK' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Chain8L
+'HH8.blockL' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Chain8M
+'HH8.blockM' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Chain8N
+'HH8.blockN' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Chain8O
+'HH8.blockO' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Chain8P
+'HH8.blockP' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainExists
+'HHHit.Chain.exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHHit.First.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHHit.hitTests_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHHit.from_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainTenA
+compiled ChainTenB
+compiled ChainTenC
+compiled ChainTenD
+compiled ChainTenE
+compiled ChainTenF
+compiled ChainTenG
+compiled ChainTenH
+compiled ChainTenI
+compiled ChainTenJ
+compiled ChainTenK
+compiled ChainTenL
+compiled ChainTenM
+compiled ChainTenN
+compiled ChainTenO
+compiled ChainTenP
+compiled ChainX10A
+'HH9.S10.blockA' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX10B
+'HH9.S10.blockB' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX10C
+'HH9.S10.blockC' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX10D
+'HH9.S10.blockD' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX10E
+'HH9.S10.blockE' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX10F
+'HH9.S10.blockF' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX10G
+'HH9.S10.blockG' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX10H
+'HH9.S10.blockH' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX10I
+'HH9.S10.blockI' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX10J
+'HH9.S10.blockJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX10K
+'HH9.S10.blockK' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX10L
+'HH9.S10.blockL' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX10M
+'HH9.S10.blockM' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX10N
+'HH9.S10.blockN' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX10O
+'HH9.S10.blockO' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX10P
+'HH9.S10.blockP' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX11A
+'HH9.S11.blockA' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX11B
+'HH9.S11.blockB' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX11C
+'HH9.S11.blockC' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX11D
+'HH9.S11.blockD' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX11E
+'HH9.S11.blockE' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX11F
+'HH9.S11.blockF' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX11G
+'HH9.S11.blockG' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX11H
+'HH9.S11.blockH' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX11I
+'HH9.S11.blockI' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX11J
+'HH9.S11.blockJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX11K
+'HH9.S11.blockK' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX11L
+'HH9.S11.blockL' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX11M
+'HH9.S11.blockM' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX11N
+'HH9.S11.blockN' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX11O
+'HH9.S11.blockO' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX11P
+'HH9.S11.blockP' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX12A
+'HH9.S12.blockA' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX12B
+'HH9.S12.blockB' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX12C
+'HH9.S12.blockC' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX12D
+'HH9.S12.blockD' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX12E
+'HH9.S12.blockE' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX12F
+'HH9.S12.blockF' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX12G
+'HH9.S12.blockG' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX12H
+'HH9.S12.blockH' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX12I
+'HH9.S12.blockI' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX12J
+'HH9.S12.blockJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX12K
+'HH9.S12.blockK' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX12L
+'HH9.S12.blockL' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX12M
+'HH9.S12.blockM' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX12N
+'HH9.S12.blockN' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX12O
+'HH9.S12.blockO' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX12P
+'HH9.S12.blockP' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX13A
+'HH9.S13.blockA' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX13B
+'HH9.S13.blockB' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX13C
+'HH9.S13.blockC' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX13D
+'HH9.S13.blockD' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX13E
+'HH9.S13.blockE' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX13F
+'HH9.S13.blockF' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX13G
+'HH9.S13.blockG' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX13H
+'HH9.S13.blockH' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX13I
+'HH9.S13.blockI' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX13J
+'HH9.S13.blockJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX13K
+'HH9.S13.blockK' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX13L
+'HH9.S13.blockL' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX13M
+'HH9.S13.blockM' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX13N
+'HH9.S13.blockN' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX13O
+'HH9.S13.blockO' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX13P
+'HH9.S13.blockP' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX14A
+'HH9.S14.blockA' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX14B
+'HH9.S14.blockB' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX14C
+'HH9.S14.blockC' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX14D
+'HH9.S14.blockD' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX14E
+'HH9.S14.blockE' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX14F
+'HH9.S14.blockF' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX14G
+'HH9.S14.blockG' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX14H
+'HH9.S14.blockH' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX14I
+'HH9.S14.blockI' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX14J
+'HH9.S14.blockJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX14K
+'HH9.S14.blockK' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX14L
+'HH9.S14.blockL' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX14M
+'HH9.S14.blockM' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX14N
+'HH9.S14.blockN' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX14O
+'HH9.S14.blockO' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX14P
+'HH9.S14.blockP' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX15A
+'HH9.S15.blockA' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX15B
+'HH9.S15.blockB' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX15C
+'HH9.S15.blockC' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX15D
+'HH9.S15.blockD' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX15E
+'HH9.S15.blockE' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX15F
+'HH9.S15.blockF' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX15G
+'HH9.S15.blockG' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX15H
+'HH9.S15.blockH' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX15I
+'HH9.S15.blockI' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX15J
+'HH9.S15.blockJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX15K
+'HH9.S15.blockK' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX15L
+'HH9.S15.blockL' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX15M
+'HH9.S15.blockM' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX15N
+'HH9.S15.blockN' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX15O
+'HH9.S15.blockO' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX15P
+'HH9.S15.blockP' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX16A
+'HH9.S16.blockA' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX16B
+'HH9.S16.blockB' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX16C
+'HH9.S16.blockC' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX16D
+'HH9.S16.blockD' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX16E
+'HH9.S16.blockE' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX16F
+'HH9.S16.blockF' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX16G
+'HH9.S16.blockG' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX16H
+'HH9.S16.blockH' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX16I
+'HH9.S16.blockI' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX16J
+'HH9.S16.blockJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX16K
+'HH9.S16.blockK' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX16L
+'HH9.S16.blockL' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX16M
+'HH9.S16.blockM' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX16N
+'HH9.S16.blockN' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX16O
+'HH9.S16.blockO' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX16P
+'HH9.S16.blockP' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX17A
+'HH9.S17.blockA' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX17B
+'HH9.S17.blockB' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX17C
+'HH9.S17.blockC' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX17D
+'HH9.S17.blockD' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX17E
+'HH9.S17.blockE' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX17F
+'HH9.S17.blockF' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX17G
+'HH9.S17.blockG' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX17H
+'HH9.S17.blockH' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX17I
+'HH9.S17.blockI' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX17J
+'HH9.S17.blockJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX17K
+'HH9.S17.blockK' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX17L
+'HH9.S17.blockL' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX17M
+'HH9.S17.blockM' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX17N
+'HH9.S17.blockN' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX17O
+'HH9.S17.blockO' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX17P
+'HH9.S17.blockP' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX18A
+'HH9.S18.blockA' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX18B
+'HH9.S18.blockB' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX18C
+'HH9.S18.blockC' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX18D
+'HH9.S18.blockD' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX18E
+'HH9.S18.blockE' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX18F
+'HH9.S18.blockF' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX18G
+'HH9.S18.blockG' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX18H
+'HH9.S18.blockH' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX18I
+'HH9.S18.blockI' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX18J
+'HH9.S18.blockJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX18K
+'HH9.S18.blockK' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX18L
+'HH9.S18.blockL' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX18M
+'HH9.S18.blockM' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX18N
+'HH9.S18.blockN' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX18O
+'HH9.S18.blockO' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX18P
+'HH9.S18.blockP' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX19A
+'HH9.S19.blockA' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX19B
+'HH9.S19.blockB' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX19C
+'HH9.S19.blockC' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX19D
+'HH9.S19.blockD' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX19E
+'HH9.S19.blockE' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX19F
+'HH9.S19.blockF' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX19G
+'HH9.S19.blockG' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX19H
+'HH9.S19.blockH' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX19I
+'HH9.S19.blockI' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX19J
+'HH9.S19.blockJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX19K
+'HH9.S19.blockK' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX19L
+'HH9.S19.blockL' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX19M
+'HH9.S19.blockM' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX19N
+'HH9.S19.blockN' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX19O
+'HH9.S19.blockO' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX19P
+'HH9.S19.blockP' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX3A
+'HH9.S3.blockA' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX3B
+'HH9.S3.blockB' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX3C
+'HH9.S3.blockC' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX3D
+'HH9.S3.blockD' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX3E
+'HH9.S3.blockE' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX3F
+'HH9.S3.blockF' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX3G
+'HH9.S3.blockG' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX3H
+'HH9.S3.blockH' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX3I
+'HH9.S3.blockI' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX3J
+'HH9.S3.blockJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX3K
+'HH9.S3.blockK' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX3L
+'HH9.S3.blockL' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX3M
+'HH9.S3.blockM' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX3N
+'HH9.S3.blockN' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX3O
+'HH9.S3.blockO' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX3P
+'HH9.S3.blockP' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX4A
+'HH9.S4.blockA' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX4B
+'HH9.S4.blockB' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX4C
+'HH9.S4.blockC' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX4D
+'HH9.S4.blockD' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX4E
+'HH9.S4.blockE' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX4F
+'HH9.S4.blockF' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX4G
+'HH9.S4.blockG' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX4H
+'HH9.S4.blockH' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX4I
+'HH9.S4.blockI' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX4J
+'HH9.S4.blockJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX4K
+'HH9.S4.blockK' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX4L
+'HH9.S4.blockL' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX4M
+'HH9.S4.blockM' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX4N
+'HH9.S4.blockN' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX4O
+'HH9.S4.blockO' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX4P
+'HH9.S4.blockP' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX5A
+'HH9.S5.blockA' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX5B
+'HH9.S5.blockB' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX5C
+'HH9.S5.blockC' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX5D
+'HH9.S5.blockD' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX5E
+'HH9.S5.blockE' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX5F
+'HH9.S5.blockF' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX5G
+'HH9.S5.blockG' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX5H
+'HH9.S5.blockH' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX5I
+'HH9.S5.blockI' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX5J
+'HH9.S5.blockJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX5K
+'HH9.S5.blockK' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX5L
+'HH9.S5.blockL' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX5M
+'HH9.S5.blockM' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX5N
+'HH9.S5.blockN' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX5O
+'HH9.S5.blockO' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX5P
+'HH9.S5.blockP' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX6A
+'HH9.S6.blockA' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX6B
+'HH9.S6.blockB' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX6C
+'HH9.S6.blockC' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX6D
+'HH9.S6.blockD' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX6E
+'HH9.S6.blockE' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX6F
+'HH9.S6.blockF' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX6G
+'HH9.S6.blockG' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX6H
+'HH9.S6.blockH' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX6I
+'HH9.S6.blockI' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX6J
+'HH9.S6.blockJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX6K
+'HH9.S6.blockK' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX6L
+'HH9.S6.blockL' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX6M
+'HH9.S6.blockM' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX6N
+'HH9.S6.blockN' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX6O
+'HH9.S6.blockO' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX6P
+'HH9.S6.blockP' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX7A
+'HH9.S7.blockA' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX7B
+'HH9.S7.blockB' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX7C
+'HH9.S7.blockC' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX7D
+'HH9.S7.blockD' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX7E
+'HH9.S7.blockE' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX7F
+'HH9.S7.blockF' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX7G
+'HH9.S7.blockG' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX7H
+'HH9.S7.blockH' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX7I
+'HH9.S7.blockI' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX7J
+'HH9.S7.blockJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX7K
+'HH9.S7.blockK' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX7L
+'HH9.S7.blockL' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX7M
+'HH9.S7.blockM' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX7N
+'HH9.S7.blockN' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX7O
+'HH9.S7.blockO' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX7P
+'HH9.S7.blockP' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX7Q
+'HH9.S7.blockQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX7R
+'HH9.S7.blockR' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX7S
+'HH9.S7.blockS' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX8A
+'HH9.S8.blockA' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX8B
+'HH9.S8.blockB' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX8C
+'HH9.S8.blockC' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX8D
+'HH9.S8.blockD' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX8E
+'HH9.S8.blockE' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX8F
+'HH9.S8.blockF' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX8G
+'HH9.S8.blockG' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX8H
+'HH9.S8.blockH' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX8I
+'HH9.S8.blockI' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX8J
+'HH9.S8.blockJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX8K
+'HH9.S8.blockK' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX8L
+'HH9.S8.blockL' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX8M
+'HH9.S8.blockM' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX8N
+'HH9.S8.blockN' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX8O
+'HH9.S8.blockO' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX8P
+'HH9.S8.blockP' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ChainX8Q
+'HH9.S8.blockQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Check8A
+compiled Check8B
+compiled Check8C
+compiled Check8D
+compiled Check8E
+compiled Check8F
+compiled Check8G
+compiled Check8H
+compiled Check8I
+compiled Check8J
+compiled Check8K
+compiled Check8L
+compiled Check8M
+compiled Check8N
+compiled Check8O
+compiled Check8P
+compiled Clock9
+'HH9.clock_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ClockTwelve
+'HH12.clock_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.section_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.clock_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.proportional' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled CommonTen
+compiled Control8
+compiled CountEleven
+'HH11.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.mem_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.mem_pending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.listed' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled CountTen
+'HH10.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.mem_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.mem_pending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.listed' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Cover
+'HH.Covers.biInfinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH.Covers.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH.coreInvariant' depends on axioms: [propext, Quot.sound]
+'HH.coreCompact' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled CubeTen
+'HH10.discrete_miranda' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled CycleTen
+HH10.cycles : ∃ δ, 0 < δ ∧ δ ≤ 1 / 1000 ∧ ∀ (J : ℝ), |J - HH26.J0| ≤ δ → HH10.WholeOrbit J
+HH10.cycle_at_center : HH10.RefinedOrbit
+'HH10.cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.cycle_at_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled DataTen0
+compiled DataTen1
+compiled DataTen2
+compiled DataTen20
+compiled DataTen21
+compiled DataTen22
+compiled DataTen23
+compiled DataTen24
+compiled DataTen25
+compiled Decays8
+'HH8.bh_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled DirectTen
+'HH10.S0.directRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S0.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled DynamicsEleven
+'HH11.Nearby.continuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.consequences' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled DynamicsTen
+'HH10.consequences' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ETrial
+'HHTrial.exp_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Edges
+'HHGluing.EdgeSystem.Good.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHGluing.EdgeSystem.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled End8
+'HH8.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled End9
+'HH9.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Entropy
+'BinaryItineraries.binary_net_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryItineraries.log_two_le_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryItineraries.log_two_le_entropy_of_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Envelope
+compiled EnvelopeBound
+'HHTrial.env_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHTrial.on_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ErrorFace
+'HHError.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled EscapeTen
+'HH10.Nearby.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.Escape.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.Escape.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Exit
+'HHBox.outA_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHBox.outB_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHBox.outC_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHBox.exit_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ExpStability
+'HHPacked.First.exp_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHPacked.First.u_speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHPacked.First.m_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Exponent
+'HHBox.I.hex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHBox.I.hpsi' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled FCheck8
+'HH8.f_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH8.pm_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH8.pm_mag' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Factor
+'HHFactor.orbit_eq_zpow' depends on axioms: [propext, Quot.sound]
+'HHFactor.two_sided_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled FastTwelve
+'HH12.Budget.flight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.Budget.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.Budget.duration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Field8
+'HH8.field_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Field9
+'HH9.field_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled FieldDefs8
+compiled FieldDefs9
+compiled Finish9
+'HH9.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled FiniteTwelve
+'HH12.finite_tick' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled FirstExp
+'HHPacked.First.e_init' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled FirstVoltage
+'HHPacked.First.cert' depends on axioms: [propext]
+'HHPacked.First.voltage' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled FlightTen0
+'HH10.S0.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled FlightTen1
+'HH10.S1.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled FlightTen2
+'HH10.S2.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled FlightTen20
+'HH10.S20.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled FlightTen21
+'HH10.S21.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled FlightTen22
+'HH10.S22.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled FlightTen23
+'HH10.S23.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled FlightTen24
+'HH10.S24.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled FlightTen25
+'HH10.S25.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled FlightX10
+'HH9.S10.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.S10.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled FlightX11
+'HH9.S11.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.S11.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled FlightX12
+'HH9.S12.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.S12.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled FlightX13
+'HH9.S13.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.S13.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled FlightX14
+'HH9.S14.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.S14.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled FlightX15
+'HH9.S15.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.S15.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled FlightX16
+'HH9.S16.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.S16.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled FlightX17
+'HH9.S17.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.S17.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled FlightX18
+'HH9.S18.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.S18.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled FlightX19
+'HH9.S19.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.S19.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled FlightX3
+'HH9.S3.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.S3.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled FlightX4
+'HH9.S4.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.S4.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled FlightX5
+'HH9.S5.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.S5.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled FlightX6
+'HH9.S6.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.S6.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled FlightX7
+'HH9.S7.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.S7.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled FlightX8
+'HH9.S8.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.S8.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Flow
+'HHHit.family_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHHit.flow_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHHit.observed_evolves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHHit.observed_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled FlowInstabilityTen
+'HH10.LoopCore.swept_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.Nearby.flow_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.Nearby.uniform_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.Nearby.flowInstability' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Fraction8
+'HH8.RP.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled FrameTenA
+compiled FrameTenB
+compiled FrameTenC
+compiled FrameTenD
+compiled FrameTenE
+compiled FrameTenF
+compiled FrameTenG
+compiled FrameTenH
+compiled FrameTenI
+compiled FrameTenJ
+compiled FrameTenK
+compiled FrameTenL
+compiled FrameTenM
+compiled FrameTenN
+compiled FrameTenO
+compiled FrameTenP
+compiled GapTen
+'HH10.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled GapTwelve
+'HH12.gap_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Gate8
+'HH8.am_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH8.an_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Gate9
+'HH9.gm_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.gn_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled GateFace
+'HHError.gates' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Geometry
+'HHGeometry.edge_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHGeometry.edge_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHGeometry.determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHGeometry.component_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHGeometry.separated_stronger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHGeometry.unique_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHGeometry.widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHGeometry.horizontal_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHGeometry.inverse_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHGeometry.prism_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHGeometry.initial_upward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHGeometry.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Geometry26
+'HH26.time_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH26.point_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH26.launch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH26.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Global
+'HHGlobal.bounded_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Gluing
+'HHGluing.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled GramTilt
+'HH26.Gram.Data.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH26.Gram.chaos' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled GramTrack
+'HHGram.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHGram.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Gramian
+'HHGram.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHGram.Tracks.component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHGram.Tracks.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled GraphBaseTen
+'HH10.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.route' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled GraphEntropy
+'HH26.net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH26.entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH26.physical_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled GraphTen
+'HH10.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.exact_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Growth
+'HHBox.m_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHBox.growth_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHBox.m_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHBox.Leg.mass_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled GrowthTwelve
+'HH12.transfer_entropy_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.transfer_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled HHField
+'HHField.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled HHIntegral
+'HHResidual.Budget.integrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHField.envelope_of_majorizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHField.integrated_HH' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled HHLink
+'HHLink.field_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHLink.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled HHRates
+'HHRates.psi_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHRates.logistic_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled HHResidual
+'HHResidual.Budget.validate' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled HistoryEleven
+'HH11.Nearby.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.Escape.old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.Escape.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.Escape.entire' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.EscapeSolution.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.Nearby.escapeFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled HistoryTen
+'HH10.Escape.clockBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.Escape.entire' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.EscapeSolution.beforeExit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.EscapeSolution.noEarlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.EscapeSolution.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.EscapeSolution.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.EscapeSolution.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.Nearby.escapeFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Hit
+'HHHit.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHHit.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHHit.no_rebound' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Hit8
+'HH8.edge9' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled HitArc8
+'HH8.clockError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH8.firstFlight' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled HitInput8
+compiled HitRows8
+'HH8.rowBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled HitTrial8
+'HH8.position' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH8.speedActual' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Horner
+'HHTrial.horner_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHTrial.near_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled InitExp
+'HHTrial.init_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled InitialX10
+'HH9.S10.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled InitialX11
+'HH9.S11.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled InitialX12
+'HH9.S12.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled InitialX13
+'HH9.S13.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled InitialX14
+'HH9.S14.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled InitialX15
+'HH9.S15.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled InitialX16
+'HH9.S16.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled InitialX17
+'HH9.S17.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled InitialX18
+'HH9.S18.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled InitialX19
+'HH9.S19.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled InitialX3
+'HH9.S3.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled InitialX4
+'HH9.S4.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled InitialX5
+'HH9.S5.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled InitialX6
+'HH9.S6.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled InitialX7
+'HH9.S7.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled InitialX8
+'HH9.S8.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Input
+'HHBox.input_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled InstabilityTen
+'HH10.Nearby.departures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.Nearby.sensitive_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.Nearby.instability' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Interior
+'HH26.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Invariant
+'HHHit.clip_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHHit.safe_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHHit.safe_forever' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled JBound8
+'HH8.j_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled JBound9
+'HH9.j_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.resid9' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled JCode8
+compiled JTrial8
+compiled JValue8
+'HH8.target_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH8.weight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled JValue9
+'HH9.target_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.weight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Jac8A
+compiled Jac8B
+compiled Jac8C
+compiled Jac8D
+compiled Jac8E
+compiled Jac8F
+compiled Jac8G
+compiled Jac8H
+compiled Jac8I
+compiled Jac8J
+compiled Jac8K
+compiled Jac8L
+compiled Jac8M
+compiled Jac8N
+compiled Jac8O
+compiled Jac8P
+compiled JacApprox8
+'HH8.jac_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Join9
+'HH9.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.join_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.elapsed_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Journey
+'HHTrial.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHTrial.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHTrial.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Last
+'HHBox.Run.last_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHBox.Run.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Launch9
+'HH9.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Laws
+'HHHit.Complete.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHHit.Complete.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHHit.Complete.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHHit.Complete.injOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHHit.Complete.orbit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled LimitEleven
+'HH11.spanning' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled LinksEleven
+'HH11.Nearby.of_links' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Local8
+'HH8.localTube' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Local9
+'HH9.localTube' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled LocalCore8
+'HH8.lift8' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Localization9
+'HH9.S7.localize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.S8.localize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.S7.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.S8.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled LoopTen
+'HH10.Nearby.trapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.Nearby.trapped_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.trapped_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.Nearby.trapped_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.Nearby.two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.Nearby.loopCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled MapEleven
+'HH11.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.bridge_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.exact_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.Nearby.old' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Margins9
+'HH9.terminal_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Marker
+'HH.Path.spaced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH.marker_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH.marker_codes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH.decode_local' depends on axioms: [propext, Quot.sound]
+'HH.markers_shift' does not depend on any axioms
+'HH.Spaced.decode_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH.binary_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH.read_binary' depends on axioms: [propext, Quot.sound]
+'HH.binary_shift' depends on axioms: [propext, Quot.sound]
+'HH.binary_injective' depends on axioms: [propext, Quot.sound]
+'HH.binary_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH.all_periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH.mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH.periodic_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled MarkerGrowth
+'HH26.words' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Mask8
+'HH8.Pack.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled MeshTen
+compiled MirandaTen
+'HH10.miranda' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Model
+'HHHit.field_C1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHHit.starts_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Moving
+'HHMoving.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled NSlope8
+compiled Near26
+'HH26.persist' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled OrbitTen
+'HH10.PeriodicOrbit.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.Nearby.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled PTrial
+'HHTrial.small_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Packed
+'HHPacked.Expr.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHPacked.prime_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled PackedExp
+'HHPacked.First.ecert' depends on axioms: [propext]
+'HHPacked.First.e_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Packet
+compiled PacketTenA
+compiled PacketTenB
+compiled PacketTenC
+compiled PacketTenD
+compiled PacketTenE
+compiled PacketTenF
+compiled PacketTenG
+compiled PacketTenH
+compiled PacketTenI
+compiled PacketTenJ
+compiled PacketTenK
+compiled PacketTenL
+compiled PacketTenM
+compiled PacketTenN
+compiled PacketTenO
+compiled PacketTenP
+compiled PassageEleven
+'HH11.route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.Nearby.long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.Nearby.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.marked_visit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.disjoint_exits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.trapped_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled PastEleven
+'HH11.past_sensitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.past' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled PeriodicTen
+'HH10.fixed_in_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.Nearby.periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Phase9
+'HH9.phase_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled PhaseEleven
+'HH11.Nearby.phase_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.Nearby.same_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.Nearby.phase_instability' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Physical
+'HHTrial.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled PhysicalResultTwelve
+'HH12.same_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.positive_of_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.section_of_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.neighborhood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled PhysicalTwelve
+'HH12.AllTime.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.AllTime.paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.AllTime.upward' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Plan
+compiled Polys8
+compiled PrefixTen
+'HH10.prefixAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Psi8
+'HH8.psi_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH8.psi_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Quantitative8
+HH8.clock_margin {x : HHHit.State} (hx : x ∈ HH26.patch 9) : |HH26.clock x - HH26.T 9| < 2022 / 10 ^ 12
+HH8.narrow_cover (b c r : ℝ) (hb : b ∈ HHSection.U) (hc : c ∈ HHSection.U) (hr : r ∈ HHSection.U) :
+  ∃ s, |s| < 27 / 100 ∧ HH26.P (HH26.tilt 9 (s, b, c)) ∈ HH26.patch 10 ∧ HH26.ν 10 (HH26.P (HH26.tilt 9 (s, b, c))) = r
+'HH8.clock_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH8.narrow_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+HH8.Margin.terminal {q : HHSection.Y} (hq : q ∈ HHSection.cube) :
+  ∃ t,
+    HH26.First (HH26.tilt 9 q) t ∧
+      |t - HH26.T 9| < HH26.eta ∧
+        have y := HH26.inv 10 (HHHit.flow HH26.J0 (HH26.tilt 9 q, t));
+        |y.1 - 3 / 2 * q.1| < 353011 / 10 ^ 6 ∧ |y.2.1| < 355459 / 10 ^ 6 ∧ |y.2.2| < 108519 / 10 ^ 6
+HH8.quantitative {x : HHHit.State} (hx : x ∈ HH26.patch 9) :
+  have y := HH26.inv 10 (HH26.P x);
+  |y.1 - 3 / 2 * HH26.ν 9 x| < 353011 / 10 ^ 6 ∧ |y.2.1| < 355459 / 10 ^ 6 ∧ |y.2.2| < 108519 / 10 ^ 6
+'HH8.Margin.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH8.quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH8.beyond_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH8.central_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH8.localization' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled RateSound
+'HHTrial.rate_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled RateTwelve
+'HH12.log_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.log_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.bit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.AllTime.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.return_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Raw8A
+compiled Raw8B
+compiled Raw8C
+compiled Raw8D
+compiled Raw8E
+compiled Raw8F
+compiled Raw8G
+compiled Raw8H
+compiled Raw8I
+compiled Raw8J
+compiled Raw8K
+compiled Raw8L
+compiled Raw8M
+compiled Raw8N
+compiled Raw8O
+compiled Raw8P
+compiled RawX10A
+compiled RawX10B
+compiled RawX10C
+compiled RawX10D
+compiled RawX10E
+compiled RawX10F
+compiled RawX10G
+compiled RawX10H
+compiled RawX10I
+compiled RawX10J
+compiled RawX10K
+compiled RawX10L
+compiled RawX10M
+compiled RawX10N
+compiled RawX10O
+compiled RawX10P
+compiled RawX11A
+compiled RawX11B
+compiled RawX11C
+compiled RawX11D
+compiled RawX11E
+compiled RawX11F
+compiled RawX11G
+compiled RawX11H
+compiled RawX11I
+compiled RawX11J
+compiled RawX11K
+compiled RawX11L
+compiled RawX11M
+compiled RawX11N
+compiled RawX11O
+compiled RawX11P
+compiled RawX12A
+compiled RawX12B
+compiled RawX12C
+compiled RawX12D
+compiled RawX12E
+compiled RawX12F
+compiled RawX12G
+compiled RawX12H
+compiled RawX12I
+compiled RawX12J
+compiled RawX12K
+compiled RawX12L
+compiled RawX12M
+compiled RawX12N
+compiled RawX12O
+compiled RawX12P
+compiled RawX13A
+compiled RawX13B
+compiled RawX13C
+compiled RawX13D
+compiled RawX13E
+compiled RawX13F
+compiled RawX13G
+compiled RawX13H
+compiled RawX13I
+compiled RawX13J
+compiled RawX13K
+compiled RawX13L
+compiled RawX13M
+compiled RawX13N
+compiled RawX13O
+compiled RawX13P
+compiled RawX14A
+compiled RawX14B
+compiled RawX14C
+compiled RawX14D
+compiled RawX14E
+compiled RawX14F
+compiled RawX14G
+compiled RawX14H
+compiled RawX14I
+compiled RawX14J
+compiled RawX14K
+compiled RawX14L
+compiled RawX14M
+compiled RawX14N
+compiled RawX14O
+compiled RawX14P
+compiled RawX15A
+compiled RawX15B
+compiled RawX15C
+compiled RawX15D
+compiled RawX15E
+compiled RawX15F
+compiled RawX15G
+compiled RawX15H
+compiled RawX15I
+compiled RawX15J
+compiled RawX15K
+compiled RawX15L
+compiled RawX15M
+compiled RawX15N
+compiled RawX15O
+compiled RawX15P
+compiled RawX16A
+compiled RawX16B
+compiled RawX16C
+compiled RawX16D
+compiled RawX16E
+compiled RawX16F
+compiled RawX16G
+compiled RawX16H
+compiled RawX16I
+compiled RawX16J
+compiled RawX16K
+compiled RawX16L
+compiled RawX16M
+compiled RawX16N
+compiled RawX16O
+compiled RawX16P
+compiled RawX17A
+compiled RawX17B
+compiled RawX17C
+compiled RawX17D
+compiled RawX17E
+compiled RawX17F
+compiled RawX17G
+compiled RawX17H
+compiled RawX17I
+compiled RawX17J
+compiled RawX17K
+compiled RawX17L
+compiled RawX17M
+compiled RawX17N
+compiled RawX17O
+compiled RawX17P
+compiled RawX18A
+compiled RawX18B
+compiled RawX18C
+compiled RawX18D
+compiled RawX18E
+compiled RawX18F
+compiled RawX18G
+compiled RawX18H
+compiled RawX18I
+compiled RawX18J
+compiled RawX18K
+compiled RawX18L
+compiled RawX18M
+compiled RawX18N
+compiled RawX18O
+compiled RawX18P
+compiled RawX19A
+compiled RawX19B
+compiled RawX19C
+compiled RawX19D
+compiled RawX19E
+compiled RawX19F
+compiled RawX19G
+compiled RawX19H
+compiled RawX19I
+compiled RawX19J
+compiled RawX19K
+compiled RawX19L
+compiled RawX19M
+compiled RawX19N
+compiled RawX19O
+compiled RawX19P
+compiled RawX3A
+compiled RawX3B
+compiled RawX3C
+compiled RawX3D
+compiled RawX3E
+compiled RawX3F
+compiled RawX3G
+compiled RawX3H
+compiled RawX3I
+compiled RawX3J
+compiled RawX3K
+compiled RawX3L
+compiled RawX3M
+compiled RawX3N
+compiled RawX3O
+compiled RawX3P
+compiled RawX4A
+compiled RawX4B
+compiled RawX4C
+compiled RawX4D
+compiled RawX4E
+compiled RawX4F
+compiled RawX4G
+compiled RawX4H
+compiled RawX4I
+compiled RawX4J
+compiled RawX4K
+compiled RawX4L
+compiled RawX4M
+compiled RawX4N
+compiled RawX4O
+compiled RawX4P
+compiled RawX5A
+compiled RawX5B
+compiled RawX5C
+compiled RawX5D
+compiled RawX5E
+compiled RawX5F
+compiled RawX5G
+compiled RawX5H
+compiled RawX5I
+compiled RawX5J
+compiled RawX5K
+compiled RawX5L
+compiled RawX5M
+compiled RawX5N
+compiled RawX5O
+compiled RawX5P
+compiled RawX6A
+compiled RawX6B
+compiled RawX6C
+compiled RawX6D
+compiled RawX6E
+compiled RawX6F
+compiled RawX6G
+compiled RawX6H
+compiled RawX6I
+compiled RawX6J
+compiled RawX6K
+compiled RawX6L
+compiled RawX6M
+compiled RawX6N
+compiled RawX6O
+compiled RawX6P
+compiled RawX7A
+compiled RawX7B
+compiled RawX7C
+compiled RawX7D
+compiled RawX7E
+compiled RawX7F
+compiled RawX7G
+compiled RawX7H
+compiled RawX7I
+compiled RawX7J
+compiled RawX7K
+compiled RawX7L
+compiled RawX7M
+compiled RawX7N
+compiled RawX7O
+compiled RawX7P
+compiled RawX7Q
+compiled RawX7R
+compiled RawX7S
+compiled RawX8A
+compiled RawX8B
+compiled RawX8C
+compiled RawX8D
+compiled RawX8E
+compiled RawX8F
+compiled RawX8G
+compiled RawX8H
+compiled RawX8I
+compiled RawX8J
+compiled RawX8K
+compiled RawX8L
+compiled RawX8M
+compiled RawX8N
+compiled RawX8O
+compiled RawX8P
+compiled RawX8Q
+compiled Reduction9
+'HH9.flights_suffice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Reject8
+'HH8.Controls.narrow' depends on axioms: [propext]
+'HH8.Controls.opposite_face' depends on axioms: [propext]
+compiled Residual
+'HHTrial.voltage_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHTrial.gate_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Return26
+'HH26.clock_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH26.return_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH26.shooting_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Returns
+'HHSection.entropy_from_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHSection.full_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Robust8
+'HH8.robust9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH8.crosses9' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled RobustGraph9
+'HH9.robust_chaos' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled RoundEight
+HH8.full_strip (q : HHSection.Y) :
+  q ∈ HHSection.cube →
+    ∃ t,
+      HH26.First (HH26.tilt 9 q) t ∧
+        |t - HH26.T 9| < HH26.eta ∧
+          have y := HH26.inv 10 (HHHit.flow HH26.J0 (HH26.tilt 9 q, t));
+          |y.1 - 3 / 2 * q.1| < 1 / 2 ∧ |y.2.1| < 1 ∧ |y.2.2| < 1
+HH8.path_crossing : HH8.Crossing 9 10
+HH8.family_of_crossings : HH8.StripMap 9 10
+HH8.conditional_entropy (h : HH8.Remaining) :
+  IsCompact HH26.invariant ∧
+    HH26.P '' HH26.invariant = HH26.invariant ∧
+      Set.InjOn HH26.P HH26.invariant ∧
+        ContinuousOn HH26.P HH26.invariant ∧
+          ContinuousOn HH26.clock HH26.invariant ∧
+            (∀ x ∈ HH26.invariant, HH26.Starts x ∧ 15 < HH26.clock x ∧ HH26.clock x < 19) ∧
+              0 < ↑(Real.log HH26.rate) ∧ ↑(Real.log HH26.rate) ≤ Dynamics.coverEntropy HH26.P HH26.invariant
+'HH8.strip9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH8.full_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH8.path_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH8.family_of_crossings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH8.conditional_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled RoundEleven
+HH11.bridge : HH11.Bridge
+HH11.seventeen :
+  HH11.covered.card = 17 ∧
+    HH11.pending.card = 10 ∧
+      (HH11.covered ∪ HH11.pending).card = 27 ∧
+        (∀ (i j : ℤ), (i, j) ∈ HH11.covered ∪ HH11.pending ↔ HH.Edge i j) ∧
+          ∀ (i j : ℤ), (i, j) ∈ HH11.covered → HH26.TiltedEdge i j
+HH11.four : HH9.Joined (fun k => 3 + ↑k) 4
+HH11.passage : HH9.Joined (HH10.delayed 0) 16
+HH11.exact_paths : HH11.FourAtCenter ∧ HH11.LongAtCenter
+HH11.dynamics : ∃ δ ρ σ, 0 < δ ∧ 0 < ρ ∧ 0 < σ ∧ HH11.DynamicsOn δ ρ ∧ HH11.Instability δ σ
+HH11.continuum_at_center : HH11.Continuum HH26.J0
+HH11.remaining_iff : HH11.Remaining ↔ HH26.Tilted
+HH11.conditional (h : HH11.Remaining) :
+  ∃ δ, 0 < δ ∧ δ ≤ 1 / 1000 ∧ ∀ (J : ℝ), |J - HH26.J0| ≤ δ → HH9.ChaosAt J ∧ HH9.BinaryFactor J
+'HH11.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.seventeen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.passage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.delayed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.precise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.exact_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.dynamics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.continuum_at_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.remaining_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled RoundNine
+HH9.verified : HH26.TiltedEdge 7 8 ∧ HH26.TiltedEdge 8 9 ∧ HH26.TiltedEdge 9 10
+HH9.physical_passage :
+  ∃ δ,
+    0 < δ ∧
+      δ ≤ 1 / 1000 ∧
+        HH9.follows HH9.itinerary 3 δ ∧
+          HH9.History HH9.itinerary 3 δ ∧
+            ∀ z ∈ HH9.stays HH9.itinerary 3 δ,
+              50667958014 / 10 ^ 9 < HH9.totalTime 3 z ∧ HH9.totalTime 3 z < 50667958045 / 10 ^ 9
+HH9.exact_route (m n r : ℝ) (hm : m ∈ HHSection.U) (hn : n ∈ HHSection.U) (hr : r ∈ HHSection.U) :
+  ∃ s ∈ HHSection.U,
+    have x := HH26.tilt 7 (s, m, n);
+    HH9.Follows3 x ∧ HH9.SharpPath x ∧ HH26.ν 10 (HH26.P (HH26.P (HH26.P x))) = r
+HH9.from_flights (h : HH9.Flights) :
+  ∃ δ, 0 < δ ∧ δ ≤ 1 / 1000 ∧ ∀ (J : ℝ), |J - HH26.J0| ≤ δ → HH9.ChaosAt J ∧ HH9.BinaryFactor J
+'HH9.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.full7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.full8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.passage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.physical_passage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.sharp_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.exact_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.from_flights' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled RoundTen
+HH10.verified : HH10.Checked
+HH10.thirteen :
+  HH10.covered.card = 13 ∧
+    HH10.pending.card = 14 ∧
+      (HH10.covered ∪ HH10.pending).card = 27 ∧
+        (∀ (i j : ℤ), (i, j) ∈ HH10.covered ∪ HH10.pending ↔ HH.Edge i j) ∧
+          ∀ (i j : ℤ), (i, j) ∈ HH10.covered → HH26.TiltedEdge i j
+HH10.passage : HH9.Joined HH10.itinerary 9
+HH10.cycles : ∃ δ, 0 < δ ∧ δ ≤ 1 / 1000 ∧ ∀ (J : ℝ), |J - HH26.J0| ≤ δ → HH10.WholeOrbit J
+HH10.cycle_at_center : HH10.RefinedOrbit
+HH10.dynamics : ∃ δ ρ, 0 < δ ∧ 0 < ρ ∧ HH10.DynamicsOn δ ρ
+HH10.remaining_iff : HH10.Remaining ↔ HH26.Tilted
+HH10.conditional (h : HH10.Remaining) :
+  ∃ δ, 0 < δ ∧ δ ≤ 1 / 1000 ∧ ∀ (J : ℝ), |J - HH26.J0| ≤ δ → HH9.ChaosAt J ∧ HH9.BinaryFactor J
+'HH10.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.passage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.cycle_at_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.dynamics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.remaining_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Route9
+'HH9.realize_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.three_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled RouteTen
+'HH10.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.Nearby.long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.Nearby.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.Nearby.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.disjoint_exits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.Nearby.elapsed_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Rows
+'HHHit.rowA_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHHit.rowB_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHHit.rowC_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHHit.deriv_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Rows10X
+'HH9.S10.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.S10.terminalOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Rows11X
+'HH9.S11.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.S11.terminalOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Rows12X
+'HH9.S12.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.S12.terminalOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Rows13X
+'HH9.S13.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.S13.terminalOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Rows14X
+'HH9.S14.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.S14.terminalOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Rows15X
+'HH9.S15.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.S15.terminalOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Rows16X
+'HH9.S16.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.S16.terminalOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Rows17X
+'HH9.S17.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.S17.terminalOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Rows18X
+'HH9.S18.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.S18.terminalOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Rows19X
+'HH9.S19.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.S19.terminalOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Rows3X
+'HH9.S3.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.S3.terminalOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Rows4X
+'HH9.S4.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.S4.terminalOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Rows5X
+'HH9.S5.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.S5.terminalOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Rows6X
+'HH9.S6.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.S6.terminalOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Rows7X
+'HH9.S7.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.S7.terminalOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Rows8X
+'HH9.S8.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.S8.terminalOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled RowsTen0
+'HH10.S0.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S0.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S0.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S0.caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S0.ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled RowsTen1
+'HH10.S1.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S1.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S1.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S1.caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S1.ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled RowsTen2
+'HH10.S2.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S2.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S2.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S2.caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S2.ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled RowsTen20
+'HH10.S20.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S20.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S20.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S20.caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S20.ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled RowsTen21
+'HH10.S21.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S21.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S21.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S21.caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S21.ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled RowsTen22
+'HH10.S22.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S22.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S22.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S22.caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S22.ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled RowsTen23
+'HH10.S23.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S23.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S23.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S23.caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S23.ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled RowsTen24
+'HH10.S24.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S24.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S24.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S24.caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S24.ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled RowsTen25
+'HH10.S25.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S25.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S25.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S25.caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S25.ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Run9A
+compiled Run9B
+compiled Run9C
+compiled Run9D
+compiled Run9E
+compiled Run9F
+compiled Run9G
+compiled Run9H
+compiled Run9I
+compiled Run9J
+compiled Run9K
+compiled Run9L
+compiled Run9M
+compiled Run9N
+compiled Run9O
+compiled Run9P
+compiled RunTenA
+compiled RunTenB
+compiled RunTenC
+compiled RunTenD
+compiled RunTenE
+compiled RunTenF
+compiled RunTenG
+compiled RunTenH
+compiled RunTenI
+compiled RunTenJ
+compiled RunTenK
+compiled RunTenL
+compiled RunTenM
+compiled RunTenN
+compiled RunTenO
+compiled RunTenP
+compiled RunX10A
+compiled RunX10B
+compiled RunX10C
+compiled RunX10D
+compiled RunX10E
+compiled RunX10F
+compiled RunX10G
+compiled RunX10H
+compiled RunX10I
+compiled RunX10J
+compiled RunX10K
+compiled RunX10L
+compiled RunX10M
+compiled RunX10N
+compiled RunX10O
+compiled RunX10P
+compiled RunX11A
+compiled RunX11B
+compiled RunX11C
+compiled RunX11D
+compiled RunX11E
+compiled RunX11F
+compiled RunX11G
+compiled RunX11H
+compiled RunX11I
+compiled RunX11J
+compiled RunX11K
+compiled RunX11L
+compiled RunX11M
+compiled RunX11N
+compiled RunX11O
+compiled RunX11P
+compiled RunX12A
+compiled RunX12B
+compiled RunX12C
+compiled RunX12D
+compiled RunX12E
+compiled RunX12F
+compiled RunX12G
+compiled RunX12H
+compiled RunX12I
+compiled RunX12J
+compiled RunX12K
+compiled RunX12L
+compiled RunX12M
+compiled RunX12N
+compiled RunX12O
+compiled RunX12P
+compiled RunX13A
+compiled RunX13B
+compiled RunX13C
+compiled RunX13D
+compiled RunX13E
+compiled RunX13F
+compiled RunX13G
+compiled RunX13H
+compiled RunX13I
+compiled RunX13J
+compiled RunX13K
+compiled RunX13L
+compiled RunX13M
+compiled RunX13N
+compiled RunX13O
+compiled RunX13P
+compiled RunX14A
+compiled RunX14B
+compiled RunX14C
+compiled RunX14D
+compiled RunX14E
+compiled RunX14F
+compiled RunX14G
+compiled RunX14H
+compiled RunX14I
+compiled RunX14J
+compiled RunX14K
+compiled RunX14L
+compiled RunX14M
+compiled RunX14N
+compiled RunX14O
+compiled RunX14P
+compiled RunX15A
+compiled RunX15B
+compiled RunX15C
+compiled RunX15D
+compiled RunX15E
+compiled RunX15F
+compiled RunX15G
+compiled RunX15H
+compiled RunX15I
+compiled RunX15J
+compiled RunX15K
+compiled RunX15L
+compiled RunX15M
+compiled RunX15N
+compiled RunX15O
+compiled RunX15P
+compiled RunX16A
+compiled RunX16B
+compiled RunX16C
+compiled RunX16D
+compiled RunX16E
+compiled RunX16F
+compiled RunX16G
+compiled RunX16H
+compiled RunX16I
+compiled RunX16J
+compiled RunX16K
+compiled RunX16L
+compiled RunX16M
+compiled RunX16N
+compiled RunX16O
+compiled RunX16P
+compiled RunX17A
+compiled RunX17B
+compiled RunX17C
+compiled RunX17D
+compiled RunX17E
+compiled RunX17F
+compiled RunX17G
+compiled RunX17H
+compiled RunX17I
+compiled RunX17J
+compiled RunX17K
+compiled RunX17L
+compiled RunX17M
+compiled RunX17N
+compiled RunX17O
+compiled RunX17P
+compiled RunX18A
+compiled RunX18B
+compiled RunX18C
+compiled RunX18D
+compiled RunX18E
+compiled RunX18F
+compiled RunX18G
+compiled RunX18H
+compiled RunX18I
+compiled RunX18J
+compiled RunX18K
+compiled RunX18L
+compiled RunX18M
+compiled RunX18N
+compiled RunX18O
+compiled RunX18P
+compiled RunX19A
+compiled RunX19B
+compiled RunX19C
+compiled RunX19D
+compiled RunX19E
+compiled RunX19F
+compiled RunX19G
+compiled RunX19H
+compiled RunX19I
+compiled RunX19J
+compiled RunX19K
+compiled RunX19L
+compiled RunX19M
+compiled RunX19N
+compiled RunX19O
+compiled RunX19P
+compiled RunX3A
+compiled RunX3B
+compiled RunX3C
+compiled RunX3D
+compiled RunX3E
+compiled RunX3F
+compiled RunX3G
+compiled RunX3H
+compiled RunX3I
+compiled RunX3J
+compiled RunX3K
+compiled RunX3L
+compiled RunX3M
+compiled RunX3N
+compiled RunX3O
+compiled RunX3P
+compiled RunX4A
+compiled RunX4B
+compiled RunX4C
+compiled RunX4D
+compiled RunX4E
+compiled RunX4F
+compiled RunX4G
+compiled RunX4H
+compiled RunX4I
+compiled RunX4J
+compiled RunX4K
+compiled RunX4L
+compiled RunX4M
+compiled RunX4N
+compiled RunX4O
+compiled RunX4P
+compiled RunX5A
+compiled RunX5B
+compiled RunX5C
+compiled RunX5D
+compiled RunX5E
+compiled RunX5F
+compiled RunX5G
+compiled RunX5H
+compiled RunX5I
+compiled RunX5J
+compiled RunX5K
+compiled RunX5L
+compiled RunX5M
+compiled RunX5N
+compiled RunX5O
+compiled RunX5P
+compiled RunX6A
+compiled RunX6B
+compiled RunX6C
+compiled RunX6D
+compiled RunX6E
+compiled RunX6F
+compiled RunX6G
+compiled RunX6H
+compiled RunX6I
+compiled RunX6J
+compiled RunX6K
+compiled RunX6L
+compiled RunX6M
+compiled RunX6N
+compiled RunX6O
+compiled RunX6P
+compiled RunX7A
+compiled RunX7B
+compiled RunX7C
+compiled RunX7D
+compiled RunX7E
+compiled RunX7F
+compiled RunX7G
+compiled RunX7H
+compiled RunX7I
+compiled RunX7J
+compiled RunX7K
+compiled RunX7L
+compiled RunX7M
+compiled RunX7N
+compiled RunX7O
+compiled RunX7P
+compiled RunX7Q
+compiled RunX7R
+compiled RunX7S
+compiled RunX8A
+compiled RunX8B
+compiled RunX8C
+compiled RunX8D
+compiled RunX8E
+compiled RunX8F
+compiled RunX8G
+compiled RunX8H
+compiled RunX8I
+compiled RunX8J
+compiled RunX8K
+compiled RunX8L
+compiled RunX8M
+compiled RunX8N
+compiled RunX8O
+compiled RunX8P
+compiled RunX8Q
+compiled SampleTwelve
+'HH12.sampled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ScaleTwelve
+'HH12.transfer_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.transfer_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled SeedTen
+'HH10.seedOK' depends on axioms: [propext]
+'HH10.rounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled SeedTen0
+'HH10.S0.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled SeedTen1
+'HH10.S1.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled SeedTen2
+'HH10.S2.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled SeedTen20
+'HH10.S20.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled SeedTen21
+'HH10.S21.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled SeedTen22
+'HH10.S22.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled SeedTen23
+'HH10.S23.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled SeedTen24
+'HH10.S24.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled SeedTen25
+'HH10.S25.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Segment
+'HHHit.shared_past' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHHit.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHHit.flight' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Set9A
+compiled Set9B
+compiled Set9C
+compiled Set9D
+compiled Set9E
+compiled Set9F
+compiled Set9G
+compiled Set9H
+compiled Set9I
+compiled Set9J
+compiled Set9K
+compiled Set9L
+compiled Set9M
+compiled Set9N
+compiled Set9O
+compiled Set9P
+compiled SetX10A
+compiled SetX10B
+compiled SetX10C
+compiled SetX10D
+compiled SetX10E
+compiled SetX10F
+compiled SetX10G
+compiled SetX10H
+compiled SetX10I
+compiled SetX10J
+compiled SetX10K
+compiled SetX10L
+compiled SetX10M
+compiled SetX10N
+compiled SetX10O
+compiled SetX10P
+compiled SetX11A
+compiled SetX11B
+compiled SetX11C
+compiled SetX11D
+compiled SetX11E
+compiled SetX11F
+compiled SetX11G
+compiled SetX11H
+compiled SetX11I
+compiled SetX11J
+compiled SetX11K
+compiled SetX11L
+compiled SetX11M
+compiled SetX11N
+compiled SetX11O
+compiled SetX11P
+compiled SetX12A
+compiled SetX12B
+compiled SetX12C
+compiled SetX12D
+compiled SetX12E
+compiled SetX12F
+compiled SetX12G
+compiled SetX12H
+compiled SetX12I
+compiled SetX12J
+compiled SetX12K
+compiled SetX12L
+compiled SetX12M
+compiled SetX12N
+compiled SetX12O
+compiled SetX12P
+compiled SetX13A
+compiled SetX13B
+compiled SetX13C
+compiled SetX13D
+compiled SetX13E
+compiled SetX13F
+compiled SetX13G
+compiled SetX13H
+compiled SetX13I
+compiled SetX13J
+compiled SetX13K
+compiled SetX13L
+compiled SetX13M
+compiled SetX13N
+compiled SetX13O
+compiled SetX13P
+compiled SetX14A
+compiled SetX14B
+compiled SetX14C
+compiled SetX14D
+compiled SetX14E
+compiled SetX14F
+compiled SetX14G
+compiled SetX14H
+compiled SetX14I
+compiled SetX14J
+compiled SetX14K
+compiled SetX14L
+compiled SetX14M
+compiled SetX14N
+compiled SetX14O
+compiled SetX14P
+compiled SetX15A
+compiled SetX15B
+compiled SetX15C
+compiled SetX15D
+compiled SetX15E
+compiled SetX15F
+compiled SetX15G
+compiled SetX15H
+compiled SetX15I
+compiled SetX15J
+compiled SetX15K
+compiled SetX15L
+compiled SetX15M
+compiled SetX15N
+compiled SetX15O
+compiled SetX15P
+compiled SetX16A
+compiled SetX16B
+compiled SetX16C
+compiled SetX16D
+compiled SetX16E
+compiled SetX16F
+compiled SetX16G
+compiled SetX16H
+compiled SetX16I
+compiled SetX16J
+compiled SetX16K
+compiled SetX16L
+compiled SetX16M
+compiled SetX16N
+compiled SetX16O
+compiled SetX16P
+compiled SetX17A
+compiled SetX17B
+compiled SetX17C
+compiled SetX17D
+compiled SetX17E
+compiled SetX17F
+compiled SetX17G
+compiled SetX17H
+compiled SetX17I
+compiled SetX17J
+compiled SetX17K
+compiled SetX17L
+compiled SetX17M
+compiled SetX17N
+compiled SetX17O
+compiled SetX17P
+compiled SetX18A
+compiled SetX18B
+compiled SetX18C
+compiled SetX18D
+compiled SetX18E
+compiled SetX18F
+compiled SetX18G
+compiled SetX18H
+compiled SetX18I
+compiled SetX18J
+compiled SetX18K
+compiled SetX18L
+compiled SetX18M
+compiled SetX18N
+compiled SetX18O
+compiled SetX18P
+compiled SetX19A
+compiled SetX19B
+compiled SetX19C
+compiled SetX19D
+compiled SetX19E
+compiled SetX19F
+compiled SetX19G
+compiled SetX19H
+compiled SetX19I
+compiled SetX19J
+compiled SetX19K
+compiled SetX19L
+compiled SetX19M
+compiled SetX19N
+compiled SetX19O
+compiled SetX19P
+compiled SetX3A
+compiled SetX3B
+compiled SetX3C
+compiled SetX3D
+compiled SetX3E
+compiled SetX3F
+compiled SetX3G
+compiled SetX3H
+compiled SetX3I
+compiled SetX3J
+compiled SetX3K
+compiled SetX3L
+compiled SetX3M
+compiled SetX3N
+compiled SetX3O
+compiled SetX3P
+compiled SetX4A
+compiled SetX4B
+compiled SetX4C
+compiled SetX4D
+compiled SetX4E
+compiled SetX4F
+compiled SetX4G
+compiled SetX4H
+compiled SetX4I
+compiled SetX4J
+compiled SetX4K
+compiled SetX4L
+compiled SetX4M
+compiled SetX4N
+compiled SetX4O
+compiled SetX4P
+compiled SetX5A
+compiled SetX5B
+compiled SetX5C
+compiled SetX5D
+compiled SetX5E
+compiled SetX5F
+compiled SetX5G
+compiled SetX5H
+compiled SetX5I
+compiled SetX5J
+compiled SetX5K
+compiled SetX5L
+compiled SetX5M
+compiled SetX5N
+compiled SetX5O
+compiled SetX5P
+compiled SetX6A
+compiled SetX6B
+compiled SetX6C
+compiled SetX6D
+compiled SetX6E
+compiled SetX6F
+compiled SetX6G
+compiled SetX6H
+compiled SetX6I
+compiled SetX6J
+compiled SetX6K
+compiled SetX6L
+compiled SetX6M
+compiled SetX6N
+compiled SetX6O
+compiled SetX6P
+compiled SetX7A
+compiled SetX7B
+compiled SetX7C
+compiled SetX7D
+compiled SetX7E
+compiled SetX7F
+compiled SetX7G
+compiled SetX7H
+compiled SetX7I
+compiled SetX7J
+compiled SetX7K
+compiled SetX7L
+compiled SetX7M
+compiled SetX7N
+compiled SetX7O
+compiled SetX7P
+compiled SetX7Q
+compiled SetX7R
+compiled SetX7S
+compiled SetX8A
+compiled SetX8B
+compiled SetX8C
+compiled SetX8D
+compiled SetX8E
+compiled SetX8F
+compiled SetX8G
+compiled SetX8H
+compiled SetX8I
+compiled SetX8J
+compiled SetX8K
+compiled SetX8L
+compiled SetX8M
+compiled SetX8N
+compiled SetX8O
+compiled SetX8P
+compiled SetX8Q
+compiled SharedEnd9
+'HH9.Shared.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled SharedFlight9
+'HH9.Shared.seed_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.Shared.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.Shared.Prefix.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled SharedHit9
+'HH9.Shared.arrive' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled SharedRows9
+'HH9.Shared.row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.Shared.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Sharp9
+'HH9.Sharp.localize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.Sharp.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ShootGluing
+'HHGluing.characterize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHGluing.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Shooting
+'HHShooting.Data.Good.nonsingular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHShooting.Data.Good.into' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHShooting.Data.Good.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHShooting.Data.Good.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Slab
+'HHHit.Chain.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHHit.RowTest.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHHit.Window.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Speed9
+compiled StatementTwelve
+compiled StepSigns
+'HHTrial.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHTrial.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHTrial.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Stitch
+'HHHit.stitch' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Stress9
+'HH9.box_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.S7.box_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.S7.signed_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled StressTen
+'HH10.S0.raw_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S0.wrong_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S0.target_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Strip9
+HH8.strip9 : HH26.TiltedEdge 9 10
+'HH8.strip9' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled StripMap8
+'HH8.stripMap9' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled SweepTwelve
+'HH12.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.in_swept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.swept_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.swept_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.swept_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.swept_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.flow_homeo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.tick_homeo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.tick_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled SyncTwelve
+'HH12.core_track' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.sync_within' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.sync_clocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.sync_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Terminal9
+'HH9.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled TestTenA
+compiled TestTenB
+compiled TestTenC
+compiled TestTenD
+compiled TestTenE
+compiled TestTenF
+compiled TestTenG
+compiled TestTenH
+compiled TestTenI
+compiled TestTenJ
+compiled TestTenK
+compiled TestTenL
+compiled TestTenM
+compiled TestTenN
+compiled TestTenO
+compiled TestTenP
+compiled TestTools
+compiled TestX10A
+compiled TestX10B
+compiled TestX10C
+compiled TestX10D
+compiled TestX10E
+compiled TestX10F
+compiled TestX10G
+compiled TestX10H
+compiled TestX10I
+compiled TestX10J
+compiled TestX10K
+compiled TestX10L
+compiled TestX10M
+compiled TestX10N
+compiled TestX10O
+compiled TestX10P
+compiled TestX11A
+compiled TestX11B
+compiled TestX11C
+compiled TestX11D
+compiled TestX11E
+compiled TestX11F
+compiled TestX11G
+compiled TestX11H
+compiled TestX11I
+compiled TestX11J
+compiled TestX11K
+compiled TestX11L
+compiled TestX11M
+compiled TestX11N
+compiled TestX11O
+compiled TestX11P
+compiled TestX12A
+compiled TestX12B
+compiled TestX12C
+compiled TestX12D
+compiled TestX12E
+compiled TestX12F
+compiled TestX12G
+compiled TestX12H
+compiled TestX12I
+compiled TestX12J
+compiled TestX12K
+compiled TestX12L
+compiled TestX12M
+compiled TestX12N
+compiled TestX12O
+compiled TestX12P
+compiled TestX13A
+compiled TestX13B
+compiled TestX13C
+compiled TestX13D
+compiled TestX13E
+compiled TestX13F
+compiled TestX13G
+compiled TestX13H
+compiled TestX13I
+compiled TestX13J
+compiled TestX13K
+compiled TestX13L
+compiled TestX13M
+compiled TestX13N
+compiled TestX13O
+compiled TestX13P
+compiled TestX14A
+compiled TestX14B
+compiled TestX14C
+compiled TestX14D
+compiled TestX14E
+compiled TestX14F
+compiled TestX14G
+compiled TestX14H
+compiled TestX14I
+compiled TestX14J
+compiled TestX14K
+compiled TestX14L
+compiled TestX14M
+compiled TestX14N
+compiled TestX14O
+compiled TestX14P
+compiled TestX15A
+compiled TestX15B
+compiled TestX15C
+compiled TestX15D
+compiled TestX15E
+compiled TestX15F
+compiled TestX15G
+compiled TestX15H
+compiled TestX15I
+compiled TestX15J
+compiled TestX15K
+compiled TestX15L
+compiled TestX15M
+compiled TestX15N
+compiled TestX15O
+compiled TestX15P
+compiled TestX16A
+compiled TestX16B
+compiled TestX16C
+compiled TestX16D
+compiled TestX16E
+compiled TestX16F
+compiled TestX16G
+compiled TestX16H
+compiled TestX16I
+compiled TestX16J
+compiled TestX16K
+compiled TestX16L
+compiled TestX16M
+compiled TestX16N
+compiled TestX16O
+compiled TestX16P
+compiled TestX17A
+compiled TestX17B
+compiled TestX17C
+compiled TestX17D
+compiled TestX17E
+compiled TestX17F
+compiled TestX17G
+compiled TestX17H
+compiled TestX17I
+compiled TestX17J
+compiled TestX17K
+compiled TestX17L
+compiled TestX17M
+compiled TestX17N
+compiled TestX17O
+compiled TestX17P
+compiled TestX18A
+compiled TestX18B
+compiled TestX18C
+compiled TestX18D
+compiled TestX18E
+compiled TestX18F
+compiled TestX18G
+compiled TestX18H
+compiled TestX18I
+compiled TestX18J
+compiled TestX18K
+compiled TestX18L
+compiled TestX18M
+compiled TestX18N
+compiled TestX18O
+compiled TestX18P
+compiled TestX19A
+compiled TestX19B
+compiled TestX19C
+compiled TestX19D
+compiled TestX19E
+compiled TestX19F
+compiled TestX19G
+compiled TestX19H
+compiled TestX19I
+compiled TestX19J
+compiled TestX19K
+compiled TestX19L
+compiled TestX19M
+compiled TestX19N
+compiled TestX19O
+compiled TestX19P
+compiled TestX3A
+compiled TestX3B
+compiled TestX3C
+compiled TestX3D
+compiled TestX3E
+compiled TestX3F
+compiled TestX3G
+compiled TestX3H
+compiled TestX3I
+compiled TestX3J
+compiled TestX3K
+compiled TestX3L
+compiled TestX3M
+compiled TestX3N
+compiled TestX3O
+compiled TestX3P
+compiled TestX4A
+compiled TestX4B
+compiled TestX4C
+compiled TestX4D
+compiled TestX4E
+compiled TestX4F
+compiled TestX4G
+compiled TestX4H
+compiled TestX4I
+compiled TestX4J
+compiled TestX4K
+compiled TestX4L
+compiled TestX4M
+compiled TestX4N
+compiled TestX4O
+compiled TestX4P
+compiled TestX5A
+compiled TestX5B
+compiled TestX5C
+compiled TestX5D
+compiled TestX5E
+compiled TestX5F
+compiled TestX5G
+compiled TestX5H
+compiled TestX5I
+compiled TestX5J
+compiled TestX5K
+compiled TestX5L
+compiled TestX5M
+compiled TestX5N
+compiled TestX5O
+compiled TestX5P
+compiled TestX6A
+compiled TestX6B
+compiled TestX6C
+compiled TestX6D
+compiled TestX6E
+compiled TestX6F
+compiled TestX6G
+compiled TestX6H
+compiled TestX6I
+compiled TestX6J
+compiled TestX6K
+compiled TestX6L
+compiled TestX6M
+compiled TestX6N
+compiled TestX6O
+compiled TestX6P
+compiled TestX7A
+compiled TestX7B
+compiled TestX7C
+compiled TestX7D
+compiled TestX7E
+compiled TestX7F
+compiled TestX7G
+compiled TestX7H
+compiled TestX7I
+compiled TestX7J
+compiled TestX7K
+compiled TestX7L
+compiled TestX7M
+compiled TestX7N
+compiled TestX7O
+compiled TestX7P
+compiled TestX7Q
+compiled TestX7R
+compiled TestX7S
+compiled TestX8A
+compiled TestX8B
+compiled TestX8C
+compiled TestX8D
+compiled TestX8E
+compiled TestX8F
+compiled TestX8G
+compiled TestX8H
+compiled TestX8I
+compiled TestX8J
+compiled TestX8K
+compiled TestX8L
+compiled TestX8M
+compiled TestX8N
+compiled TestX8O
+compiled TestX8P
+compiled TestX8Q
+compiled Tiles
+'HHTiles.criteria' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled TiltChart
+'HH26.point_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH26.strip_spans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH26.patch_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Tilted
+'HH26.Tilted.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH26.Tilted.chaos' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled TimingAllTen
+'HH10.clockBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled TimingEleven
+'HH11.clocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.Clocks.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.Nearby.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.Clocks.delayed_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.Nearby.delayed_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.Clocks.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.Nearby.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.Clocks.sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.Nearby.sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.Nearby.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.Clocks.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.Nearby.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.Nearby.bridge_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.Clocks.standalone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.Nearby.standalone' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled TimingOrbitTen
+'HH10.WholeOrbit.refined' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled TimingRouteTen
+'HH10.elapsed_of_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.ClockBand.prefix_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.ClockBand.nine_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.ClockBand.zero_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled TimingTen
+'HH10.clockCorrection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.refinedTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled TimingTen0
+'HH10.S0.timing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S0.precise' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled TimingTen1
+'HH10.S1.timing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S1.precise' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled TimingTen2
+'HH10.S2.timing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S2.precise' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled TimingTen20
+'HH10.S20.timing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S20.precise' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled TimingTen21
+'HH10.S21.timing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S21.precise' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled TimingTen22
+'HH10.S22.timing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S22.precise' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled TimingTen23
+'HH10.S23.timing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S23.precise' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled TimingTen24
+'HH10.S24.timing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S24.precise' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled TimingTen25
+'HH10.S25.timing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH10.S25.precise' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Tol8
+compiled Trace
+'HHTiles.data_ok' does not depend on any axioms
+compiled Transit8
+'HHTransit.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHTransit.arrive' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Translate9
+'HH9.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.shift10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.self_from_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Transport8
+'HH8.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH8.complete9' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Transport9
+'HH9.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH9.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Tube
+'HHBox.B.tube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHBox.Run.enclose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHBox.Run.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Tube8
+'HH8.tube' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Unchart
+'HHHit.unchart_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHHit.unchart_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHHit.physical_unchart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHHit.evolves_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Vel
+'HHBox.vel_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Verified
+'HHTiles.data_ok' does not depend on any axioms
+'HHResult.from_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHResult.factor_from_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHFlow.continuous_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHFlow.return_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHFlow.continuous_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHFlow.from_flights' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Vertices
+'HH26.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH26.First.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled ViaWindows
+'HHHit.from_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHHit.baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Voltage8
+'HH8.voltage_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Voltage9
+'HH9.voltage_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled VoltageFace
+'HHError.vface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHError.vabs' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Walk
+'HHBox.Leg.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HHBox.launch' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled WitnessEleven
+'HH11.witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH11.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled Wrap8
+'HH8.wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH8.Frame.holds.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled WrapEnds8
+'HH8.start_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH8.finish_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled RoundTwelve
+HH12.last_ten : HH12.Ten
+'HH12.last_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+HH12.all_edges : HH26.Tilted
+'HH12.all_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+HH12.twenty_seven :
+  (HH11.covered ∪ HH11.pending).card = 27 ∧
+    (∀ (i j : ℤ), (i, j) ∈ HH11.covered ∪ HH11.pending ↔ HH.Edge i j) ∧
+      ∀ (i j : ℤ), (i, j) ∈ HH11.covered ∪ HH11.pending → HH26.TiltedEdge i j
+'HH12.twenty_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+HH12.positive_entropy : HH12.RobustPositiveEntropy
+'HH12.positive_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+HH12.at_center : HH12.PositiveEntropy (78575827403 / 10 ^ 10)
+'HH12.at_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+HH12.quantitative : ∃ δ, 0 < δ ∧ δ ≤ 1 / 1000 ∧ ∀ (J : ℝ), |J - HH26.J0| ≤ δ → HH12.Quantified J
+'HH12.quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+HH12.center : HH12.Quantified HH26.J0
+'HH12.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+HH12.section_entropy :
+  0 < ↑(Real.log HH26.rate) ∧
+    ↑(Real.log HH26.rate) ≤ Dynamics.coverEntropy (HH8.nextAt HH26.J0) (HH9.coreAt HH26.J0) ∧
+      Dynamics.coverEntropy (HH8.nextAt HH26.J0) (HH9.coreAt HH26.J0) < ⊤
+'HH12.section_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+HH12.binary_factor : HH9.BinaryFactor HH26.J0
+'HH12.binary_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 1797 modules
