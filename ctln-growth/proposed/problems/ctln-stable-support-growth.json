@@ -1,0 +1,20 @@
+{
+  "id": "ctln-stable-support-growth",
+  "title": "Exponential growth of strictly stable CTLN supports beyond the target-free clique rate",
+  "statement": "Use the missing-arc matrix of the 22-position block specified in the accompanying Lean statement. Join k copies with all cross-arcs both ways. Replace each position by three independent vertices and add up to 65 isolated vertices to reach n = 66k + r. For every positive drive, 0 < ε < 1 and 0 < δ ≤ 2.3ε, prove that the resulting CTLN admits a family of (3^22+3^6)^k distinct strictly stable fixed-point supports for n ≥ 66, with limiting lower exponential rate strictly above 3^(1/3). In particular this includes the standard legal pair. The count is a lower bound on all stable supports.",
+  "why_open": "The original catalogue asks about small counterexamples. This proposed follow-up asks whether the per-neuron exponential growth rate can strictly exceed the largest possible target-free clique rate. We submit a candidate statement and proof together for review. No claim of priority is made.",
+  "verify": "lean",
+  "verify_note": "Check the clone and padding conventions, strict inactive inequalities and the active Jacobian eigenmode condition. Then check the limiting lower bound using the fixed graph family. The accompanying source is a candidate proof.",
+  "fields": [
+    "Neuroscience",
+    "Dynamical Systems",
+    "Combinatorics"
+  ],
+  "references": [
+    "https://arxiv.org/abs/1909.02947",
+    "https://arxiv.org/abs/2607.21396",
+    "https://github.com/lefttosolve-bio/left-to-solve-biology/pull/268",
+    "https://github.com/lefttosolve-bio/left-to-solve-biology/pull/343"
+  ],
+  "proposer": "bigdog69-lab"
+}
