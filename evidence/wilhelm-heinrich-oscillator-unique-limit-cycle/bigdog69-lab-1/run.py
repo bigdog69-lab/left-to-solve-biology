@@ -1,6 +1,6 @@
 """Wilhelm–Heinrich, partial uniqueness only. See README.md for the domains.
 
-Exact scalar certificates and polynomial identities for Parts A, B and C.
+Integer and rational checks for Parts A through E.
 The analytic reduction, including Smith's theorem, needs human review.
 """
 import json
@@ -493,6 +493,403 @@ def check_boxes():
     require(b*d/(a+c)**2 <= F(1, 1600) and 1/(a+c)-1 <= F(1, 10000))
     a, b = F(1, 10), F(1, 7)
     require(0 < a <= b and 1/b >= 7)
+    # K = 2/(u3+u5), ratio min/max >= a/b on each square.
+    for a, b, low, high in [
+            (F(38, 100), F(40, 100), 2+F(1, 27), F(107, 40)),
+            (F(24, 100), F(26, 100), F(85, 32), F(59, 8))]:
+        require(0 < a < b and a/b >= F(9, 10) and low <= 1/b < 1/a <= high)
+
+
+def check_harmonic():
+    # Part D. Exclusion of nonattracting cycles at near-equal rates.
+    D, z0 = F(27, 40), F(62, 100)
+    eps = F(1, 361)
+    c0 = 1-eps
+    scale = 10**12
+
+    def rnd(x):
+        return F((x*scale+F(1, 2))//1, scale)
+
+    def sqrt_down(x):
+        require(x >= 0)
+        return F(isqrt((scale**2*x)//1), scale)
+
+    def root(x):
+        return sqrt_down(x)+F(1, scale)
+
+    def symbol(n, w):
+        s = n*w
+        return (1-s*s)/(1+s*s)**2, -2*s/(1+s*s)**2
+
+    def grid():
+        c = F(0)
+        for _ in range(5):
+            c = sqrt_down((1+c)/2)
+        s = sqrt_down(1-c*c)
+        require(F('0.04') < s < F('0.1'))
+        x, y = F(1), F(0)
+        for _ in range(128):
+            yield x, y, rnd(x*x-y*y), rnd(2*x*y)
+            x, y = rnd(c*x-s*y), rnd(s*x+c*y)
+
+    def upper(A, B, C):
+        # Upper bound for Aq - Bq^2 - Cq^3 on q >= -1.
+        require(C > 0)
+        end = C-B-A
+        disc = B*B+3*A*C
+        if disc <= 0:
+            return end
+        h = root(disc)
+        if h-B < -3*C:
+            return end
+        return max(end, (2*h*disc-3*B*disc+B**3)/(27*C*C))
+
+    def phase():
+        coeff = [(-1723, -847), (-389, 2572), (-137, -1191), (-202, 102), (359, -25), (-135, 60)]
+        gamma = F('.1766')
+        for i in range(-256, 257):
+            t = F(i, 256)
+            for sign in (1, -1):
+                x, y = sign*(1-t*t)/(1+t*t), sign*2*t/(1+t*t)
+                r, s, H = F(1), F(0), F(1)
+                for a, b in coeff:
+                    r, s = r*x-s*y, r*y+s*x
+                    H += (a*r+b*s)/10000
+                B = 4*gamma + H*F(3, 2)*(1+x)
+                A = F('.9944')-H*(1+x+F(3, 2)*y)
+                # Include 0.006(1+q^2) for angular interpolation.
+                require(H-gamma*D-z0-F('.006') > upper(A, B-F('.006'), gamma))
+
+    def check(lo, hi):
+        m, rad = (lo+hi)/2, (hi-lo)/2
+        t, u = lo*lo, hi*hi
+        # Project on a direction from the midpoint of the interval.
+        e, f = symbol(1, m)
+        e, f = (2+D)*e, -(m+(2+D)*f)
+        alpha = max(F(0), F('.55')*(F('.86')-m))
+        e, f = e+alpha*f, f-alpha*e
+        den = root(e*e+f*f)
+        e, f = e/den, f/den
+        require(e >= 0 and f >= 0 and e*e+f*f <= 1)
+        k, l = symbol(1, hi)
+        n = e*k-f*l
+        left = 2*n-hi*f
+        require(left >= 0 and n >= 0)
+
+        # Schur bounds for the high harmonics
+        G = (1-t)/(1+t)**2
+
+        def c(j):
+            return (4+((2*j+1)**2*t*t+4*t)/((j*j*t-1)*((j+1)**2*t-1)))/c0**2
+
+        c1 = (max((2-5*t)**2, (2*c0-5*u)**2)+4*u)/((max(0,c0-t)**2+4*t)*(4*t-1))
+        R = max(F('2.071')+4*(m-F('.62'))**2, F('-.69')+F('3.6')*m, F('.54')/root(G))
+        T = (R+sqrt_down(R*R-c(8)))/2
+        require(T*(R-T) >= c(8)/4)
+        for j in range(7, 1, -1):
+            require(T > 0)
+            T = R-c(j)/(4*T)
+        require(T > 0)
+        h = max(F(0), min(F(1), max(F('3.31')-F('3.87')*m, F('2.71')-F('3')*m)))
+        a = R*G+c1*(1-h)**2/(4*T)
+        r, s = symbol(2, m)
+        x, y = symbol(-1, m)
+        r, s = r+x, s+y
+        v, b = -h*(e*r-f*s), -h*(f*r+e*s)
+        vb = root(v*v+b*b)
+        # Replace the second coefficient by its midpoint value.
+        err = h*(rad*(4/(1+4*t)/sqrt_down(1+4*t)+2/(1+t)/sqrt_down(1+t))+F(3, 2)*eps/c0)
+        err *= (root(25+24*u+16*u*u)+eps)*root(D/6)+D*root(1+u)
+        err += (2+D)*F(3, 4)*eps/c0+eps*(a+vb)*root(D/3)
+
+        # Pointwise cubic bound at the angular nodes
+        H = max(n, F('3.0')-F('2.88')*m)
+        if m > F(96, 100):
+            H = F('.4')
+        if m > F('.98'):
+            H = min(F('.475'), 5*a)
+        m1 = min(F('.93')*H, 2*a*a/H)
+        require(0 <= m1 <= (4+c0)*H)
+        y = 2*m
+        U, V = a*(5-m*m), a*4*m
+        W, Z = v*(5-y*y)-b*4*y, b*(5-y*y)+v*4*y
+        L, M = 4*v-b*3*m, 4*b+v*3*m
+        S = 0
+        for c, s, t1, t2 in rows:
+            A = U*c+V*s+W*t1+Z*t2-m1
+            B = 4*H-a*(4*c+F(3, 2)*m*s)-L*t1-M*t2
+            C = H-a*c-v*t1-b*t2
+            S += rnd(upper(A, B, C))+F(1, scale)
+        S /= len(rows)
+        # Interpolation in angle and variation in frequency
+        err += F('0.00032')*((6*a+36*vb)*root(D/3)+(F(3, 2)*a+8*vb)*D)
+        err += rad*((5*a+12*vb)*root(D/3)+(a/2+vb)*D)
+        require(c0*left+(c0*n-H)*(D if c0*n <= H else F(1, 27)) > S+err)
+
+    phase()
+    rows = list(grid())
+    for i in range(1240, 1280):
+        check(F(i, 2000), F(i+1, 2000))
+    for i in range(640, 1000):
+        check(F(i, 1000), F(i+1, 1000))
+
+
+def check_sections():
+    # Part E. Every integer array uses the common scale D.
+    import numpy as np
+
+    D, H = 1 << 29, 361
+    mx, mn = np.maximum, np.minimum
+
+    def guard(ok):
+        require(np.all(ok))
+
+    def up(x, d=D):
+        return -((-x)//d)
+
+    def expo(x):
+        guard(x <= 0)
+        z = up(mx(x, -128*D), 128)
+        # Horner with negative z requires alternating directions.
+        v = D
+        for i in (4, 3, 2, 1):
+            v = D + (up(z*v, i*D) if i % 2 else (z*v)//(i*D))
+        for _ in range(7):
+            v = up(v*v)
+        return v
+
+    def expfrac(k):
+        require(-4 <= k <= 192)
+        p = q = F(1)
+        for i in range(1, 32):
+            p = p*k/(64*i)
+            q += p
+        m = up((q+abs(p))*D, 1)
+        require((q-abs(p))*D >= m-1 and 0 < m <= 21*D)
+        return m
+
+    def back(L, V, R, upper, ep, em):
+        # Test y(0) >= R if upper, y(0) <= R otherwise.
+        X, Y, Z = 2*D//128, R//64, V//32
+        ok = R >= 0
+        for i in range(192):
+            if upper:
+                a = up(ep[i+1]*Z, 2*D) - (L+D)//64
+                t = mn(a, D)
+                J = mn(5*D, up(X*(D+t+up(t*t))))
+                J = np.where(a > D, 5*D, J)
+                U = mx(Y-up(mx(X, J), 32)-up(Z, 128*H), 0)
+                Z = Z-U//32
+                ok &= Z >= 0
+                Z = mx(Z, 0)
+            else:
+                a = em[i]*mx(0, Z-up(Y, 32))//(2*D) - up(L+D, 64)
+                J = mn(5*D, X*(D+a)//D)
+                U = Y-(mn(X, J)*(H-1))//(32*H)
+                ok &= U >= 0
+                Z = mx(Z-up(Y, 32), 0)
+                U = mx(U, 0)
+            X, Y = J, U
+        return ok
+
+    def boxes(lo, hi, d, div):
+        step = D//d
+        require(lo % step == hi % step == D % d == 0)
+        L, B = np.meshgrid(np.arange(lo, hi, step, dtype=np.int64),
+                           np.arange(0, hi, step, dtype=np.int64))
+        take = B <= L
+        L, B = L[take], B[take]
+        U, C = L+step, B+step
+        ep = [expfrac(i) for i in range(193)]
+        em = [e-1 for e in ep]
+        out = []
+        for upper in (False, True):
+            l, u = 0, U
+            for _ in range(9):
+                m = (l+u)//2
+                guard(m % 64 == 0)
+                possible = back(L if upper else U, C if upper else B,
+                                m, upper, ep, em)
+                l, u = np.where(possible == upper, m, l), np.where(possible == upper, u, m)
+            out.append(u if upper else l)
+        y, z = out
+        A = np.array([L, U, B, C, y, z])[:, (y <= z) & (y < 2*D)]
+        splits = []
+        for j in range(div):
+            q = A.copy()
+            q[4] = A[4]+j*(A[5]-A[4])//div
+            q[5] = A[4]+(j+1)*(A[5]-A[4])//div
+            splits.append(q)
+        cover = np.hstack(splits)
+        guard(cover % 128 == 0)
+        return cover
+
+    def comp(M, N, P, xa, e):
+        # Scales of G are 64, 64, 256. The time step is 1/32.
+        for v in (M, N, P):
+            guard((0 <= v) & (v <= 3*D))
+        guard((0 <= xa) & (xa <= 4*D))
+        a1, a2, a3 = m, t, r = M, N, P
+        for j in range(1, 6):
+            m, t, r = up(m+t, 32*j), up(t+4*r+up(m, H), 32*j), up(xa*m, j*D)
+            a1, a2, a3 = a1+m, a2+t, a3+r
+        g = up(mx(16*m, mx(2*t, r))*10*7, 16*6*(7*32-10))
+        return up((a1+g)*e), up((a2+8*g)*e), up((a3+16*g)*e)
+
+    def rad(X):
+        return abs(X[1])+abs(X[2])+abs(X[3])+abs(X[4])
+
+    def ab(X):
+        return abs(X[0])+rad(X)
+
+    def hi(X):
+        return X[0]+rad(X)
+
+    def pulse(l, u, b, c, y, z, direct):
+        zeros = l*0
+        X = np.array([zeros+D//64, zeros, zeros, zeros, zeros])
+        Y = np.array([(y+z)//128, zeros, zeros, (z-y)//128, zeros])
+        V = np.array([(b+c)//64, zeros, (c-b)//64, zeros, zeros])
+        La = np.array([(l+u)//64, (u-l)//64, zeros, zeros, zeros])
+        Q = 0*X
+        rq = rx = ry = rv = zeros
+        M = N = zeros+D//64
+        P = zeros+D//256
+        e = expfrac(-4)
+        crossed, done = zeros > 0, zeros > 0
+        for k in range(256 if direct else 128):
+            guard(ab(Y) <= 4*D)
+            W = La-V
+            Xs, Ws = [X], [W]
+            xp, yp, vp = X, Y, V
+            xh, yh, vh = X, Y, V
+            sx = sw = loss = 0
+            xaff, waff = rad(X), rad(W)
+            sa, sb = ab(X), ab(W)
+            # Degree five in time, affine in the four box coordinates.
+            for i in range(5):
+                Q = Q+Ws[i]//(i+1)
+                t = 0
+                guard((sa <= 3*D) & (sb <= 3*D))
+                for j in range(i+1):
+                    U, R = Xs[j], Ws[i-j]
+                    A = U*R[0]+U[0]*R
+                    A[0] = U[0]*R[0]
+                    t = t+A
+                # eta = (1 + fourth coordinate)/(2H).
+                J = vp-4*xp
+                loss += rad(J)
+                J[4] += J[0]
+                yp1 = ((2*xp-yp)*(4*H)+J)//(128*H*(i+1))
+                xp, yp, vp = t//((i+1)*D), yp1, (2*yp-vp)//(32*(i+1))
+                xh, yh, vh = xh+xp, yh+yp, vh+vp
+                Xs.append(xp)
+                Ws.append(-vp)
+                xaff, waff = xaff+rad(xp), waff+rad(vp)
+                sa, sb = sa+ab(xp), sb+ab(vp)
+                if i >= 1:
+                    sx, sw = sx+ab(xp), sw+ab(vp)
+            guard((sa <= 3*D) & (sb <= 3*D))
+            xm = mx(ab(X), ab(xh))+sx
+            wm = mx(W[0], La[0]-vh[0])+waff+sw
+            sx = R = 0
+            for j in range(6):
+                R += ab(Ws[5-j])
+                sx += ab(Xs[j])*R
+            sx = up(sx, 6*D)+up(xaff*waff)+25
+            sy = up(ab(2*xp-yp), 192)+25
+            sv = up(ab(2*yp-vp), 192)+25
+            guard((rx < D) & (ry < D) & (rv < D) & (sx < D) & (sv < D//32))
+            # Error bounds up to first contact with either trial radius.
+            pad = D//256 if direct else D//32
+            dy = ry+D//16
+            dv = rv+up(dy, 16)+sv
+            sy += up(loss+2*ab(vp-4*xp)+2*dv+8*(rx+pad), 128*H)
+            guard((sy < D//32) & (sy+up(rx+pad, 16) < D//16))
+            vx = rv+up(ry+up(rx+pad, 16)+sy, 16)+sv
+            v1 = rv+sv+up(ry+sy, 16)
+            cap = rx+sx+up(xm*v1)
+            rc = D-mx(0, wm+vx)-up(xm, 256)
+            guard((rc > D//5) & (xm <= 4*D))
+            rt = up(cap*D, rc)
+            guard(rt < rx+pad)
+            yt = ry+sy+up(rt, 16)
+            vt = rv+sv+up(yt, 16)
+            den = D-wm-vt
+            guard(den > D//5)
+            rx = up(rx*D, den)+up((sx+up(xm*vt))*D, mn(D, den))
+            ry = up(ry*32, 33)+sy+up(rt, 16)
+            rv = up(rv*32, 33)+sv+up(yt, 16)
+            rq = rq+vt+up(ab(vp), 6)+25
+            xa = xm+rt
+            if direct and k >= 200:
+                # Exclude T anywhere in the step, unless already finished.
+                ymax = hi(Y)+yt+up(xa, 16)+up(3*D, 32*H)
+                vmax = hi(V)+vt+up(ymax, 16)
+                guard(done | (xa < D//64) | (vmax < b//32) | (ymax < y//64))
+            X, Y, V = xh, yh, vh
+            M, N, P = comp(M, N, P, xa, e)
+            if direct:
+                crossed |= hi(X)+rx < D//64
+                excluded = (X[0]-rad(X)-rx > D//64) & crossed
+                stable = (hi(X)+rx < D//64) & (mx(M, mx(N, 4*P)) < D//64)
+                if k >= 191:
+                    done |= excluded | stable
+                    if done.all():
+                        return
+                    for A in (X, Y, V):
+                        A[:, done] = 0
+                    for a in (rx, ry, rv):
+                        a[done] = 0
+        require(not direct)
+        tail(La, Y, V, Q, ry, rv, rq, M, N, P, b, hi(X)+rx)
+
+    def tail(L, Y, V, Q, Ry, Rv, Rq, M, N, P, b, x0):
+        guard((ab(Y) <= 4*D) & (ab(V) <= 4*D) & (Ry <= 2*D) & (Rv <= 2*D))
+        U, B = hi(Y)+Ry, hi(V)+Rv
+        guard((x0 < D//64) & (V[0]-rad(V)-Rv >= 2*U))
+        done = b < 0
+        e, e2 = expfrac(-2), expfrac(-4)
+        last = x0
+        for k in range(1, 225):
+            es = int(expo(np.int64(-k*(D//32))))
+            a, r = D-es, D-up(es*(32+k), 32)
+            require(a >= 0 and r >= 0)
+            t = Q+k*L-32*up(a*V)-64*up(r*Y)
+            high = hi(t)+32*up(a*Rv)+64*up(r*Ry)+Rq+500
+            xa = up(expo(mn(high, 0)), 64)
+            xmax = mx(last, xa)
+            if 128+k > 200:
+                guard(done | (xmax < D//64))
+            last = xa
+            xmax = mn(xmax, D//64)
+            guard((U >= 0) & (U <= 4*D) & (B >= 0) & (B <= 4*D))
+            f = xmax+up(mx(2*U, mx(B, D//16)), 4*H)
+            U, B = (up(U*e)+up(2*(D-e+1)*f),
+                    up((B+up(U, 16))*e)+up(4*(D-(e-1)*33//32)*f))
+            M, N, P = comp(M, N, P, xmax, e2)
+            m = mx(M, mx(N, 4*P))
+            q = D+mx(0, 32*(L[0]-L[1])-b)
+            j = up(2*D*D, q)
+            z = mx(64*U, 32*B)+up(j*D, q)+up(b, H)
+            done |= (m < D//64) | (z < b) | ((b >= 2*D) & (mx(64*U, 32*B) < b))
+            if done.all():
+                return
+        guard(done)
+
+    # Coverage, including overlaps with Parts A, D and C.
+    require(F(360, 361) == F(4*9*10, (9+10)**2))
+    require(F(360, 361)/(10+16*F(360, 361)) >= F(1, 27))
+    require(F(2)+F(27, 40) >= F(85, 32))
+    require(7*(1+F(1, 19)) <= F(59, 8))
+    require(F(59, 8)*(1+F(59, 8))**2*F(361, 360) < 640)
+    for lo, upper, d, div, direct, count in (
+            (85, 108, 64, 4, True, 29400),
+            (108, 236, 16, 2, False, 7496)):
+        A = boxes(D*lo//32, D*upper//32, d, div)
+        require(A.shape == (6, count))
+        for batch in np.array_split(A, max(1, count//4000), axis=1):
+            pulse(*batch, direct)
 
 
 if __name__ == "__main__":
@@ -502,4 +899,6 @@ if __name__ == "__main__":
     check_slope(F(7))
     check_pulse()
     check_boxes()
+    check_harmonic()
+    check_sections()
     print(json.dumps({"interval": ["1", "1"]}))
