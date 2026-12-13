@@ -1,6 +1,6 @@
 # Wilhelm–Heinrich uniqueness at normalized gain ≥ 2 and a proposed proof for every gain above onset
 
-**Round 8, partial certified-computation result for [the project question](https://lefttosolve.com/biology/p/wilhelm-heinrich-oscillator-unique-limit-cycle).** Assume positive rates. Set
+**Round 9, partial certified-computation result for [the project question](https://lefttosolve.com/biology/p/wilhelm-heinrich-oscillator-unique-limit-cycle).** Assume positive rates. Set
 
 $$
 k=\kappa_1-\kappa_4,\quad S=\kappa_3+\kappa_5,\quad
@@ -19,8 +19,9 @@ Write $R$ for the larger of $\kappa_3,\kappa_5$ divided by the smaller, $\mu=1/R
 
 The submitted interval $[1,1]$ applies only to this union. The proof uses the equivalent-argument option in the verification note. Strict transverse stability at **every** possible cycle, Smith's convergence theorem and connectedness give existence and uniqueness. The computer checks the numerical inequalities and enclosures specified in the replay guide. The analytic arguments require review.
 
-**New in [Round 8](../../../notes/wilhelm-heinrich-oscillator-unique-limit-cycle/bigdog69-lab-1.md).** The accompanying note proposes a proof of uniqueness for **all** positive rates above onset. We submit that argument for mathematical review separately from the interval claim. The verification note requires a full Lean proof for the general case. The current formalization proves a conditional version of the proposed statement.
+**[Round 9](../../../notes/wilhelm-heinrich-oscillator-unique-limit-cycle/bigdog69-lab-1.md).** The accompanying note proposes a proof of uniqueness for **all** positive rates above onset. We submit that argument for mathematical review separately from the interval claim. The verification note requires a full Lean proof for the general case. The current formalization proves a conditional version of the proposed statement.
 
+* **New route in T–W.** A shifted weight replaces the multivariable sign calculation. The new pulse proof uses inequalities for a single crest and two exponential moments, including the equal-rate case. A direct shooting-Jacobian calculation tests orientation and a connected section in the positive region suffices for the basin argument. The Lean reduction takes explicit flow, spectral and shooting data. Section X of the note gives the outstanding obligations.
 * **Direct extension in Q.** Compared with [Round 7](https://github.com/bigdog69-lab/left-to-solve-biology/tree/b5fcc66d84e59fa8c57df7d3db25c467e74b246b/evidence/wilhelm-heinrich-oscillator-unique-limit-cycle/bigdog69-lab-1), Q lowers the uniform gain threshold from 3 to 2. It covers the previously unresolved example $R=8$, $m=2$, corresponding to $(u_3,u_5)=(1/18,4/9)$. It bounds the first moment of the pulse and uses two chords to rule out a return when the inhibitor would drop below its own minimum.
 * **All gains in R.** At a putative neutral cycle, increasing the action increases the speed through each interior level of the Perron slope. Testing this variation against a convex cubic and a second weight forces the derivative of the dominant multiplier to be negative. At a largest gain where strict stability fails, this sign produces an unstable cycle at a larger gain, a contradiction. This proof uses the bounds from Round 7 and does not depend on Q.
 * **Exact arithmetic in S.** The same variation, a different choice of weight and the high-gain bound in C suffice without the floating-point enclosures. The largest new polynomial sign test checks 3,584 positive coefficients. The two approaches share the local dynamical argument, which needs independent review.
@@ -48,6 +49,9 @@ The submitted interval $[1,1]$ applies only to this union. The proof uses the eq
 | Q | $2\le m\le3$ | Two chords for the return test and first moments for the growth estimate |
 | R (note) | All $m>1$ | Chord variation and the largest gain at which stability could fail |
 | S (note) | All $m>1$ | Alternative to the regional estimates in R, using C and exact arithmetic |
+| T–U (note) | All $m>1$ | Shifted chord through $11c$, then a pulse estimate with exponential weights |
+| V–W (note) | Local and global steps | Shooting orientation, transverse spectrum, convergence and connectedness |
+| X (note) | Formal boundary | Inputs still needed to conclude the exact Lean theorem |
 
 ### Coverage of the interval claim
 
@@ -76,7 +80,7 @@ In coordinates $(u_3,u_5)=(\kappa_3/k,\kappa_5/k)$, write $t=u_3+u_5$. Then $\de
 * E contains $[0.24,0.26]^2$, $[1/6,1/5]\times[3/10,1/3]$ and $[1/10,3/25]\times[9/25,2/5]$.
 * F contains $[10^{-20},2\cdot10^{-20}]\times[0.981,0.99]$.
 
-Run **python3 -I run.py** with the project's pinned packages. A–D, F, H, I, J1 and N use integer or rational bounds. The D and J1 replays together cover 28,728 phase inequalities and 10,598 final harmonic rectangles. H covers 571 peak intervals in 1,241,231 integer mesh steps. N adds 316 closed peak intervals in 445,626 integer mesh steps and an exact check of the small-peak bounds. E, J2–J4, O, P and Q use NumPy binary64 arithmetic with explicit error allowances. The scalar replays at the end resolve 80,847 forward leaves for E, 140,712 for J2–J4, 9,432 for O and 11,604 for P. The NumPy calculation in Q makes 6,060 forward attempts, resolving 5,699 leaves at depth at most three. It excludes 4,072 and verifies strict stability for 1,627. The replay also tests the algebraic identities of R and the exact coefficient signs of S.
+Run **python3 -I run.py** with the project's pinned packages. A–D, F, H, I, J1 and N use integer or rational bounds. The D and J1 replays together cover 28,728 phase inequalities and 10,598 final harmonic rectangles. H covers 571 peak intervals in 1,241,231 integer mesh steps. N adds 316 closed peak intervals in 445,626 integer mesh steps and an exact check of the small-peak bounds. E, J2–J4, O, P and Q use NumPy binary64 arithmetic with explicit error allowances. The scalar replays at the end resolve 80,847 forward leaves for E, 140,712 for J2–J4, 9,432 for O and 11,604 for P. The NumPy calculation in Q makes 6,060 forward attempts, resolving 5,699 leaves at depth at most three. It excludes 4,072 and verifies strict stability for 1,627. The replay also tests the algebraic identities of R and the exact coefficient signs of S. It also checks rational bounds for the constants in U3a and U4–U6. The alternative U3b is checked separately in Lean.
 
 For a short replay of the finite calculations used by the second proof in the note, run this in the evidence directory. The identity check also includes earlier algebra. This command leaves the other regions out of the replay.
 
@@ -88,15 +92,16 @@ ns["check_identity"]()
 ns["check_slope"](ns["F"](7))
 ns["check_pulse"]()
 ns["check_chord"]()
-print("C, R and S arithmetic passed")
+ns["check_weighted_pulse"]()
+print("C, R, S and U arithmetic passed")
 PY
 ```
 
-The local project runner with Python 3.12, the pinned packages, one CPU and the unshare sandbox completed in 322 seconds with program exit 0, within the 600-second limit. It reproduced $[1,1]$ by exact rational comparison. Supplying the base problem file gave **needs review** (runner exit 3) because there is no machine-readable target. This check does not certify the analytic argument or decide whether the claim answers the question.
+The local project runner with Python 3.12, the pinned packages, one CPU and the unshare sandbox completed in 398 seconds with program exit 0, within the 600-second limit. It reproduced $[1,1]$ by exact rational comparison. Supplying the base problem file gave **needs review** (runner exit 3) because there is no machine-readable target. This check does not certify the analytic argument or decide whether the claim answers the question.
 
 ### Lean scope
 
-[PR #463](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/463) proposes the full statement. The [companion Lean files](https://github.com/bigdog69-lab/left-to-solve-biology/tree/97517f1d8604964bfaad797cbe51331634a6a057) use that exact statement module. They are separate from this certified-computation submission.
+[PR #463](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/463) proposes the full statement. The [companion Lean files](https://github.com/bigdog69-lab/left-to-solve-biology/tree/ab66138a2ceec07d573f65e140918a177c5ccb49) use that exact statement module. They are separate from this certified-computation submission.
 
 * **Reduction.lean** proves equivalence to a two-parameter problem. In time $S t_{\rm original}$, put $r=\kappa_3/S$, $X=\kappa_2\kappa_4 x/(\kappa_3 S)$, $v=m-\kappa_2 y/S$, $a=v'$. The reduced system is $X'=vX$, $v'=a$, $a'=r(1-r)(m-v-X)-a$, with $X>0$, $v<m$ and $a<r(m-v)$.
 * **Ordered.lean** proves that exchanging the filters preserves the reduced problem, including the positivity constraint. In particular **project_iff_ordered** reduces the full proposed type unconditionally to $0<r\le1/2$, $m>1$. A separate **project_iff_gap** takes uniqueness on the listed subdomains as hypotheses and reduces the remaining obligation to the strict inequalities above.
@@ -109,28 +114,25 @@ The local project runner with Python 3.12, the pinned packages, one CPU and the 
 * **Return.lean** verifies the implication from the initial value and final integral of the zero-input response in P to its integral over every shorter interval.
 * **Widen.lean** proves positivity of the variation determinant in R2. **Chord.lean** proves the signed variation including the behavior at both turning points and derives (R3).
 * **Barrier.lean** gives the upper bound on $q'$ in R4. **Coefficient.lean** checks the sign for the rational weight and **Period.lean** proves the opposing period inequality (R5) from the differential and variation equations.
-* **Maximum.lean** rules out a largest failing gain from the local implications. **Bridge.lean** derives the required inequalities from orbit and variation data. Its **Bridge.project_of_orbit_charts** concludes the exact proposed type from explicit hypotheses. These include a cycle relation, the local charts and their orbit data, regional restrictions on neutral cycles ($b\le1/8$, $m\le3$ after ordering), compactness of the failing gains above any fixed gain greater than one, and a failing cycle whenever the reduced statement fails. These inputs remain to be formalized.
-* **SecondWeight.lean** proves the pointwise estimates in S3 and S5 from their indicated slope and determinant bounds. The construction of those bounds in S1–S2 and the polynomial certificate in S4 are outside the Lean proof.
+* **Maximum.lean** rules out a largest failing gain from the local implications. **Bridge.lean** derives the required inequalities from orbit and variation data. Its **Bridge.project_of_orbit_charts** concludes the exact proposed type from explicit hypotheses. These include a cycle relation, the local charts and their orbit data, regional restrictions on neutral cycles ($b\le1/8$, $m\le3$ after ordering), compactness of the failing gains above any fixed gain greater than one, and a failing cycle whenever the reduced statement fails. See the separate Round 9 route below for the stronger reduction.
+* **SecondWeight.lean** proves the pointwise estimates in S3 and S5 from their indicated slope and determinant bounds. The new proof uses the stronger bounds in U1, together with the chord of T, so S4 is optional.
 
-To replay at the companion commit, run the following in the repository.
+### Lean replay for the Round 9 route
 
-```sh
+**RoundNine.lean** gives the precise scope of the combined argument. **Universal**, **Rise**, **NewWeight** and **ShiftedPeriod** cover the new sign argument. **Physical**, **Family**, **Cone**, **Arcs** and **Phase** supply the reduction from a periodic family. **Orientation**, **AdjointFamily** and **Continuation** cover the shooting calculation. **Compact** handles the gain maximum together with **Maximum**. **Basins**, **ReturnMap**, **SectionFlow** and **Spectrum** handle the global step under W3. For the large-gain proof, start with **Depth**, **Window** and **Contract** and follow their imports.
+
+Two proofs used here were found through [LTS Wiki](https://wiki.lefttosolve.com/). **Phase.extrema** uses [the periodic-extrema lemma](https://wiki.lefttosolve.com/api/decl/305156) and **Continuation.contDiffAt_eventually_right_inv** uses [a local-inverse lemma](https://wiki.lefttosolve.com/api/decl/2245850). Their source credits are preserved in the files.
+
+From the companion checkout with the pinned Lean and Mathlib dependencies, build the statement, then compile the combined source. It imports only Mathlib modules and the proposed statement. Add the axiom queries for local inspection.
+
+~~~sh
+set -eo pipefail
+python3 -I tools/guard.py Statements/wilhelm-heinrich-oscillator-unique-limit-cycle.lean
 lake build 'Statements.«wilhelm-heinrich-oscillator-unique-limit-cycle»'
-lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -o .lake/build/lib/lean/Reduction.olean Reduction.lean
-lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false Ordered.lean
-lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false Pulse.lean
-lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false Fold.lean
-lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false Trough.lean
-lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false Support.lean
-lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false Crest.lean
-lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false HighGain.lean
-lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false Return.lean
-for f in Widen Barrier Coefficient Chord Period Maximum Bridge SecondWeight
-do
-  lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -o ".lake/build/lib/lean/$f.olean" "$f.lean" || exit 1
-done
-(cat Ordered.lean; echo '#print axioms Bio.wilhelm_heinrich_oscillator_unique_limit_cycle.project_iff_ordered'; echo '#print axioms Bio.wilhelm_heinrich_oscillator_unique_limit_cycle.project_iff_gap') | lake env lean --stdin
-```
+python3 -I combine_wh.py --audit | lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false --stdin
+~~~
+
+The default output of **combine_wh.py** omits diagnostic commands. I tested a local copy with the required proof name bound to the conditional theorem. It passed the static checks. The full proof guard rejected it at the final type comparison. Its type starts with the extra hypothesis **build** described in X. No proof file from this test is submitted.
 
 The project statement guard accepts the declaration in #463 for translation review. The proposed statement still contains a placeholder. The checked companion theorems use only propext, Classical.choice and Quot.sound. They do not invoke that placeholder. The complete uniqueness theorem has not been formalized.
 
@@ -929,7 +931,7 @@ $$
 
 #### The response after a maximum of $V$
 
-Assume $u\le\mu\le b$, $0\le u<b\le1$, $n\ge N>1$, $\lambda\ge L$. From the same origin $p(0)=-m\lambda$, now measure positive time in units $z=\mu t$. Define
+Assume $u\le\mu\le b$, $0\le u\le b\le1$, $n\ge N>1$, $\lambda\ge L$. From the same origin $p(0)=-m\lambda$, now measure positive time in units $z=\mu t$. Define
 
 $$
 H(z,b)=e^{-z}\left(1+\int_0^z e^{v-v/b}\,dv\right)
@@ -3452,7 +3454,7 @@ Use E7 binary64 arithmetic with $\epsilon=10^{-9}$. In the following estimates l
 * The step guards require $\sum |x_i|,\sum|y_i|<4$, $\sum|z_i|<10$ in stored arithmetic, hence the exact sums for the stored entries are below $5,5,11$. As in E7, bound the residual at each coefficient using its stored predecessors. The sum of absolute terms in the retained convolution is at most $5\cdot11$ before scaling. The linear equations have corresponding sums below 20. Fewer than 40 operations along each path thus cost below $10^{-12}$ in integrated coefficient error, since integration of the differentiated monomial cancels its degree. The sums for the endpoint forms, norms, defects, and integrated moments use absolute expanded sums below 300 and fewer than 150 operations per path. This includes the updates of $q,I$, whose absolute coefficient sums are below 200 by 56 steps of length $1/4$ and the preceding guards. These errors are below $10^{-11}$, covered in the defect and radius adjustments, including the allowances in $M,D,f,j,J$. The first-contact and endpoint radius calculations use incoming $e_x,e_y,e_z<1$. From the coefficient bounds the defects are below $18,1,1$, respectively. All undivided local expressions use absolute sums below 100 and fewer than 40 operations per path. Both subtractive denominators are padded down by $\epsilon$ and required to exceed $0.2$. Even allowing denominator sensitivity $100/(0.199)^2$ times a local denominator error below $10^{-13}$, the radius adjustments cover the cost of division. Require $t_x+\epsilon<e_x+0.1$ in the contact test.
 * In Q4, $k\ge0.42$, $a\ge18/64$ and $d_0\ge14/64$, so the leading denominator exceeds $0.8$. Check $0\le f<2$, $0\le j\le J<2$, $L,n,r<500$ before the endpoint update. The step denominator exceeds $0.93$. For the leading and step calculations each local sum of absolute expanded terms is below 6,000 with fewer than 60 operations per path, giving error below $10^{-10}$ including division, covered by $\epsilon$ at each upper component.
 * In Q3 require the computed $Y_->0$, $Y_+<20$, $|Q_0|<100$. These bounds are padded out by $\epsilon$. Use upper $E,D$ and replace $D-E$ by the difference of upper values plus $2\epsilon$. Round $g_1,g_2$ down and $t-Y_-(1-E)$ up by $\epsilon$ before testing signs or dividing. These local evaluations involve absolute sums below 500 and fewer than 50 operations per path, with $a,d_0>0.2$ and $t/2\ge0.625$. Their rounding costs are below $10^{-10}$. The stored numerator in $Q_t$ has magnitude below 21 since it is the difference of two numbers in $[0,20]$ before padding. Its division and addition to $Q_0$ use a divisor at least $1/131072$, so local absolute rounding error is below $10^{-9}$ including one division and both additions, covered by the final $\epsilon$. The tests with lower slopes above $B+0.01,0.01$ keep the two input contributions bounded by 16 each. The final sum uses fewer than 100 operations per path on absolute sums below 100, with $g_1-B>0.01$ and $g_2+b>0.01$. Requiring slack $10^{-6}$ covers these errors.
-* In Q5 the exponential arguments for **dec** use positive numerators with no severe cancellation, namely $0.6-0.83W>0.34$ on the direct path and $7B+0.08\ge0.08$. Their relative rounding errors are below $10^{-13}$, affecting the degree-26 positive polynomial by less than $10^{-11}$ in relative terms. The $\epsilon$ in **dec** covers this. The remaining positive arithmetic for $\ell$ has relative error below $10^{-13}$ and $\ell<2$ on the direct path before padding. For example, $1/P(z)\le 1/z$ for $z>0$ bounds its two terms after division by $B$ by $1/0.34$ and $1/0.08$ respectively, and using $1/P(z)\le2/z^2$ on the first and $1/P(7+z)\le1/(7z)$ on the second sharpens their sum below 3 including padding. The arithmetic for $F$ uses absolute sums below 500 and fewer than 40 operations per path, costing below $10^{-10}$. Pad $\ell$ upward and $F$ downward by $\epsilon$. Subtract $10^{-5}$ from the right side of the last display of Q5, require the resulting argument in $(0,20)$ and $F>2$, and compare $G(1+10^{-6})$ against $P$ at this argument. These margins cover errors below $10^{-9}$ in the argument and below $10^{-12}$ relative in the positive sums for $G,P$. Positivity of the argument forces $\ell<1$.
+* In Q5 the exponential arguments for **dec** use positive numerators with no severe cancellation, namely $0.6-0.83W>0.34$ on the direct path and $7B+0.08\ge0.08$. Their relative rounding errors are below $10^{-13}$, affecting the degree-26 positive polynomial by less than $10^{-11}$ in relative terms. The $\epsilon$ in **dec** covers this. The remaining positive arithmetic for $\ell$ has relative error below $10^{-13}$ and $\ell<2$ on the direct path before padding. For example, $1/P(z)\le 1/z$ for $z>0$ bounds its two terms after division by $B$ by $1/0.34$ and $1/0.08$ respectively, and using $1/P(z)\le2/z^2$ on the first and $1/P(7+z)\le1/(7z)$ on the second sharpens their sum below 3 including padding. For clarity, apply these reciprocal bounds before clipping. For a clipped argument use $P(32)>10^{12}$ and $B\ge1/131072$ to bound that entire term of **dec** divided by $B$ by $0.00014$. The other term, if unclipped, contributes at most $2B/0.34^2+0.00014$ or $1/(7\cdot0.08)+0.00014$. The same bound of 3 holds. The arithmetic for $F$ uses absolute sums below 500 and fewer than 40 operations per path, costing below $10^{-10}$. Pad $\ell$ upward and $F$ downward by $\epsilon$. Subtract $10^{-5}$ from the right side of the last display of Q5, require the resulting argument in $(0,20)$ and $F>2$, and compare $G(1+10^{-6})$ against $P$ at this argument. These margins cover errors below $10^{-9}$ in the argument and below $10^{-12}$ relative in the positive sums for $G,P$. Positivity of the argument forces $\ell<1$.
 
 This exhausts the boxes. Q3 excludes a cycle in each exclusion leaf and Q5 gives strict transverse stability on the others, proving the theorem by C7.
 

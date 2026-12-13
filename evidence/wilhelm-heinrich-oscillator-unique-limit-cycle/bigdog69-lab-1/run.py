@@ -1,6 +1,6 @@
 """Wilhelm–Heinrich, uniqueness on the explicit union in README.md.
 
-Rational checks in A-D, F, H, I, N, R, S and the harmonic extension.
+Rational checks in A-D, F, H, I, N, R, S, U and the harmonic extension.
 Binary64 enclosures with explicit allowances in E, O, P, Q and the section extension.
 The analytic reduction, including Smith's theorem, needs human review.
 """
@@ -2054,6 +2054,61 @@ def check_chord():
                for k, c in terms))
 
 
+def check_weighted_pulse():
+    """Exact rational comparisons for the analytical large-gain route U."""
+    def lower(x):
+        return (neg_exp(-x) if x < 0 else exp_bounds(x))[0]
+
+    def upper(x):
+        return (neg_exp(-x) if x < 0 else exp_bounds(x))[1]
+
+    # U3. The crest barrier and the two implications for the preceding minimum.
+    for row in ("9/11 .483 .223 5.8 5.6 .90", ".90 .587 .297 6.8 6.7 .95",
+                ".95 .655 .350 0 0 0"):
+        A, R, C, K, Z, target = map(F, row.split())
+        gamma = (2+2/(11*A))/8
+        require(A*11 >= 3 and 4*121*A*(1-A) >= 1 and A >= F(2, 5))
+        require((1-gamma)*A**2 >= R and (F(1, 2)-gamma/3)*A**3 >= C)
+        if K:
+            B = R+2*C*F(9, 11)*lower(-(2*R+C)/3)
+            require(lower(-1)+(1+11*B)*lower(F(-1, 2)) > K)
+            require(11*(F('.629')*K/2-F('.75'))-F('1.444') > 10)
+            require(K*(1-(Z+2)*upper(-Z)) > Z)
+            require(Z >= 2 and 2*K/3*(1+Z)*upper(-Z)+K*upper(-10) < 1-target)
+
+    # U4. Height and mass, using the final row.
+    def prim(t):
+        return -R*t**3/6-C*t**4/24
+
+    require(lower(F(-4, 11))*(1+4*R) > F('2.4'))
+    require(C*sum(lower(prim(i+1)-prim(i)) for i in range(3)) > F('.457'))
+    require(R+F('.457') > F('1.11'))
+    require(A*(1-gamma) > F('.68') and lower(F('4.4')*F('.68')) > 19)
+    require(F('.1')*F(12, 11)**2 < F('.12'))
+    require(F('.1')*(F('.1')+F(1, 11))+F('.1')*F(12, 121) < F('.03'))
+    require(F('.03')+F('.495')+F('.405')*(F(2, 11)+1/(121*F('.34'))) < F('.65'))
+
+    # U5. Exponential tails and moments. Check (1-gamma)^(-1/gamma) < 3.25
+    # at the upper bound gamma=137/500 by clearing the rational exponent.
+    require(gamma < F('.274') and F(500, 363)**500 < F('3.25')**137)
+    require(F('1.3')-F('.1')*(upper(F('1.3'))-1) > F('1.033') > F('1.3')*F('.79'))
+    require(lower(F('-1.1'))*(1+11*R) > F('2.4'))
+    require(F('.12')*upper(-11*F('1.033')) < F('.01')/11**3)
+    require(F('.65')*upper(F('2.8')-11*F('1.54')) < F('.01')/11**3)
+    z = F('.6')
+    e = upper(F('1.5')*z)
+    require(F('3.25') < lower(F('.79')*F('1.5')))
+    require(F('.65')*((e-1)/z+e/(F('.79')-z)+1/z) < F('11.1'))
+    require(F('.65')*(1/z+4*upper(z*z/F('.7'))+upper(-F('2.8')+4*z)/(F('1.4')-z)) < 6)
+
+    # U6. Kernel, norm and the two endpoints of the log inequality.
+    require(2*upper(-2)/z**2 < F('.76'))
+    require(F('.76')*F('11.1')*6 < 51 and F(1, 121)+upper(-1)/F('.76') < 1)
+    for mu, gap in ((0, F(2)), (1, F('.6'))):
+        t = (F('.9')*11-F('.76'))*(F('1.11')+A*(1+mu)/11)
+        require(lower(t-gap)*(1-F('.9')*mu) > 52*121)
+
+
 if __name__ == "__main__":
     check_identity()
     check_strip()
@@ -2074,4 +2129,5 @@ if __name__ == "__main__":
     check_gain_pulse(True)
     check_gain_two()
     check_chord()
+    check_weighted_pulse()
     print(json.dumps({"interval": ["1", "1"]}))
