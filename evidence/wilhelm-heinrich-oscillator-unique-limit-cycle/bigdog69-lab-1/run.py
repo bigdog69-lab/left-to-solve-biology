@@ -1,7 +1,7 @@
-"""Wilhelm–Heinrich, partial uniqueness only. See README.md for the domains.
+"""Wilhelm–Heinrich, uniqueness on the explicit union in README.md.
 
-Rational checks in A-D, F, H, I, N and the harmonic extension.
-Binary64 enclosures with explicit allowances in E, O, P and the section extension.
+Rational checks in A-D, F, H, I, N, R, S and the harmonic extension.
+Binary64 enclosures with explicit allowances in E, O, P, Q and the section extension.
 The analytic reduction, including Smith's theorem, needs human review.
 """
 import json
@@ -97,6 +97,25 @@ def check_identity():
     residual = (1+d)*y*y*z + u*u*y*z - w*(u*y*y*z + 2*y*(z-u)*z)
     primitive12 = -12*w*y*y*z + 4*d*y**3 + 6*u*u*y*y + 3*u**4
     require(not any((12*w*residual - D(primitive12)).values()))
+
+    # Part R. Exact polynomial identities used for the chord gap,
+    # the L9 weight and a shorter coefficient bound below gain 3.
+    x, l, r, p, d = u, y, z, w, d
+    P = (1+x)*(x*x+x+p)
+    S = 1+p+2*(l+r)+l*l+l*r+r*r
+    A = p-l*r*(2+l+r)
+    require(not any((A+S*x-P-(x-l)*(r-x)*(2+l+r+x)).values()))
+    s, k = 1+x, d**2+d+p
+    den = s**2+d*s+k
+    num = 3*d*s**2+(8*k+d**2)*s+3*d*k
+    require(not any((P-(1+d)*k-(x-d)*den).values()))
+    require(not any((2*(d*s+2*k)*den.diff(0)-d*den-num).values()))
+    # Scale the sum of squares by 6144 and use z=8s-7.
+    Z = 8*s-7
+    lhs = 6144*(2*s**4)-(384*Z)*(3*s**2+15*s+1)
+    rhs = (3*Z**4+66*Z*(Z-4)**2+384*(Z-4)**2
+           +48*(Z-2)**2+6*Z**2+18*Z+867)
+    require(not any((lhs-rhs).values()))
 
 
 def require(ok):
@@ -1812,6 +1831,229 @@ def check_gain_pulse(medium):
     raise ArithmeticError("unresolved high-gain pulse box")
 
 
+def check_gain_two():
+    # Part Q. A closed box with 2 <= m <= 12/5 and 7 < R < 10000.
+    lo, hi, low, high = F(1,24), F(1,20), F(3,8), F(9,20)
+    require(0 < lo < hi < low < high and F(1,3) < lo+low < hi+high == F(1,2))
+    require(low > 7*hi and high < 10000*lo)
+    require(18*F(1,64) < F(7,24) and F(1,2)/8 == F(1,16))
+    import numpy as np
+    require(np.finfo(np.float64).eps == 2.0**-52)
+    mx, mn = np.maximum, np.minimum
+    u, dt, K, eps = 1/32, 1/4, 6, 1e-9
+
+    def rad(x):
+        return abs(x[1])+abs(x[2])+abs(x[3])+abs(x[4])
+
+    def mag(x):
+        return abs(x[0])+rad(x)
+
+    def up(x):
+        return x[0]+rad(x)
+
+    def down(x):
+        return x[0]-rad(x)
+
+    def poly(t):
+        y = 1.
+        for i in range(26, 0, -1):
+            y = 1+y*t/i
+        return y
+
+    def dec(t):
+        return 1/poly(mn(32., mx(0., t)))+eps
+
+    def limits(a, A, b, B, w, W):
+        minimum = w-u/((1-W+a)*(1-W+b))-eps
+        v = u/(1+A-minimum)-eps
+        d = a-B
+        V = W*d/(poly(18*d)-1)
+        for i in range(73):
+            z = i/4
+            t = (1+a)*z-W*(poly(B*z)-1+eps)/B
+            V += u*(.125 if i in (0, 72) else .25)*dec(t-eps)
+        return minimum, v, V+eps
+
+    def pulse(a, A, b, B, w, W):
+        minimum, v, V = limits(a, A, b, B, w, W)
+        c, C, f, H, d = (A+a)/2, (A-a)/2, (B+b)/2, (B-b)/2, a-B
+        k = mx(.42, 1-W*1.83)
+        l = 1/(1-u/(k*(k+a)*(k+d)))+eps
+        n, p = l*u/((k+a)*(k+d))+eps, l*u/(k+a)+eps
+        x, y, z, q, area = np.zeros((5, 5, len(a)))
+        x[0], y[0], y[3] = u, (V+v)/2, (V-v)/2
+        z[0], z[4] = (W+w)/2, (W-w)/2
+        ex = ey = ez = eq = eF = eps
+        for _ in range(56):
+            xs, ys, zs = [x], [y], [z]
+            for i in range(K):
+                s = dt/(i+1)
+                r = xs[i].copy()
+                for j in range(i+1):
+                    r -= xs[j]*zs[i-j][0]
+                    r[1:] -= xs[j][0]*zs[i-j][1:]
+                t = xs[i]-c*ys[i]
+                t[1] -= C*ys[i][0]
+                j = ys[i]-f*zs[i]
+                j[2] -= H*zs[i][0]
+                xs.append(s*r)
+                ys.append(s*t)
+                zs.append(s*j)
+            x, y, z = sum(xs), sum(ys), sum(zs)
+            out = dt*sum(xs[j]/(j+1) for j in range(K+1))
+            area += out
+            q[0] += dt
+            q -= dt*sum(zs[j]/(j+1) for j in range(K+1))
+            rx, ry, rz = [list(map(rad, s)) for s in (xs, ys, zs)]
+            ax = [abs(s[0])+r for s, r in zip(xs, rx)]
+            ay = [abs(s[0])+r for s, r in zip(ys, ry)]
+            az = [abs(s[0])+r for s, r in zip(zs, rz)]
+            require(((sum(ax) < 4) & (sum(ay) < 4) & (sum(az) < 10)).all())
+            M = mx(ax[0], mag(x))+sum(ax[2:])+eps
+            U = 1-mn(down(zs[0]), down(z))+sum(az[2:])+eps
+            tail = ax[K]+sum(ax[j]*sum(az[K-j:]) for j in range(K+1))
+            Sx = dt*(sum(rx)*sum(rz)+tail/(K+1))+eps
+            Sy = dt*(C*sum(ry)+(ax[K]+A*ay[K])/(K+1))+eps
+            Sz = dt*(H*sum(rz)+(ay[K]+B*az[K])/(K+1))+eps
+            y0 = ey+Sy+eps
+            z0 = ez+Sz+dt*y0+eps
+            ztop = z0+dt**2*(ex+.1)+eps
+            den = 1-dt*mx(0., U+ztop)-dt**3*M-eps
+            require((den > .2).all())
+            tx = (ex+Sx+dt*M*z0)/den+eps
+            ty = y0+dt*tx+eps
+            tz = ez+Sz+dt*ty+eps
+            d0 = 1-dt*(U+tz)-eps
+            require(((tx+eps < ex+.1) & (d0 > .2)).all())
+            ex = ex/d0+(Sx+dt*M*tz)/mn(1., d0)+eps
+            ey = ey/(1+dt*a)+Sy+dt*tx+eps
+            ez = ez/(1+dt*b)+Sz+dt*ty+eps
+            eq += dt*tz+eps
+            eF += dt*tx+eps
+            require(((ex < 1) & (ey < 1) & (ez < 1)).all())
+            f0 = up(out)+dt*tx+eps
+            j1 = dt**2*sum(xs[j]/((j+1)*(j+2)) for j in range(K+1))
+            J = up(j1)+dt**2*tx/2+eps
+            j = mx(0., down(j1)-dt**2*tx/2-eps)
+            require(((f0 >= 0) & (f0 < 2) & (J < 2) & (j <= J)).all())
+            L = (l+dt*n+dt**2*p/2)/(1-dt**2*f0/2)+eps
+            require(((L < 500) & (n < 500) & (p < 500)).all())
+            l, n, p = (l+dt*(1-d*dt/2+(d*dt)**2/6)*n+dt**2*p/2+L*dt*J/2+eps,
+                       (1-d*dt+(d*dt)**2/2)*(n+dt*p)+L*J+eps,
+                       (1-a*dt+(a*dt)**2/2)*p+l*(f0-a*(1-a*dt/2)*j)
+                       +(n+dt*(p+L*f0)/2)*(dt*f0-j)+eps)
+        low = down(z)-ez+mx(0., down(y)-ey)/(A-b)-eps
+        high = up(z)+ez+(up(y)+ey)/d+eps
+        Q = up(q)+eq+(up(y)+ey)/(d*a)+eps
+        require(((low > 0) & (high < 20) & (abs(Q) < 100)).all())
+        excluded = a < 0
+        for j in range(40, 134):
+            t = j/32
+            E, R = dec(t), dec(t/2)
+            g1 = low*(1-R)/(t/2)-1-eps
+            g2 = 1-high*(R-E+2*eps)/(t/2)-eps
+            left = E*u*dec(-Q)/(d*mx(.01, g1-B))
+            rhs = t-low*(1-E)+eps
+            qt = Q+rhs/np.where(rhs >= 0, mx(b, 1/65536), B)+eps
+            h2 = mx(.01, g2)
+            right = u*dec(-qt)/((h2+a)*(h2+b))
+            valid = ((g1 > B+.01) & (g2 > .01) & (qt < 0) & (Q < 0)
+                     & ((rhs < 0) | (b >= 1/65536)))
+            excluded |= valid & (minimum > high*E+left+right+1e-6)
+        loss = u*(dec((.6-.83*W)/B)+dec(7+.08/B))/(d*a*B)+eps
+        F = (down(area)-eF+u*.999)/A-eps
+        bound = (1-loss)*F-u*dec(7)/(.32*a*d)-1e-5
+        stable = ((bound > 0) & (bound < 20) & (F > 2)
+                  & (up(q)+eq+eps < -7) & (W < .31) & (down(z)-ez-eps > 1.7)
+                  & ((l+n/d+p/(d*a))*(1+1e-6) < poly(mx(0, bound))))
+        return excluded, stable
+
+    cells = np.array([[i/64, (i+1)/64, j/256, (j+1)/256, k/64, (k+1)/64]
+                      for i in range(18, 32) for j in range(16) for k in range(38)]).T
+    for depth in range(10):
+        a, A, b, B, w, W = cells
+        minimum, v, V = limits(*cells)
+        keep = ((a+b <= .5) & (3*(A+B) >= 1) & (A >= 7*b) & (minimum <= A+B) & (v <= V))
+        cells = np.ascontiguousarray(cells[:, keep])
+        if not cells.shape[1]:
+            return
+        excluded, stable = pulse(*cells)
+        good = excluded | stable
+        if good.all():
+            return
+        left = cells[:, ~good].copy()
+        right = left.copy()
+        a, A, b, B, w, W = left
+        which = np.argmax(np.array([1.5*(A-a), 7*(B-b), W-w]), axis=0)
+        for case, row in enumerate((0, 2, 4)):
+            where = which == case
+            mid = (left[row, where]+left[row+1, where])/2
+            left[row+1, where], right[row, where] = mid, mid
+        cells = np.hstack((left, right))
+    raise ArithmeticError("unresolved gain-two box")
+
+
+def check_chord():
+    """Integer/rational coefficient test for the shifted chord."""
+    class Poly(dict):
+        def __add__(self, other):
+            out = Poly(self)
+            for key, c in poly(other).items():
+                out[key] = out.get(key, 0) + c
+            return out
+
+        __radd__ = __add__
+
+        def __sub__(self, other):
+            return self + (-1)*other
+
+        def __mul__(self, other):
+            out = Poly()
+            for k, a in self.items():
+                if a:
+                    for j, b in poly(other).items():
+                        key = tuple(x+y for x, y in zip(k, j))
+                        out[key] = out.get(key, 0) + a*b
+            return out
+
+        __rmul__ = __mul__
+
+        def __pow__(self, n):
+            out = poly(1)
+            for _ in range(n):
+                out = out*self
+            return out
+
+    def poly(c):
+        return c if isinstance(c, Poly) else Poly({(0,)*5: c})
+
+    vs = [Poly({(0,)*i + (1,) + (0,)*(4-i): 1}) for i in range(5)]
+    l, r, q, b, m = vs
+    x, p = F(3, 2), b - b*b
+    y, z, t = l+x, r+x, q+x
+    h, j = p+F(7, 4), p*(m+F(1, 2))+F(3, 8)
+    S = 2+l+r
+
+    def N(u):
+        return j*(y*u+z*u+y*z)-h*y*z*u
+
+    P = p*(m-1)*((S+q)*y*y*z*z*t*t+x*x*N(t)) + l*r*(S*x*x*N(t)-(S+q)*t*t*N(x))
+    top = m+F(1, 8)-b
+    rows = [(-1*b, 0, 3), (0, top, 3), (-1*b, top, 3), (0, F(1, 2), 8), (x, 7, 6)]
+    for i, (lo, hi, n) in enumerate(rows):
+        u = vs[i]
+        coeffs = [Poly() for _ in range(n+1)]
+        for k, c in P.items():
+            if c:
+                require(k[i] <= n)
+                coeffs[k[i]][k[:i]+(0,)+k[i+1:]] = c
+        P = sum(c*(lo+u*hi)**j*(1+u)**(n-j) for j, c in enumerate(coeffs))
+    terms = [(k, c) for k, c in P.items() if c]
+    require(len(terms) == 3584)
+    require(all(c > 0 and k[3] > 0 and all(a <= row[2] for a, row in zip(k, rows))
+               for k, c in terms))
+
+
 if __name__ == "__main__":
     check_identity()
     check_strip()
@@ -1830,4 +2072,6 @@ if __name__ == "__main__":
     check_weighted_peak()
     check_gain_pulse(False)
     check_gain_pulse(True)
+    check_gain_two()
+    check_chord()
     print(json.dumps({"interval": ["1", "1"]}))

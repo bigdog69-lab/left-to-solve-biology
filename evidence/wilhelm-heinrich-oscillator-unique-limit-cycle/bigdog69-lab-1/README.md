@@ -1,6 +1,6 @@
-# Wilhelm–Heinrich uniqueness at normalized gain ≥ 3 and at all gains for ratios up to 7 or at least 10,000
+# Wilhelm–Heinrich uniqueness at normalized gain ≥ 2 and a proposed proof for every gain above onset
 
-**Round 7, partial result for [the project question](https://lefttosolve.com/biology/p/wilhelm-heinrich-oscillator-unique-limit-cycle).** Assume positive rates. Set
+**Round 8, partial certified-computation result for [the project question](https://lefttosolve.com/biology/p/wilhelm-heinrich-oscillator-unique-limit-cycle).** Assume positive rates. Set
 
 $$
 k=\kappa_1-\kappa_4,\quad S=\kappa_3+\kappa_5,\quad
@@ -10,18 +10,20 @@ $$
 
 Write $R$ for the larger of $\kappa_3,\kappa_5$ divided by the smaller, $\mu=1/R$ and $\eta=1-4p$.
 
-**Claim.** There is exactly one nonconstant positive periodic orbit up to time translation, hyperbolic and attracting, if **at least one** of the following holds.
+**Scope of the interval claim.** There is exactly one nonconstant positive periodic orbit up to time translation, hyperbolic and attracting, if **at least one** of the following holds.
 
 * $1\le R\le7$.
 * $R\ge10^4$.
 * $0<\delta\le\max\{10^{-4},p/(5+32p)\}$.
-* $m\ge3$.
+* $m\ge2$.
 
 The submitted interval $[1,1]$ applies only to this union. The proof uses the equivalent-argument option in the verification note. Strict transverse stability at **every** possible cycle, Smith's convergence theorem and connectedness give existence and uniqueness. The computer checks the numerical inequalities and enclosures specified in the replay guide. The analytic arguments require review.
 
-**What changed since [Round 6](https://github.com/bigdog69-lab/left-to-solve-biology/tree/e6828ac8a980fa5cb0d75b39cef904942a99985d/evidence/wilhelm-heinrich-oscillator-unique-limit-cycle/bigdog69-lab-1).** Parts O and P prove uniqueness at **every filter ratio** for $m\ge3$. The earlier sufficient high-gain condition was $m\ge7R/(1+R)$. The improvement applies where $R>7$, since all gains were already covered up to $R=7$. At $R=8$ this lowers the sufficient high gain from $56/9$ to $3$. Part N lowers the all-gain threshold for unequal filters from $10^7$ to $10^4$. For large peaks we bound how much growth the linearized system loses during the pulse and compare with the height the pulse would need to reach. For small peaks we change the time variable to control the fourth moment. For the gain range from 3 to 33/8, the checker also rules out trajectories that would have to fall below their own minimum. The replay includes the calculations in N–P.
+**New in [Round 8](../../../notes/wilhelm-heinrich-oscillator-unique-limit-cycle/bigdog69-lab-1.md).** The accompanying note proposes a proof of uniqueness for **all** positive rates above onset. We submit that argument for mathematical review separately from the interval claim. The verification note requires a full Lean proof for the general case. The current formalization proves a conditional version of the proposed statement.
 
-**What a counterexample would require.** K gives one smooth family as gain varies at each filter ratio. In L we express the second, mixed and third gain derivatives needed at the first loss of stability as integrals over one cycle. By O, every neutral cycle lies in the range of the period estimate in L9. At a first loss of strict stability the period must increase to first order with the action. M shows that if strict stability ever fails, a pair of explicit integrals on neutral cycles must meet every closed ray from the origin. Excluding just one ray, including its origin, would suffice for uniqueness. We have not proved that exclusion. For example $R=8$, $m=2$ remains open in this argument.
+* **Direct extension in Q.** Compared with [Round 7](https://github.com/bigdog69-lab/left-to-solve-biology/tree/b5fcc66d84e59fa8c57df7d3db25c467e74b246b/evidence/wilhelm-heinrich-oscillator-unique-limit-cycle/bigdog69-lab-1), Q lowers the uniform gain threshold from 3 to 2. It covers the previously unresolved example $R=8$, $m=2$, corresponding to $(u_3,u_5)=(1/18,4/9)$. It bounds the first moment of the pulse and uses two chords to rule out a return when the inhibitor would drop below its own minimum.
+* **All gains in R.** At a putative neutral cycle, increasing the action increases the speed through each interior level of the Perron slope. Testing this variation against a convex cubic and a second weight forces the derivative of the dominant multiplier to be negative. At a largest gain where strict stability fails, this sign produces an unstable cycle at a larger gain, a contradiction. This proof uses the bounds from Round 7 and does not depend on Q.
+* **Exact arithmetic in S.** The same variation, a different choice of weight and the high-gain bound in C suffice without the floating-point enclosures. The largest new polynomial sign test checks 3,584 positive coefficients. The two approaches share the local dynamical argument, which needs independent review.
 
 ### Guide to the proof
 
@@ -43,21 +45,25 @@ The submitted interval $[1,1]$ applies only to this union. The proof uses the eq
 | N | $\mu\le10^{-4}$ | Growth during a pulse, a crest inequality and fourth moments for small peaks |
 | O | $m\ge33/8$ | An enclosure of the pulse, shifted growth of the system on minors and bounds on the rest of the period |
 | P | $3\le m\le33/8$ | A second section and exclusion by the minimum of the inhibitor |
+| Q | $2\le m\le3$ | Two chords for the return test and first moments for the growth estimate |
+| R (note) | All $m>1$ | Chord variation and the largest gain at which stability could fail |
+| S (note) | All $m>1$ | Alternative to the regional estimates in R, using C and exact arithmetic |
 
-### Coverage and remaining region
+### Coverage of the interval claim
 
-A and B overlap since $p/(5+32p)$ increases with $p$ and equals $1/8032$ at $p=1/1600$. For $\eta\le9/25$, A reaches $K=2+(1-\eta)/(10+16(1-\eta))\ge2+8/253>2+1/32$. D ends at $11/4$, where E begins. Since $\lambda=K/(1+\sqrt\eta)$, C applies by $K=56/5<45/4$. Part J gives the joins through $\eta=9/16$. Part N uses B and C at the endpoints of the gain range and closes the interval between them for $R\ge10^4$. Part O covers $m\ge33/8$ by combining J and the earlier equal-rate results with C and a new estimate for $R>7$, $33/8\le m<7R/(1+R)$. Part P carries this down to $m=3$ at every ratio. All shared endpoints are included.
+A and B overlap since $p/(5+32p)$ increases with $p$ and equals $1/8032$ at $p=1/1600$. For $\eta\le9/25$, A reaches $K=2+(1-\eta)/(10+16(1-\eta))\ge2+8/253>2+1/32$. D ends at $11/4$, where E begins. Since $\lambda=K/(1+\sqrt\eta)$, C applies by $K=56/5<45/4$. Part J gives the joins through $\eta=9/16$. Part N uses B and C at the endpoints of the gain range and closes the interval between them for $R\ge10^4$. Part O covers $m\ge33/8$ by combining J and the earlier equal-rate results with C and a new estimate for $R>7$, $33/8\le m<7R/(1+R)$. Part P carries this down to $m=3$ at every ratio and Q extends it to $m=2$. All shared endpoints are included.
 
-After ordering the filters, let $r=\min(\kappa_3,\kappa_5)/S$. The parameter region left open by the claim is bounded and separated from $r=0$ and $m=1$. It is given by
+After ordering the filters, let $r=\min(\kappa_3,\kappa_5)/S$. The range outside the direct interval claim is covered by the proposed argument in the note. Its strict inequalities are
 $$
 \frac{1}{10001}<r<\frac18,\qquad
-1+\max\left\{10^{-4},\frac{r(1-r)}{5+32r(1-r)}\right\}<m<3.
+1+\max\left\{10^{-4},\frac{r(1-r)}{5+32r(1-r)}\right\}<m<2.
 $$
 
 ### Rational boxes and replay
 
 In coordinates $(u_3,u_5)=(\kappa_3/k,\kappa_5/k)$, write $t=u_3+u_5$. Then $\delta=1/t-1$, $p=u_3u_5/t^2$, $\lambda=1/\max(u_3,u_5)$. The checker includes endpoint tests for the following closed boxes.
 
+* Q covers $[1/24,1/20]\times[3/8,9/20]$, with $2\le m\le12/5$ and $15/2\le R\le54/5$.
 * P covers $[1/40,1/36]\times[1/4,3/10]$, which has $3<m<33/8$ and $9\le R\le12$.
 * O covers $[1/72,1/60]\times[1/5,2/9]$. This box lies strictly between the earlier rate cutoffs and below $\lambda=7$.
 * N covers $[1/25000,1/20000]\times[1/2,3/5]$, including the endpoint ratio $10{,}000$.
@@ -70,13 +76,27 @@ In coordinates $(u_3,u_5)=(\kappa_3/k,\kappa_5/k)$, write $t=u_3+u_5$. Then $\de
 * E contains $[0.24,0.26]^2$, $[1/6,1/5]\times[3/10,1/3]$ and $[1/10,3/25]\times[9/25,2/5]$.
 * F contains $[10^{-20},2\cdot10^{-20}]\times[0.981,0.99]$.
 
-Run **python3 -I run.py** with the project's pinned packages. A–D, F, H, I, J1 and N use integer or rational bounds. The D and J1 replays together cover 28,728 phase inequalities and 10,598 final harmonic rectangles. H covers 571 peak intervals in 1,241,231 integer mesh steps. N adds 316 closed peak intervals in 445,626 integer mesh steps and an exact check of the small-peak bounds. E, J2–J4, O and P use NumPy binary64 arithmetic with explicit error allowances. The scalar replays at the end resolve 80,847 forward leaves for E, 140,712 for J2–J4, 9,432 for O and 11,604 for P.
+Run **python3 -I run.py** with the project's pinned packages. A–D, F, H, I, J1 and N use integer or rational bounds. The D and J1 replays together cover 28,728 phase inequalities and 10,598 final harmonic rectangles. H covers 571 peak intervals in 1,241,231 integer mesh steps. N adds 316 closed peak intervals in 445,626 integer mesh steps and an exact check of the small-peak bounds. E, J2–J4, O, P and Q use NumPy binary64 arithmetic with explicit error allowances. The scalar replays at the end resolve 80,847 forward leaves for E, 140,712 for J2–J4, 9,432 for O and 11,604 for P. The NumPy calculation in Q makes 6,060 forward attempts, resolving 5,699 leaves at depth at most three. It excludes 4,072 and verifies strict stability for 1,627. The replay also tests the algebraic identities of R and the exact coefficient signs of S.
 
-The local project runner with Python 3.12, the pinned packages, one CPU and the unshare sandbox completed within the 600-second limit with program exit 0. It reproduced $[1,1]$ by exact rational comparison. Supplying the base problem file gave **needs review** (runner exit 3) because there is no machine-readable target. This check does not certify the analytic argument or decide whether the claim answers the question.
+For a short replay of the finite calculations used by the second proof in the note, run this in the evidence directory. The identity check also includes earlier algebra. This command leaves the other regions out of the replay.
+
+```sh
+python3 -I - <<'PY'
+from runpy import run_path
+ns = run_path("run.py")
+ns["check_identity"]()
+ns["check_slope"](ns["F"](7))
+ns["check_pulse"]()
+ns["check_chord"]()
+print("C, R and S arithmetic passed")
+PY
+```
+
+The local project runner with Python 3.12, the pinned packages, one CPU and the unshare sandbox completed in 322 seconds with program exit 0, within the 600-second limit. It reproduced $[1,1]$ by exact rational comparison. Supplying the base problem file gave **needs review** (runner exit 3) because there is no machine-readable target. This check does not certify the analytic argument or decide whether the claim answers the question.
 
 ### Lean scope
 
-[PR #463](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/463) proposes the full statement. The [companion Lean files](https://github.com/bigdog69-lab/left-to-solve-biology/tree/e24017d22ff8be576a4611ddbcd830552cf9a134) use that exact statement module. They are separate from this certified-computation submission.
+[PR #463](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/463) proposes the full statement. The [companion Lean files](https://github.com/bigdog69-lab/left-to-solve-biology/tree/97517f1d8604964bfaad797cbe51331634a6a057) use that exact statement module. They are separate from this certified-computation submission.
 
 * **Reduction.lean** proves equivalence to a two-parameter problem. In time $S t_{\rm original}$, put $r=\kappa_3/S$, $X=\kappa_2\kappa_4 x/(\kappa_3 S)$, $v=m-\kappa_2 y/S$, $a=v'$. The reduced system is $X'=vX$, $v'=a$, $a'=r(1-r)(m-v-X)-a$, with $X>0$, $v<m$ and $a<r(m-v)$.
 * **Ordered.lean** proves that exchanging the filters preserves the reduced problem, including the positivity constraint. In particular **project_iff_ordered** reduces the full proposed type unconditionally to $0<r\le1/2$, $m>1$. A separate **project_iff_gap** takes uniqueness on the listed subdomains as hypotheses and reduces the remaining obligation to the strict inequalities above.
@@ -87,6 +107,10 @@ The local project runner with Python 3.12, the pinned packages, one CPU and the 
 * **Crest.lean** proves the cubic endpoint bound in N3 and the multiplier implication from the crest, growth and mesh inequalities.
 * **HighGain.lean** proves the differential identity for the weighted norm in O2 and integrates its logarithmic derivative. Under the pulse and tail estimates and the multiplier relation, **full_traversal** proves $\rho<\exp(-39/1000)<1$. The finite enclosures and the analytic hypotheses are separate obligations.
 * **Return.lean** verifies the implication from the initial value and final integral of the zero-input response in P to its integral over every shorter interval.
+* **Widen.lean** proves positivity of the variation determinant in R2. **Chord.lean** proves the signed variation including the behavior at both turning points and derives (R3).
+* **Barrier.lean** gives the upper bound on $q'$ in R4. **Coefficient.lean** checks the sign for the rational weight and **Period.lean** proves the opposing period inequality (R5) from the differential and variation equations.
+* **Maximum.lean** rules out a largest failing gain from the local implications. **Bridge.lean** derives the required inequalities from orbit and variation data. Its **Bridge.project_of_orbit_charts** concludes the exact proposed type from explicit hypotheses. These include a cycle relation, the local charts and their orbit data, regional restrictions on neutral cycles ($b\le1/8$, $m\le3$ after ordering), compactness of the failing gains above any fixed gain greater than one, and a failing cycle whenever the reduced statement fails. These inputs remain to be formalized.
+* **SecondWeight.lean** proves the pointwise estimates in S3 and S5 from their indicated slope and determinant bounds. The construction of those bounds in S1–S2 and the polynomial certificate in S4 are outside the Lean proof.
 
 To replay at the companion commit, run the following in the repository.
 
@@ -101,6 +125,10 @@ lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false Support.lean
 lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false Crest.lean
 lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false HighGain.lean
 lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false Return.lean
+for f in Widen Barrier Coefficient Chord Period Maximum Bridge SecondWeight
+do
+  lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -o ".lake/build/lib/lean/$f.olean" "$f.lean" || exit 1
+done
 (cat Ordered.lean; echo '#print axioms Bio.wilhelm_heinrich_oscillator_unique_limit_cycle.project_iff_ordered'; echo '#print axioms Bio.wilhelm_heinrich_oscillator_unique_limit_cycle.project_iff_gap') | lake env lean --stdin
 ```
 
@@ -2341,7 +2369,7 @@ Indeed $m_I$ is nonnegative on the slice and positive at nearby larger $p$ by K3
 
 There is a second constraint from the other end. Since $p=R/(1+R)^2$, Parts I and J confine the entire closed set of failing $p$ to the interior of the indicated interval. The smallest failing $p$ would likewise have only neutral failures and still have uniqueness. At that end the same argument gives $m_I=m_{II}=0$, $m_{III}\ge0$ and $m_{Ip}\le0$, using the derivative from the left. The two extreme failing values could coincide.
 
-**Remaining obstruction.** The global continuation theorem excludes disconnected families of cycles. It leaves open a degenerate stationary point on the single family, followed at smaller $p$ by two turns in gain. Excluding such degeneracies or proving that no turn reverses the gain would give uniqueness throughout. This part alone does not enlarge the certified count region.
+**Obstruction left by K alone.** The global continuation theorem excludes disconnected families of cycles. It leaves open a degenerate stationary point on the single family, followed at smaller $p$ by two turns in gain. Excluding such degeneracies or proving that no turn reverses the gain would give uniqueness throughout. This part alone does not enlarge the certified count region.
 
 Part N below strengthens the necessary interval for every failing $p$ in K6 to
 $$
@@ -2850,11 +2878,11 @@ F=0,\qquad \nabla_{(A,\log p)}F=(P_1,P_2)
 $$
 at the selected point. For every displacement $u$ with $(\alpha,\beta_1)\cdot u>0$, sufficiently small positive steps along $u$ leave $S$. Thus $F$ has nonnegative directional derivative there along $u$. Taking $u=(\alpha,\beta_1)+k(-\beta_1,\alpha)$ for every real $k$ forces (M3.1), including the sign of $t$.
 
-For example, there must be neutral cycles with $P_2=0$ and $P_1\ge0$, and with $P_2=0$ and $P_1\le0$. These come from maximizing and minimizing the trough coordinate. The cases $P_1=0$ at the two ends in $\log p$ recover the constraints in K6 with the new integral expressions. If both entries vanish at one cycle, its pair belongs to every closed ray. Even then, (M3.1) imposes conditions specifically at the maximizing points. We have not excluded a ray or proved the general conjecture.
+For example, there must be neutral cycles with $P_2=0$ and $P_1\ge0$, and with $P_2=0$ and $P_1\le0$. These come from maximizing and minimizing the trough coordinate. The cases $P_1=0$ at the two ends in $\log p$ recover the constraints in K6 with the new integral expressions. If both entries vanish at one cycle, its pair belongs to every closed ray. Even then, (M3.1) imposes conditions specifically at the maximizing points. The proposed argument in Part R of the accompanying note gives $m_{II}>0$ at any putative neutral cycle. Hence $P_1=M_0m_{II}/d>0$ by M2, excluding both vertical rays.
 
 ### M4. Replaying the Lean portion
 
-The linked companion proof **Support.lean** treats the projected set and the relation recording possible derivative pairs at a point as abstract inputs. Its theorem **neutral_support** proves the supporting-direction assertion from compactness, nonemptiness and the local chart hypotheses. The formal proof uses only the implication from a nonpositive local value to membership of the projection, for sufficiently small positive steps on each line. The theorem **project_of_missing_ray** uses the exact type of the proposed statement via the reduction in **Reduction.lean**. It requires the compactness and chart hypotheses, a proof that any failure of uniqueness makes the set nonempty, and exclusion of a specified ray. In the mathematical application the first inputs are supplied by K and M, and the failure implication follows from C7. Establishing the exclusion remains open.
+The linked companion proof **Support.lean** treats the projected set and the relation recording possible derivative pairs at a point as abstract inputs. Its theorem **neutral_support** proves the supporting-direction assertion from compactness, nonemptiness and the local chart hypotheses. The formal proof uses only the implication from a nonpositive local value to membership of the projection, for sufficiently small positive steps on each line. The theorem **project_of_missing_ray** uses the exact type of the proposed statement via the reduction in **Reduction.lean**. It requires the compactness and chart hypotheses, a proof that any failure of uniqueness makes the set nonempty, and exclusion of a specified ray. In the mathematical application the first inputs are supplied by K and M, and the failure implication follows from C7. See Part R for the proposed exclusion and **Bridge.lean** for the formal argument at fixed filter ratio under the orbit and chart hypotheses.
 
 ## N. Every gain for filter ratios at least 10,000
 
@@ -3237,6 +3265,196 @@ Both give $26u<h/100$ by evaluation at $h=1/24$ after division by $h$. The O4 ar
 ### P4. Arithmetic
 
 Use O5–O6 including the same padding, starting $u$ at $0.02\pm10^{-11}$. The two filter derivative bounds now have absolute sums below 9. The strict comparisons for $5\cdot10^{-6}$ and $1.9$ work as for the endpoint threshold in O6. The upper Taylor argument satisfies $r_*<1.013\Delta$ since $B\le22/512$, and $1.04(1.013)^5/120<1/100$. Thus the same error estimates apply. In the extra exclusion the step ending at time 12 gives $X<7$, $v_+<9$, $w_+<20$ directly from the guards entering that step and the endpoint formulas. The Taylor sum for $\exp(t_0)$ uses positive terms with fewer than 100 operations per path, so the reciprocal padding suffices. With $d_0\ge86/512$ the absolute sums entering $R$ are below 200. Its local error and the rounding of the subtraction defining $g$ are below $10^{-9}$, covered by $10^{-8}$. Using this stored lower bound $g>0.001$ in the final comparison gives absolute terms totaling below $10^5$, with fewer than 100 operations per path. Thus $0.0001$ covers the comparison error. The replay **check_gain_pulse(True)** used 26,400 forward tests and 11,604 successful leaves, with greatest successful depth 15. Of these leaves, 9,780 are excluded at time 12 and the other 1,824 use direct stability.
+
+## Q. A uniform bound at normalized gain two
+
+**Theorem.** At every positive filter-rate ratio, if $m\ge2$ the nonconstant positive cycle is unique up to time translation, hyperbolic and attracting.
+
+By J and P it suffices to treat $2\le m\le3$ and $R>7$. We use the coordinates and least period $T$ of O1. Thus
+$$
+u'=(1-w)u,\quad v'=u-\alpha v,\quad w'=v-hw,\qquad
+1/3\le\alpha+h\le1/2,\quad \alpha\ge7h>0.
+$$
+In particular $\alpha\ge7/24$, $h\le1/16$, $T\ge 2\pi/\sqrt{\alpha h}>14$. The new ingredients are a tighter bound on the first filter at the section, a convex upper bound on the future log concentration, and an estimate using the first moment of the input in the shifted system. The numerical inequalities below are reproduced by **check_gain_two**.
+
+### Q1. Reaching and restricting the section
+
+Write $w_*=\min w<\alpha+h$ by O1. Since $u'/u\le1-w_*$, integration of the first filter over the past gives $v\ge u/(1-w_*+\alpha)$ everywhere. At the minimum, $v=hw_*$ and
+$$
+u\le (1-w_*+\alpha)hw_* < 1/32=:U.
+$$
+Indeed $z(1-z+\alpha)$ increases for $0\le z\le1/2$ and $\alpha\le1/2$.
+
+From the minimum, stop at the first of $w=38/64$ or $u=U$. As in O1, for $\gamma=1-38/64$,
+$$
+w\le w_*+\frac{U}{(\gamma+\alpha)(\gamma+h)}
+<\alpha+h+\frac{U}{\gamma(\gamma+\alpha+h)} <38/64 .
+$$
+The last expression before the bound increases with $\alpha+h$ on $[1/3,1/2]$ and the inequality holds at $1/2$. Thus the section $u=U$ is reached. Put time zero there. On this arc $w$ is nondecreasing since it starts at a minimum, $v'$ starts nonnegative and $(e^{\alpha s}v')'=e^{\alpha s}u'>0$, whence $(e^{hs}w')'=e^{hs}v'>0$ after the minimum.
+
+For one box write $[a,A],[b,B],[w_b,W]$ for the intervals of $\alpha,h,w(0)$ and $d_0=a-B>0$. Repeating the convolution with growth rate $1-W$ gives
+$$
+w_*\ge w_b-\frac{U}{(1-W+a)(1-W+b)}=:m_0,\qquad
+v(0)\ge\frac U{1+A-m_0}.
+$$
+For the upper bound use $w(-s)\le W e^{Bs}$ and hence
+$u(-s)\le U\exp(-s+W(e^{Bs}-1)/B)$. On $[-18,0]$ the contribution of $v(-18)$ alone to $w(0)$ is $v(-18)(e^{-18h}-e^{-18\alpha})/(\alpha-h)$. Since $d/(e^{18d}-1)$ decreases for $d>0$,
+$$
+v(0)\le\frac{W d_0}{e^{18d_0}-1}
++U\int_0^{18}\exp\left(-(1+a)s+\frac{W(e^{Bs}-1)}B\right)\,ds .
+$$
+Use the composite trapezoidal rule with step $1/4$ from above by convexity. Its exponent is nonpositive, as follows by convexity in $s$ and evaluation at 0 and 18 with $a\ge18/64$, $B\le1/16$, $W\le38/64$.
+
+### Q2. Enclosing the trajectory through time 14
+
+Take 56 steps of length $\Delta=1/4$. Alongside $x=u,y=v,z=w$ propagate $q=\log(u/U)$ and $I=\int_0^s u$. Use affine forms as in E3, here in four independent variables in $[-1,1]$ for $\alpha,h,v(0),w(0)$ in that order. Use midpoint and half-width coordinates, writing $C=(A-a)/2$, $H=(B-b)/2$. For a form $P$ write $r(P)$ for the sum of the absolute linear coefficients, $|P|$ for that sum plus the absolute constant, and $P^\pm$ for the constant plus or minus $r(P)$.
+
+In local time $t\in[0,1]$ construct polynomials $x,y,z$ of degree $K=6$ starting from the stored forms. For $i=0,\ldots,5$ take the coefficient of $t^i$ of
+$$
+\Delta(x-zx,\ x-\alpha y,\ y-hz)
+$$
+and keep its affine part divided by $i+1$ for the next coefficient. Evaluate at 1 to start the next step. Add $\Delta\int_0^1(1-z)$ and $\Delta\int_0^1 x$ by integrating these polynomials to update $q,I$.
+
+Use subscripts for coefficients. The following bound the integrated absolute defects in the three equations, with allowances in Q6.
+$$
+\begin{aligned}
+S_x&=\Delta\left[(\sum r(x_i))(\sum r(z_i))+
+\frac{|x_K|+\sum_{i+j\ge K}|x_i||z_j|}{K+1}\right],\\
+S_y&=\Delta\left[C\sum r(y_i)+\frac{|x_K|+A|y_K|}{K+1}\right],\\
+S_z&=\Delta\left[H\sum r(z_i)+\frac{|y_K|+B|z_K|}{K+1}\right].
+\end{aligned}
+$$
+Indeed these include the discarded quadratic terms and the degree-$K$ and higher terms in time, which integrate with factor at most $1/(K+1)$. As in E3, bound the absolute approximate $x$ and the approximate $1-z$ from above by
+$$
+M=\max(|x_0|,|x(1)|)+\sum_{i\ge2}|x_i|,\qquad
+D=1-\min(z_0^-,z(1)^-)+\sum_{i\ge2}|z_i|.
+$$
+Subtracting the endpoint interpolant proves these bounds.
+
+For incoming error radii $e_x,e_y,e_z$ and suprema of absolute errors $t_x,t_y,t_z$ up to any point on the step we have
+$$
+y_0^*=e_y+S_y,\quad z_0^*=e_z+S_z+\Delta y_0^*,\qquad
+t_y\le y_0^*+\Delta t_x,\quad t_z\le z_0^*+\Delta^2t_x .
+$$
+Up to a first contact with $t_x=e_x+0.1$ put $z_*=z_0^*+\Delta^2(e_x+0.1)$. The absolute $x$ error grows at rate at most $\Delta(D+z_*)$ times itself plus $\Delta M t_z$ and the absolute defect. Rearranging gives the tested bound
+$$
+t_x\le\frac{e_x+S_x+\Delta M z_0^*}{1-\Delta\max(0,D+z_*)-\Delta^3 M}<e_x+0.1.
+$$
+Thus contact is impossible. Use the right side of the first inequality for $t_x$ and substitute into the two filter bounds. At the endpoint use $d_1=1-\Delta(D+t_z)$ and update the error radii to
+$$
+\frac{e_x}{d_1}+\frac{S_x+\Delta M t_z}{\min(1,d_1)},\quad
+\frac{e_y}{1+\Delta a}+S_y+\Delta t_x,\quad
+\frac{e_z}{1+\Delta b}+S_z+\Delta t_y,\quad
+e_q+\Delta t_z,\quad e_I+\Delta t_x .
+$$
+The two denominator guards require values above $0.2$. The endpoint estimates follow by variation of constants and $e^s\le1/(1-s)$ for $s<1$.
+
+### Q3. A return exclusion using two chords
+
+Use the enclosure at time 14 to bound
+$$
+Y=w(14)+\frac{v(14)}{\alpha-h}\in[Y_-,Y_+],\qquad
+q(14)+\frac{v(14)}{\alpha(\alpha-h)}\le Q_0 .
+$$
+Dropping subsequent input to the filters gives $w(14+s)\ge Ye^{-hs}-v(14)e^{-\alpha s}/(\alpha-h)$. Integrate the growth equation to obtain
+$$
+q(14+s)\le\phi(s)=Q_0+s-Y\frac{1-e^{-hs}}h.
+$$
+The function on the right is convex. For $t=j/32$, $40\le j\le133$, set $E=e^{-t}$, $D=e^{-t/2}$, $L=t/h$. Bound $\phi(L)$ above by
+$$
+Q_t=Q_0+\frac{t-Y_-(1-E)}{h_*},
+$$
+where $h_*=B$ for negative numerator and $h_*=b$ otherwise. In the latter case only use $b\ge1/65536$. Put
+$$
+g_1=Y_-(1-D)/(t/2)-1,\qquad g_2=1-Y_+(D-E)/(t/2).
+$$
+These bound the negative of the first chord slope and the second chord slope from below. For $Q_0,Q_t<0$, $g_1>B+0.01$ and $g_2>0.01$ use
+$$
+u(14+s)\le
+\begin{cases}
+U\exp(Q_0-g_1s), &0\le s\le L/2,\\
+U\exp(Q_t-g_2(L-s)), &L/2\le s\le L .
+\end{cases}
+$$
+For the first part bound the impulse response at lag $L-s$ by $E e^{hs}/d_0$ and extend the resulting integral to infinity. For the second part extend the integral in lag to infinity using the full impulse response. Hence
+$$
+w(14+L)\le Y_+ E+\frac{EU e^{Q_0}}{d_0(g_1-B)}
++\frac{U e^{Q_t}}{(g_2+a)(g_2+b)}.
+$$
+If this falls below $m_0$ from Q1, a periodic orbit is impossible. This argument uses no restriction on $14+L$ relative to the period.
+
+### Q4. Propagating the shifted system by moments
+
+For direct stability require $W<0.31$. Apply O2 starting at $s_0=-0.6/h$. On $[s_0,0]$, $w(s)\le W e^{-hs}<1.83 W$, so $u(s)\le U e^{ks}$ with $k=1-1.83W>0.42$. Thus the comparison solution starting at $(1,0,0)$ has upper bounds at zero
+$$
+l=\left(1-\frac U{k(k+a)(k+d_0)}\right)^{-1},\qquad
+n=\frac{lU}{(k+a)(k+d_0)},\qquad r=\frac{lU}{k+a}
+$$
+by the calculation in O2 and $e^z\le 1/(1-z)$. On boxes that use only Q3 the comparison can be computed with $k$ clipped below at $0.42$ and its results ignored.
+
+On a step let $f$ bound $\int_0^\Delta u(s)\,ds$ from above in local physical time and let $[j,J]$ enclose $\int_0^\Delta(\Delta-s)u(s)\,ds$, clipping the lower bound at zero. Use the form
+$\Delta^2\sum_i x_i/((i+1)(i+2))$ with error $\Delta^2t_x/2$ for the latter, and the step increment of $I$ with error $\Delta t_x$ for the former.
+
+Use $l,n,r$ now for incoming upper bounds. Dropping losses gives a whole-step bound
+$$
+L=\frac{l+\Delta n+\Delta^2r/2}{1-\Delta^2 f/2}
+$$
+on the first component since a supremum $L_*$ bounds the third by $r+fL_*$ and integrating twice yields $L_*\le l+\Delta n+\Delta^2(r+fL_*)/2$. The first component at $s\in[0,\Delta]$ is also bounded by $l+s[n+\Delta(r+fL)/2]$.
+
+Use the following upper bounds at the endpoint.
+$$
+\begin{aligned}
+l_+&=l+\Delta(1-d_0\Delta/2+(d_0\Delta)^2/6)n+\Delta^2r/2+L\Delta J/2,\\
+n_+&=(1-d_0\Delta+(d_0\Delta)^2/2)(n+\Delta r)+LJ,\\
+r_+&=(1-a\Delta+(a\Delta)^2/2)r
+ +l[f-a(1-a\Delta/2)j]+[n+\Delta(r+fL)/2](\Delta f-j).
+\end{aligned}
+$$
+For the first, integrate the free contribution of $n$ using $e^{-s}\le1-s+s^2/2$ for $s\ge0$ and bound the forcing kernel by $(\Delta-s)^2/2\le\Delta(\Delta-s)/2$. For the second, both losses are at least $d_0$ and the forcing kernel is at most $\Delta-s$. For the third use the linear upper bound for the first component, keeping the attenuation $e^{-a(\Delta-s)}\le1-a(1-a\Delta/2)(\Delta-s)$ on its constant term and dropping attenuation on the term proportional to $s$.
+
+### Q5. Completing the period
+
+The direct test requires $q(14)<-7$, $w(14)>1.7$, and a verified lower bound
+$$
+F\le\frac{I(14)+0.999 U}{A},\qquad F>2.
+$$
+Since $T>14$, we first get $hT\ge I(14)/A>2-U/A>14h+0.85$. Thus $[s_0,s_1]$ with $s_1=14+0.25/h$ fits in one period. On $[s_0,0]$ we have $u(s)\ge U e^s$, so this interval contributes more than $0.999U$ to the mass. It follows that $hT\ge F$.
+
+Let $G=l+n/d_0+r/(a d_0)$ from the upper bounds at time 14. The shifted norm of O2, normalized to one at $s_0$, is at most $G$ at 14. Throughout $[14,s_1]$ we have $w\ge1.7e^{-0.25}>1.32$, giving an increase in log norm below $Ue^{-7}/(0.32 a d_0)$. Also
+$$
+u(s_1)\le Ue^{-7-0.08/h},\qquad
+u(s_0)\le U\exp[-(0.6-0.83W)/h]
+$$
+by integrating $w(s)\le W e^{-hs}$ for the latter. The sole crest is in $(0,14)$ by C1. On $[s_1,s_0+T]$ the maximum is therefore at an endpoint. Since $e^{-z/h}/h$ increases for $0<h<z$, the increase in log norm there is bounded by $\ell hT$, where
+$$
+\ell=\frac{U}{a d_0 B}\big(\exp[-(0.6-0.83W)/B]+\exp[-7-0.08/B]\big).
+$$
+The checker proves
+$$
+\log G < (1-\ell)F-\frac{Ue^{-7}}{0.32 a d_0},\qquad \ell<1,
+$$
+by comparison with a positive Taylor sum. Thus $\log\rho+hT<hT$ by O2 and both transverse multiplier moduli are strictly below one.
+
+### Q6. Coverage and arithmetic
+
+Start with the closed cells $[i,i+1]/64$, $[j,j+1]/256$, $[k,k+1]/64$ for $\alpha,h,w(0)$ respectively with $18\le i<32$, $0\le j<16$, $0\le k<38$. Discard cells if $a+b>1/2$, $3(A+B)<1$, $A<7b$, $m_0>A+B$ or the Q1 bounds for $v(0)$ are inconsistent. For each other cell apply Q2–Q5. If neither Q3 nor Q5 succeeds, bisect the variable with largest width times its weight $(1.5,7,1)$ in the same order, breaking ties in that order. Both children retain the midpoint. Failed arithmetic guards or unresolved cells at depth 9 cause rejection.
+
+| Depth | Forward attempts | Excluded by Q3 | Remaining direct successes |
+|---|---:|---:|---:|
+| 0 | 5,475 | 3,690 | 1,627 |
+| 1 | 290 | 152 | 0 |
+| 2 | 200 | 135 | 0 |
+| 3 | 95 | 95 | 0 |
+
+Use E7 binary64 arithmetic with $\epsilon=10^{-9}$. In the following estimates local errors are relative to the stored inputs of each calculation. Interval endpoint adjustments and error radii are rounded out by $\epsilon$ unless specified otherwise. The subdivision coordinates are exact dyadics. All divisions in the estimates below have positive denominators on the paths where they are used.
+
+* Write $P(s)=\sum_{i=0}^{26}s^i/i!$. For $s\ge0$, **dec** returns $1/P(\min(s,32))+\epsilon$ from above for $e^{-s}$. The positive Horner calculation and reciprocal cost relative error below $10^{-13}$ by E7. For $s\le133/32$ the Taylor remainder is below $6\cdot10^{-12}$ using $s^{27}/(27!(1-s/28))$, so subtracting $2\epsilon$ from the returned upper bound gives a lower bound. In Q1 use $P(18d_0)$ from below in the tail term, where $18d_0\ge18(14/64)>3$. For $s=B i/4\le1.125$, $P(s)+\epsilon$ bounds $e^s$ from above even including the subtraction of one before division by $B$. Indeed the remainder is below $3\cdot10^{-27}$ and absolute rounding error below $10^{-12}$. The divided term has magnitude below 40 since $B\ge 1/(256\cdot512)$ and $(e^s-1)/s<2$ on this interval. The remaining exponent arithmetic costs below $10^{-11}$, covered by subtracting $\epsilon$. Clipping this lower bound at zero is allowed by Q1. Fewer than 200 operations along any remaining path, with absolute sums below 100 and denominators at least $0.2$, cost below $10^{-10}$ for the initial limits. The initial affine errors, including rounding the center and half width of the $v$ interval, are covered by starting the five error radii at $\epsilon$.
+* The step guards require $\sum |x_i|,\sum|y_i|<4$, $\sum|z_i|<10$ in stored arithmetic, hence the exact sums for the stored entries are below $5,5,11$. As in E7, bound the residual at each coefficient using its stored predecessors. The sum of absolute terms in the retained convolution is at most $5\cdot11$ before scaling. The linear equations have corresponding sums below 20. Fewer than 40 operations along each path thus cost below $10^{-12}$ in integrated coefficient error, since integration of the differentiated monomial cancels its degree. The sums for the endpoint forms, norms, defects, and integrated moments use absolute expanded sums below 300 and fewer than 150 operations per path. This includes the updates of $q,I$, whose absolute coefficient sums are below 200 by 56 steps of length $1/4$ and the preceding guards. These errors are below $10^{-11}$, covered in the defect and radius adjustments, including the allowances in $M,D,f,j,J$. The first-contact and endpoint radius calculations use incoming $e_x,e_y,e_z<1$. From the coefficient bounds the defects are below $18,1,1$, respectively. All undivided local expressions use absolute sums below 100 and fewer than 40 operations per path. Both subtractive denominators are padded down by $\epsilon$ and required to exceed $0.2$. Even allowing denominator sensitivity $100/(0.199)^2$ times a local denominator error below $10^{-13}$, the radius adjustments cover the cost of division. Require $t_x+\epsilon<e_x+0.1$ in the contact test.
+* In Q4, $k\ge0.42$, $a\ge18/64$ and $d_0\ge14/64$, so the leading denominator exceeds $0.8$. Check $0\le f<2$, $0\le j\le J<2$, $L,n,r<500$ before the endpoint update. The step denominator exceeds $0.93$. For the leading and step calculations each local sum of absolute expanded terms is below 6,000 with fewer than 60 operations per path, giving error below $10^{-10}$ including division, covered by $\epsilon$ at each upper component.
+* In Q3 require the computed $Y_->0$, $Y_+<20$, $|Q_0|<100$. These bounds are padded out by $\epsilon$. Use upper $E,D$ and replace $D-E$ by the difference of upper values plus $2\epsilon$. Round $g_1,g_2$ down and $t-Y_-(1-E)$ up by $\epsilon$ before testing signs or dividing. These local evaluations involve absolute sums below 500 and fewer than 50 operations per path, with $a,d_0>0.2$ and $t/2\ge0.625$. Their rounding costs are below $10^{-10}$. The stored numerator in $Q_t$ has magnitude below 21 since it is the difference of two numbers in $[0,20]$ before padding. Its division and addition to $Q_0$ use a divisor at least $1/131072$, so local absolute rounding error is below $10^{-9}$ including one division and both additions, covered by the final $\epsilon$. The tests with lower slopes above $B+0.01,0.01$ keep the two input contributions bounded by 16 each. The final sum uses fewer than 100 operations per path on absolute sums below 100, with $g_1-B>0.01$ and $g_2+b>0.01$. Requiring slack $10^{-6}$ covers these errors.
+* In Q5 the exponential arguments for **dec** use positive numerators with no severe cancellation, namely $0.6-0.83W>0.34$ on the direct path and $7B+0.08\ge0.08$. Their relative rounding errors are below $10^{-13}$, affecting the degree-26 positive polynomial by less than $10^{-11}$ in relative terms. The $\epsilon$ in **dec** covers this. The remaining positive arithmetic for $\ell$ has relative error below $10^{-13}$ and $\ell<2$ on the direct path before padding. For example, $1/P(z)\le 1/z$ for $z>0$ bounds its two terms after division by $B$ by $1/0.34$ and $1/0.08$ respectively, and using $1/P(z)\le2/z^2$ on the first and $1/P(7+z)\le1/(7z)$ on the second sharpens their sum below 3 including padding. The arithmetic for $F$ uses absolute sums below 500 and fewer than 40 operations per path, costing below $10^{-10}$. Pad $\ell$ upward and $F$ downward by $\epsilon$. Subtract $10^{-5}$ from the right side of the last display of Q5, require the resulting argument in $(0,20)$ and $F>2$, and compare $G(1+10^{-6})$ against $P$ at this argument. These margins cover errors below $10^{-9}$ in the argument and below $10^{-12}$ relative in the positive sums for $G,P$. Positivity of the argument forces $\ell<1$.
+
+This exhausts the boxes. Q3 excludes a cycle in each exclusion leaf and Q5 gives strict transverse stability on the others, proving the theorem by C7.
 
 ## Standalone replays of D, E, J, O and P
 
