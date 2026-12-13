@@ -84,20 +84,20 @@ The hypotheses cover the two ends in r, near onset, and high gain.
 The proof of these hypotheses is not part of this file. -/
 theorem project_iff_gap
     (ends : ∀ m r : ℝ, 1 < m → 0 < r → r ≤ 1/2 →
-      (r ≤ 1/10000001 ∨ 1/8 ≤ r) → Reduced m r)
+      (r ≤ 1/10001 ∨ 1/8 ≤ r) → Reduced m r)
     (near : ∀ m r : ℝ, 1 < m → 0 < r → r ≤ 1/2 →
       m-1 ≤ max (1/10000) (r*(1-r)/(5+32*r*(1-r))) → Reduced m r)
     (high : ∀ m r : ℝ, 1 < m → 0 < r → r ≤ 1/2 →
       7*(1-r) ≤ m → Reduced m r) :
     (type_of% @Bio.wilhelm_heinrich_oscillator_unique_limit_cycle.statement) ↔
-    (∀ m r : ℝ, 1/10000001 < r → r < 1/8 →
+    (∀ m r : ℝ, 1/10001 < r → r < 1/8 →
       max (1/10000) (r*(1-r)/(5+32*r*(1-r))) < m-1 → m < 7*(1-r) → Reduced m r) := by
   rw [project_iff_ordered]
   constructor
   · intro h m r hl hu hn _
     exact h m r (by linarith [(le_max_left _ _).trans_lt hn]) (by linarith) (by linarith)
   intro h m r hm hr hr'
-  by_cases he : r ≤ 1/10000001 ∨ 1/8 ≤ r
+  by_cases he : r ≤ 1/10001 ∨ 1/8 ≤ r
   · exact ends m r hm hr hr' he
   by_cases hn : m-1 ≤ max (1/10000) (r*(1-r)/(5+32*r*(1-r)))
   · exact near m r hm hr hr' hn
