@@ -88,10 +88,10 @@ theorem project_iff_gap
     (near : ∀ m r : ℝ, 1 < m → 0 < r → r ≤ 1/2 →
       m-1 ≤ max (1/10000) (r*(1-r)/(5+32*r*(1-r))) → Reduced m r)
     (high : ∀ m r : ℝ, 1 < m → 0 < r → r ≤ 1/2 →
-      7*(1-r) ≤ m → Reduced m r) :
+      33/8 ≤ m → Reduced m r) :
     (type_of% @Bio.wilhelm_heinrich_oscillator_unique_limit_cycle.statement) ↔
     (∀ m r : ℝ, 1/10001 < r → r < 1/8 →
-      max (1/10000) (r*(1-r)/(5+32*r*(1-r))) < m-1 → m < 7*(1-r) → Reduced m r) := by
+      max (1/10000) (r*(1-r)/(5+32*r*(1-r))) < m-1 → m < 33/8 → Reduced m r) := by
   rw [project_iff_ordered]
   constructor
   · intro h m r hl hu hn _
@@ -101,7 +101,7 @@ theorem project_iff_gap
   · exact ends m r hm hr hr' he
   by_cases hn : m-1 ≤ max (1/10000) (r*(1-r)/(5+32*r*(1-r)))
   · exact near m r hm hr hr' hn
-  by_cases hh : 7*(1-r) ≤ m
+  by_cases hh : 33/8 ≤ m
   · exact high m r hm hr hr' hh
   exact h m r (lt_of_not_ge (fun e => he (Or.inl e))) (lt_of_not_ge (fun e => he (Or.inr e)))
     (lt_of_not_ge hn) (lt_of_not_ge hh)
