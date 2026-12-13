@@ -1,7 +1,7 @@
 """Wilhelm–Heinrich, partial uniqueness only. See README.md for the domains.
 
 Rational checks in A-D, F, H, I, N and the harmonic extension.
-Binary64 enclosures with explicit allowances in E and the section extension.
+Binary64 enclosures with explicit allowances in E, O, P and the section extension.
 The analytic reduction, including Smith's theorem, needs human review.
 """
 import json
@@ -1702,6 +1702,116 @@ def check_weighted_peak():
     require(0 < l < u < v < w and u+w < 1 and u/v == mu)
 
 
+def check_gain_pulse(medium):
+    # High-gain pulse in the time of Sections O and P. All initial boxes are dyadic.
+    # Box in O. Gain m >= 33/8, 7 < R < 10000, lambda < 7.
+    lo, hi, low, high = F(1, 72), F(1, 60), F(1, 5), F(2, 9)
+    require(0 < lo < hi < low < high and hi+high < F(8, 33))
+    require(low > 7*hi and high < 10000*lo and low > F(1, 7))
+    # The second box in P has 3 < m < 33/8 and 7 < R < 10000.
+    lo, hi, low, high = F(1, 40), F(1, 36), F(1, 4), F(3, 10)
+    require(0 < lo < hi < low < high and F(8, 33) < lo+low < hi+high < F(1, 3))
+    require(low > 7*hi and high < 10000*lo)
+    import numpy as np
+    require(np.finfo(np.float64).eps == 2.0**-52)
+    mx, mn = np.maximum, np.minimum
+    h, eps, pad = 1/32, 1e-11, 1e-9
+
+    def pulse(a, A, b, B, v, V, w, W):
+        d = a-B
+        x, X = 0*a+.01-eps, 0*a+.01+eps
+        l, n, p, area = 0*a+1.043, 0*a+.023, 0*a+.0153, 0*a
+        wb = w.copy()
+        if medium:
+            x, X = 0*a+.02-eps, 0*a+.02+eps
+            l, n, p = 0*a+1.061, 0*a+.039, 0*a+.028
+        idx = np.arange(len(a))
+        result = a < 0
+        for i in range(576):
+            xu = X/(1-h)+eps
+            vu = V+h*xu+eps
+            wu = W+h*vu+eps
+            live = (xu < 6) & (vu < 8) & (wu < 19) & (mx(l, mx(n, p)) < 1000)
+            if not live.all():
+                if not live.any():
+                    return result
+                xs = (idx, wb, a, A, b, B, d, x, X, v, V, w, W, xu, vu, wu, l, n, p, area)
+                (idx, wb, a, A, b, B, d, x, X, v, V, w, W, xu, vu, wu, l, n, p, area) = (
+                    z[live] for z in xs)
+            xl = mx(0., x*(1-h*wu)-eps)
+            vl = mx(0., v*(1-h*A)-eps)
+            wl = mx(0., w*(1-h*B)-eps)
+            v1, v2 = xl-A*vu, xu-a*vl
+            w1, w2 = vl-B*wu, vu-b*wl
+            x1, x2 = xl-wu*xu, xu-wl*xl
+            t, r = h*(1-W-h*w2/2), h*(1-w-h*w1/2)
+            area = area+h*mx(xl, x+h*x1/2)-eps
+            wn = mx(0., w+h*(v-B*w)+h*h/2*(v1-mx(b*w2, B*w2))-eps)
+            Wn = W+h*(V-b*W)+h*h/2*(v2-mn(b*w1, B*w1))+eps
+            v, V = (mx(0., v+h*(x-A*v)+h*h/2*(x1-mx(a*v2, A*v2))-eps),
+                    V+h*(X-a*V)+h*h/2*(x2-mn(a*v1, A*v1))+eps)
+            w, W = wn, Wn
+            x, X = (mx(0., x*(1+t*(1+t*(.5+t/6)))-eps),
+                    X*(1+r*(1+r*(.5+r*(1/6+r/24))))+xu*h**5/100+eps)
+            if medium and i == 383:
+                # A bound below the required minimum rules out a periodic return.
+                good = w < 0
+                for j in range(12, 41):
+                    t0 = j/8
+                    lower = 1.
+                    for j0 in range(26, 0, -1):
+                        lower = 1+lower*t0/j0
+                    decay = 1/lower+eps
+                    rate = (w*(1-decay)+v/(A-b)*(1-decay-B/a))/t0
+                    g = mn(w, rate)-1-1e-8
+                    top = (W+V/d)*decay+X/(d*mx(g, .001))
+                    good |= (g > .001) & (top+.02/(.6*(.6+a))+.0001 < wb)
+                result[idx[good]] = True
+            # Positive comparison for the shifted system on minors.
+            L = (l+h*n+h*h*p)/(1-h**3*xu)+pad
+            P = p+h*xu*L+pad
+            N = n+h*P+pad
+            l, n, p = l+h*N+pad, n/(1+d*h)+h*P+pad, p/(1+a*h)+h*xu*L+pad
+        z = .97*area/A-.001
+        lower = 1.
+        for j in range(28, 0, -1):
+            lower = 1+lower*z/j
+        tail = ((X < 5e-6) & (w > 1.9) & (wb < 14/64) if medium
+                else (X < 2e-6) & (w > 2))
+        result[idx] |= (tail & (area > 2*A) & (z < 30)
+                        & ((l+n/d+p/(a*d))*(1+1e-8) < lower))
+        return result
+
+    if medium:
+        rates = [108/512, 171/512, 0., 22/512, 14/1024, 40/1024]
+        bands, limit, level, speed = 24, .33334, .02, .6
+    else:
+        rates = [73/512, 125/512, 0., 1/32, 1/128, 21/1024]
+        bands, limit, level, speed = 17, .24243, .01, .7
+    cells = np.array([rates+[i/64, (i+1)/64] for i in range(bands)], dtype=np.float64).T.copy()
+    for depth in range(35):
+        a, A, b, B, v, V, w, W = cells
+        keep = ((a+b <= limit) & (A >= 7*b)
+                & (w <= A+B+level/(speed*(speed+a))+.0001)
+                & (v <= B*(A+B)+level/(speed+a)+.0001))
+        cells = np.ascontiguousarray(cells[:, keep])
+        if not cells.shape[1]:
+            return
+        good = pulse(*cells)
+        if good.all():
+            return
+        left = cells[:, ~good].copy()
+        right = left.copy()
+        a, A, b, B, v, V, w, W = left
+        which = np.argmax(np.array([3*(A-a), 8*(B-b), 4*(V-v), W-w]), axis=0)
+        for case, row in enumerate((0, 2, 4, 6)):
+            where = which == case
+            mid = (left[row, where]+left[row+1, where])/2
+            left[row+1, where], right[row, where] = mid, mid
+        cells = np.hstack((left, right))
+    raise ArithmeticError("unresolved high-gain pulse box")
+
+
 if __name__ == "__main__":
     check_identity()
     check_strip()
@@ -1718,4 +1828,6 @@ if __name__ == "__main__":
     check_sections_extension()
     check_mass_loss()
     check_weighted_peak()
+    check_gain_pulse(False)
+    check_gain_pulse(True)
     print(json.dumps({"interval": ["1", "1"]}))

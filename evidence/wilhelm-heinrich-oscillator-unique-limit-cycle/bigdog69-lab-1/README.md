@@ -1,4 +1,4 @@
-# Wilhelm–Heinrich uniqueness at all gains for ratios up to 7 or at least 10,000
+# Wilhelm–Heinrich uniqueness at normalized gain ≥ 3 and at all gains for ratios up to 7 or at least 10,000
 
 **Round 7, partial result for [the project question](https://lefttosolve.com/biology/p/wilhelm-heinrich-oscillator-unique-limit-cycle).** Assume positive rates. Set
 
@@ -15,13 +15,13 @@ Write $R$ for the larger of $\kappa_3,\kappa_5$ divided by the smaller, $\mu=1/R
 * $1\le R\le7$.
 * $R\ge10^4$.
 * $0<\delta\le\max\{10^{-4},p/(5+32p)\}$.
-* $\lambda\ge7$.
+* $m\ge3$.
 
 The submitted interval $[1,1]$ applies only to this union. The proof uses the equivalent-argument option in the verification note. Strict transverse stability at **every** possible cycle, Smith's convergence theorem and connectedness give existence and uniqueness. The computer checks the numerical inequalities and enclosures specified in the replay guide. The analytic arguments require review.
 
-**What changed since [Round 6](https://github.com/bigdog69-lab/left-to-solve-biology/tree/e6828ac8a980fa5cb0d75b39cef904942a99985d/evidence/wilhelm-heinrich-oscillator-unique-limit-cycle/bigdog69-lab-1).** Part N lowers the all-gain threshold for unequal filters from $10^7$ to $10^4$. For large peaks we bound how much growth the linearized system loses during the pulse and compare with the height the pulse would need to reach. For small peaks we change the time variable to control the fourth moment. The replay includes both calculations.
+**What changed since [Round 6](https://github.com/bigdog69-lab/left-to-solve-biology/tree/e6828ac8a980fa5cb0d75b39cef904942a99985d/evidence/wilhelm-heinrich-oscillator-unique-limit-cycle/bigdog69-lab-1).** Parts O and P prove uniqueness at **every filter ratio** for $m\ge3$. The earlier sufficient high-gain condition was $m\ge7R/(1+R)$. The improvement applies where $R>7$, since all gains were already covered up to $R=7$. At $R=8$ this lowers the sufficient high gain from $56/9$ to $3$. Part N lowers the all-gain threshold for unequal filters from $10^7$ to $10^4$. For large peaks we bound how much growth the linearized system loses during the pulse and compare with the height the pulse would need to reach. For small peaks we change the time variable to control the fourth moment. For the gain range from 3 to 33/8, the checker also rules out trajectories that would have to fall below their own minimum. The replay includes the calculations in N–P.
 
-**What a counterexample would require.** K gives one smooth family as gain varies at each filter ratio. In L we express the second, mixed and third gain derivatives needed at the first loss of stability as integrals over one cycle. M shows that if strict stability ever fails, a pair of explicit integrals on neutral cycles must meet every closed ray from the origin. Excluding just one ray, including its origin, would suffice for uniqueness. We have not proved that exclusion. For example $R=8$, $m=2$ remains open in this argument.
+**What a counterexample would require.** K gives one smooth family as gain varies at each filter ratio. In L we express the second, mixed and third gain derivatives needed at the first loss of stability as integrals over one cycle. By O, every neutral cycle lies in the range of the period estimate in L9. At a first loss of strict stability the period must increase to first order with the action. M shows that if strict stability ever fails, a pair of explicit integrals on neutral cycles must meet every closed ray from the origin. Excluding just one ray, including its origin, would suffice for uniqueness. We have not proved that exclusion. For example $R=8$, $m=2$ remains open in this argument.
 
 ### Guide to the proof
 
@@ -41,21 +41,25 @@ The submitted interval $[1,1]$ applies only to this union. The proof uses the eq
 | L | Neutral cycles | Integral tests for a stationary point of the gain, curvature and variation of moments |
 | M | All ratios | A trough coordinate and a necessary condition in every direction |
 | N | $\mu\le10^{-4}$ | Growth during a pulse, a crest inequality and fourth moments for small peaks |
+| O | $m\ge33/8$ | An enclosure of the pulse, shifted growth of the system on minors and bounds on the rest of the period |
+| P | $3\le m\le33/8$ | A second section and exclusion by the minimum of the inhibitor |
 
 ### Coverage and remaining region
 
-A and B overlap since $p/(5+32p)$ increases with $p$ and equals $1/8032$ at $p=1/1600$. For $\eta\le9/25$, A reaches $K=2+(1-\eta)/(10+16(1-\eta))\ge2+8/253>2+1/32$. D ends at $11/4$, where E begins. Since $\lambda=K/(1+\sqrt\eta)$, C applies by $K=56/5<45/4$. Part J gives the joins through $\eta=9/16$. Part N uses B and C at the endpoints of the gain range and closes the interval between them for $R\ge10^4$. All shared endpoints are included.
+A and B overlap since $p/(5+32p)$ increases with $p$ and equals $1/8032$ at $p=1/1600$. For $\eta\le9/25$, A reaches $K=2+(1-\eta)/(10+16(1-\eta))\ge2+8/253>2+1/32$. D ends at $11/4$, where E begins. Since $\lambda=K/(1+\sqrt\eta)$, C applies by $K=56/5<45/4$. Part J gives the joins through $\eta=9/16$. Part N uses B and C at the endpoints of the gain range and closes the interval between them for $R\ge10^4$. Part O covers $m\ge33/8$ by combining J and the earlier equal-rate results with C and a new estimate for $R>7$, $33/8\le m<7R/(1+R)$. Part P carries this down to $m=3$ at every ratio. All shared endpoints are included.
 
 After ordering the filters, let $r=\min(\kappa_3,\kappa_5)/S$. The parameter region left open by the claim is bounded and separated from $r=0$ and $m=1$. It is given by
 $$
 \frac{1}{10001}<r<\frac18,\qquad
-1+\max\left\{10^{-4},\frac{r(1-r)}{5+32r(1-r)}\right\}<m<7(1-r).
+1+\max\left\{10^{-4},\frac{r(1-r)}{5+32r(1-r)}\right\}<m<3.
 $$
 
 ### Rational boxes and replay
 
 In coordinates $(u_3,u_5)=(\kappa_3/k,\kappa_5/k)$, write $t=u_3+u_5$. Then $\delta=1/t-1$, $p=u_3u_5/t^2$, $\lambda=1/\max(u_3,u_5)$. The checker includes endpoint tests for the following closed boxes.
 
+* P covers $[1/40,1/36]\times[1/4,3/10]$, which has $3<m<33/8$ and $9\le R\le12$.
+* O covers $[1/72,1/60]\times[1/5,2/9]$. This box lies strictly between the earlier rate cutoffs and below $\lambda=7$.
 * N covers $[1/25000,1/20000]\times[1/2,3/5]$, including the endpoint ratio $10{,}000$.
 * H and I with B and C cover $[10^{-9},2\cdot10^{-9}]\times[0.49,0.51]$.
 * J covers $[1/16,1/12]\times[5/12,7/16]$. Its opposite corners have ratios $1/7$ and $1/5$, both at $m=2$. Another example is $[1/16,3/40]\times[2/5,7/16]$.
@@ -66,13 +70,13 @@ In coordinates $(u_3,u_5)=(\kappa_3/k,\kappa_5/k)$, write $t=u_3+u_5$. Then $\de
 * E contains $[0.24,0.26]^2$, $[1/6,1/5]\times[3/10,1/3]$ and $[1/10,3/25]\times[9/25,2/5]$.
 * F contains $[10^{-20},2\cdot10^{-20}]\times[0.981,0.99]$.
 
-Run **python3 -I run.py** with the project's pinned packages. A–D, F, H, I, J1 and N use integer or rational bounds. The D and J1 replays together cover 28,728 phase inequalities and 10,598 final harmonic rectangles. H covers 571 peak intervals in 1,241,231 integer mesh steps. N adds 316 closed peak intervals in 445,626 integer mesh steps and an exact check of the small-peak bounds. E and J2–J4 use NumPy binary64 arithmetic with explicit error allowances. The scalar replays at the end resolve 80,847 and 140,712 forward leaves respectively.
+Run **python3 -I run.py** with the project's pinned packages. A–D, F, H, I, J1 and N use integer or rational bounds. The D and J1 replays together cover 28,728 phase inequalities and 10,598 final harmonic rectangles. H covers 571 peak intervals in 1,241,231 integer mesh steps. N adds 316 closed peak intervals in 445,626 integer mesh steps and an exact check of the small-peak bounds. E, J2–J4, O and P use NumPy binary64 arithmetic with explicit error allowances. The scalar replays at the end resolve 80,847 forward leaves for E, 140,712 for J2–J4, 9,432 for O and 11,604 for P.
 
-The local project runner with Python 3.12, the pinned packages, one CPU and the unshare sandbox completed in 422 seconds with program exit 0. It reproduced $[1,1]$ by exact rational comparison. Supplying the base problem file gave **needs review** (runner exit 3) because there is no machine-readable target. This check does not certify the analytic argument or decide whether the claim answers the question.
+The local project runner with Python 3.12, the pinned packages, one CPU and the unshare sandbox completed within the 600-second limit with program exit 0. It reproduced $[1,1]$ by exact rational comparison. Supplying the base problem file gave **needs review** (runner exit 3) because there is no machine-readable target. This check does not certify the analytic argument or decide whether the claim answers the question.
 
 ### Lean scope
 
-[PR #463](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/463) proposes the full statement. The [companion Lean files](https://github.com/bigdog69-lab/left-to-solve-biology/tree/9dfeea2585719085e3f88cbf2fdf39958fe10e65) use that exact statement module. They are separate from this certified-computation submission.
+[PR #463](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/463) proposes the full statement. The [companion Lean files](https://github.com/bigdog69-lab/left-to-solve-biology/tree/e24017d22ff8be576a4611ddbcd830552cf9a134) use that exact statement module. They are separate from this certified-computation submission.
 
 * **Reduction.lean** proves equivalence to a two-parameter problem. In time $S t_{\rm original}$, put $r=\kappa_3/S$, $X=\kappa_2\kappa_4 x/(\kappa_3 S)$, $v=m-\kappa_2 y/S$, $a=v'$. The reduced system is $X'=vX$, $v'=a$, $a'=r(1-r)(m-v-X)-a$, with $X>0$, $v<m$ and $a<r(m-v)$.
 * **Ordered.lean** proves that exchanging the filters preserves the reduced problem, including the positivity constraint. In particular **project_iff_ordered** reduces the full proposed type unconditionally to $0<r\le1/2$, $m>1$. A separate **project_iff_gap** takes uniqueness on the listed subdomains as hypotheses and reduces the remaining obligation to the strict inequalities above.
@@ -80,6 +84,9 @@ The local project runner with Python 3.12, the pinned packages, one CPU and the 
 * **Fold.lean** proves the integral identity in L2 given the variation and adjoint equations, endpoint conditions and nonvanishing denominator.
 * **Trough.lean** checks the decomposition, sign argument and change of derivatives in M1–M2 under their stated hypotheses.
 * **Support.lean** proves the general supporting-direction argument of M3 and a conditional implication to the exact proposed theorem. M4 lists its inputs.
+* **Crest.lean** proves the cubic endpoint bound in N3 and the multiplier implication from the crest, growth and mesh inequalities.
+* **HighGain.lean** proves the differential identity for the weighted norm in O2 and integrates its logarithmic derivative. Under the pulse and tail estimates and the multiplier relation, **full_traversal** proves $\rho<\exp(-39/1000)<1$. The finite enclosures and the analytic hypotheses are separate obligations.
+* **Return.lean** verifies the implication from the initial value and final integral of the zero-input response in P to its integral over every shorter interval.
 
 To replay at the companion commit, run the following in the repository.
 
@@ -91,6 +98,9 @@ lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false Pulse.lean
 lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false Fold.lean
 lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false Trough.lean
 lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false Support.lean
+lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false Crest.lean
+lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false HighGain.lean
+lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false Return.lean
 (cat Ordered.lean; echo '#print axioms Bio.wilhelm_heinrich_oscillator_unique_limit_cycle.project_iff_ordered'; echo '#print axioms Bio.wilhelm_heinrich_oscillator_unique_limit_cycle.project_iff_gap') | lake env lean --stdin
 ```
 
@@ -2613,13 +2623,13 @@ $$
 $$
 where $\delta q,\delta y$ denote variations. Finally $\int q\,dt=\log\rho$ and $\rho_I=0$ by K3 at $m_{II}=0$. This proves the constraint.
 
-### L9. A positive period derivative in two subregions
+### L9. A positive period derivative at every degenerate neutral cycle
 
-Assume a neutral cycle with $m\le33/8$ or $b\le1/32$. Let $P(x)=(1+x)(x^2+x+p)$ and let $d>0$ solve $P(d)=pm$ at the reference cycle. The root is unique since $P(0)=p<pm$ and $P$ increases on $[0,\infty)$. Then
+Consider a neutral cycle. Necessarily $m<3$ by O and P below, which use no results from L or M. We give the calculation for $m\le33/8$ or $b\le1/32$, so that the second range also has a proof independent of O. Let $P(x)=(1+x)(x^2+x+p)$ and let $d>0$ solve $P(d)=pm$ at the reference cycle. The root is unique since $P(0)=p<pm$ and $P$ increases on $[0,\infty)$. Then
 $$
 d T_I-\rho_I>0 .
 $$
-In particular $T_I>0$ whenever $m_{II}\le0$ in these subregions, since K3 gives $m_{II}=-\theta\rho_I$ with $\theta>0$ at neutrality.
+In particular $T_I>0$ whenever $m_{II}\le0$ at neutrality, since K3 gives $m_{II}=-\theta\rho_I$ with $\theta>0$ at neutrality.
 
 **General weight.** Write $g(x)=x^2+x$, let $\psi$ be smooth on $x>-1/2$, and set $\Theta(x)=(1+x)\psi_x(x)+2\psi(x)$. Evaluate these functions at $q$. Repeating L8 with weight $\psi$ gives
 $$
@@ -2828,7 +2838,7 @@ The inputs are specified in L1–L3 and M2, with the same normalization $\int W=
 $$
 \boxed{(P_1,P_2)=t(\alpha,\beta_1).} \tag{M3.1}
 $$
-This cycle maximizes $\alpha A+\beta_1\log p$ over the cycles with $\rho\ge1$. The theorem allows $P_1=P_2=0$. In particular, to prove the original uniqueness conjecture it suffices to exclude **one** closed ray, including its origin, for the pairs at all neutral cycles. At the two extremes in $\log p$ one can also impose the nonnegative third-order test (L5).
+This cycle maximizes $\alpha A+\beta_1\log p$ over the cycles with $\rho\ge1$. The theorem allows $P_1=P_2=0$. In particular, to prove the original uniqueness conjecture it suffices to exclude **one** closed ray, including its origin, for the pairs at all neutral cycles. At the two extremes in $\log p$ one can also impose the nonnegative third-order test (L5) and the strict period derivative $T_I>0$ from L9.
 
 **Proof.** By K5–K6 and the strict stability already established at both ends of the ratio range, the set of failing cycles in the trough section is compact. Explicitly restrict to the compact rectangle of K5 with $p_1$ strictly below $10^4/(10^4+1)^2$. All failures are in its interior, and the condition $\rho\ge1$ is closed there by continuity. Let $S$ be its failing subset projected onto $(A,\log p)$. This is a continuous image of a compact set.
 
@@ -3020,9 +3030,217 @@ $$
 $$
 This fails even at $j=0.38$, as checked with the preceding rational bounds in **check_weighted_peak**. The contradiction finishes the proof.
 
-## Standalone replays of D, E and J
+## O. A uniform gain bound for all filter ratios
 
-Each of the following blocks can be run separately with Node.js 18 or newer. These scalar implementations provide cross-checks of the same mathematics as the project program. D and J1 use BigInt bounds. E and J2–J4 report the parameter indices, completion counts, attempts, cells removed by the backward interval, maximum successful depth and number unresolved. The last entry must be zero in every row.
+**Theorem.** If $m=k/S\ge33/8$, the positive nonconstant cycle is unique up to time translation, hyperbolic and attracting. This holds for every positive filter-rate ratio.
+
+Parts A–E and J cover $b\ge1/8$ in the units of A1, while Part C covers $m\ge7c$. It remains to consider
+$$
+0<b<1/8,\qquad c=1-b,\qquad 33/8\le m<7c.
+$$
+The proof uses one rising section. A shift by the full slow decay rate gives a simple norm on the system of minors. The mass of the pulse bounds the amount of decay over the whole period.
+
+### O1. The section
+
+In A1 set $s=mt$, and in this section let primes denote derivatives in $s$ and $T$ the least period in this time. Set
+$$
+u=pX/m^3,\quad v=bZ/m^2,\quad w=Y/m,\quad
+\alpha=c/m,\quad h=b/m,\quad d=\alpha-h.
+$$
+Then
+$$
+u'=(1-w)u,\qquad v'=u-\alpha v,\qquad w'=v-hw.
+$$
+We have $1/7<\alpha<125/512$, $0<h<1/32$, $\alpha\ge7h$ and $\alpha+h\le8/33$. In particular $1/(\alpha d)<64$. The filter means give $\int_0^T u\,ds=\alpha hT$. By the period bound from C5 and the change of time, $T\ge 2\pi/\sqrt{\alpha h}>18$.
+
+The argument of C2 gives $\min w<1/m$ since $\lambda=m/c$, $\mu=b/c$ and $w=V/\lambda$ there. At a minimum of $w$ we have $v=hw$. Also $v\ge u/(1+\alpha)$ throughout, by integrating $u(s-t)\ge u(s)e^{-t}$ in the first filter. Thus at this minimum
+$$
+u\le (1+\alpha)h w <(1+125/512)(1/8)(8/33)^2<0.01 .
+$$
+Follow the increasing $u$ until $u=0.01$ or $w=0.3$. One event must occur since $w$ has mean one. Before and up to the first event, $u'\ge0.7u$. Integrating the two filters from the minimum as in C5 gives
+$$
+v\le h(\alpha+h)+\frac{u}{0.7+\alpha},\qquad
+w\le \alpha+h+\frac{u}{(0.7+\alpha)(0.7+h)} .
+$$
+The initial filter outputs with zero input give $v\le h\min w$, $w\le\min w$, and the additional input integrals are bounded by extending the exponential majorant into the infinite past. The bound on $w$ is below $17/64<0.3$. Thus the first event is $u=0.01$. Set $s=0$ there. We have proved
+$$
+u(0)=0.01,\qquad
+1/128\le v(0)\le21/1024,\qquad 0<w(0)\le17/64 .
+$$
+
+### O2. A weighted norm and the leading tail
+
+As in C6, in $(\log u,1-w,v)$ take the minors in rows $12,13,23$, negating the last two. Multiply by $e^{hs}$ and denote the resulting three components by $l,n,r$. They obey
+$$
+l'=n,\qquad n'=r-dn,\qquad r'=ul-\alpha r .
+$$
+On nonnegative vectors put
+$$
+M=l+\frac n d+\frac r{\alpha d},\qquad
+M'=\frac{ul}{\alpha d}\le64uM.
+$$
+By the positive system argument of C6 we can follow its positive Perron solution, for which the factor over a traversal is $e^{hT}\rho$ with $\rho$ bounding both transverse multiplier moduli.
+
+Normalize $M=1$ at $s_0=-0.48/h$. To bound all later values of $M$ from above, it suffices to start the comparison solution at $(1,0,0)$ there. Indeed, when $u$ is replaced by zero, $M$ is constant and the first component stays at most one, with equality throughout for that initial vector. With the input restored, variation of constants gives a scalar integral equation for $l$ consisting of this free first component plus a convolution of $ul$ with a nonnegative kernel. Successive substitution on any finite interval preserves the comparison, by convergence of the Volterra series. Integrating $M'$ now proves the assertion for $M$ as well.
+
+On $[s_0,0]$ one has $w(s)\le(17/64)e^{0.48}<0.44$ since $w'\ge-hw$. Thus $u(s)\le f(s)=0.01e^{0.56s}$. For the comparison solution $l$ is nondecreasing and integration from $s_0$ yields
+$$
+r(s)\le\frac{l(s)f(s)}{0.56+\alpha},\qquad
+n(s)\le\frac{l(s)f(s)}{(0.56+\alpha)(0.56+d)}.
+$$
+Using $l'=n$ now gives
+$$
+l(0)\le\exp\!\left(\frac{0.01}{0.56(0.56+\alpha)(0.56+d)}\right)<1.043,
+\qquad n(0)<0.023,\qquad r(0)<0.0153.
+$$
+
+### O3. What the finite check establishes
+
+Use the bounds from O1–O2 on $[0,18]$. For each successful box write $[a,A]$ for its interval of $\alpha$. The function **check_gain_pulse(False)** obtains a lower bound $F$ for $\int_0^{18}u\,ds$ and an upper bound $G$ for the comparison norm at 18, proving
+$$
+u(18)<2\cdot10^{-6},\qquad w(18)>2,\qquad
+2<F/A\le hT,\qquad \log G\le0.97 F/A.
+$$
+The inequality $F/A\le hT$ uses $T>18$ and the full-period mass identity. The details of the enclosure are below.
+
+### O4. Completing the traversal
+
+Set $s_1=18+0.25/h$. Since $h(s_1-s_0)=18h+0.73<2<hT$, the two tails and the pulse fit strictly inside one traversal. For $0\le t\le0.25/h$,
+$$
+w(18+t)>2e^{-0.25}>1.5,\qquad
+u(18+t)<2\cdot10^{-6}e^{-t/2}.
+$$
+Hence the increase in $\log M$ on this tail is at most $64\cdot4\cdot10^{-6}<1/1000$. Both outer endpoints satisfy $64u< h/100$. Indeed
+$$
+u(s_0)\le0.01e^{-0.2688/h},\qquad
+u(s_1)<2\cdot10^{-6}e^{-0.125/h},
+$$
+and $e^{-k/h}/h$ increases up to $h=1/32$ for either displayed $k$. The inequality follows at that endpoint, for example using $e^8>2500$ and $e^4>50$ by positive Taylor sums. The single crest lies in $(0,18)$ by C1 and the signs of $1-w$. Therefore the maximum of $u$ on $[s_1,s_0+T]$ is at an endpoint, giving an increase in $\log M$ of at most $hT/100$ there.
+
+Combining the bounds,
+$$
+\log\rho+hT\le\log G+\frac1{1000}+\frac{hT}{100}
+\le0.98hT+\frac1{1000}.
+$$
+Since $hT>2$, this proves $\log\rho<-39/1000$. This quantitative estimate is for the new band in O. Strict transverse stability and C7 give the asserted count.
+
+### O5. Reproducing the pulse bounds
+
+Besides $[a,A]$ for $\alpha$, use $[b_0,B]$ for $h$ and closed intervals for $v,w$. The initial box is
+$$
+[73/512,125/512]\times[0,1/32]\times[1/128,21/1024]\times[0,17/64].
+$$
+Start by splitting the last interval into 17 cells of width $1/64$. Discard a box if $a+b_0>0.24243$ or $A<7b_0$. Also use O1 to discard boxes whose lower bound on $w$ or $v$ exceeds, respectively,
+$$
+A+B+\frac{0.01}{0.7(0.7+a)}+0.0001,\qquad
+B(A+B)+\frac{0.01}{0.7+a}+0.0001.
+$$
+If a forward test fails, bisect the interval with largest width multiplied by the respective weight $(3,8,4,1)$, breaking ties in that order. Both children retain the midpoint. Unresolved boxes at depth 34 cause rejection. The replay used 21,951 forward tests with 9,432 successful leaves and maximum successful depth 21.
+
+Take 576 steps of length $\Delta=1/32$. In the following formulas a subscript $-$ or $+$ denotes a mesh endpoint bound, while underlines and overlines bound the entire step. Use the following whole-step bounds from C5.
+$$
+\begin{aligned}
+\bar u&=u_+/(1-\Delta),&\bar v&=v_++\Delta\bar u,&\bar w&=w_++\Delta\bar v,\\
+\underline u&=u_-(1-\Delta\bar w),&
+\underline v&=v_-(1-\Delta A),&
+\underline w&=w_-(1-\Delta B).
+\end{aligned}
+$$
+Clip lower bounds at zero. Write $[u_1,u_2]$, $[v_1,v_2]$, $[w_1,w_2]$ for whole-step derivative bounds obtained from these intervals. In particular $u_1=\underline u-\bar w\bar u$ and $u_2=\bar u-\underline w\underline u$. Add $\Delta\max(\underline u,u_-+\Delta u_1/2)$ to the area lower bound $F$, initially zero.
+
+The change of $\log u$ lies between $t=\Delta(1-w_+-\Delta w_2/2)$ and $r_*=\Delta(1-w_--\Delta w_1/2)$. Multiply $u_-$ by the degree-three Taylor polynomial of the exponential at $t$, and $u_+$ by the degree-four polynomial at $r_*$, adding $\bar u\Delta^5/100$ to the latter product. The lower bound follows by Taylor's remainder. For the upper bound $r_*\le\Delta(1+19\Delta/64)<1.01\Delta$ by the guards below, so even a positive remainder is covered since $1.04(1.01)^5/120<1/100$. For $v,w$ take the interval sums
+$$
+\begin{aligned}
+[v_-,v_+](1-\Delta[a,A])+\Delta[u_-,u_+]
+  +\frac{\Delta^2}{2}([u_1,u_2]-[a,A][v_1,v_2]),\\
+[w_-,w_+](1-\Delta[b_0,B])+\Delta[v_-,v_+]
+  +\frac{\Delta^2}{2}([v_1,v_2]-[b_0,B][w_1,w_2]).
+\end{aligned}
+$$
+These are Taylor bounds using the equations for $v'',w''$ on the step.
+
+For the comparison system use $d_0=a-B>0$. With old upper bounds $l,n,r$, dropping the losses gives whole-step bounds
+$$
+L=\frac{l+\Delta n+\Delta^2 r}{1-\Delta^3\bar u},\qquad
+R=r+\Delta\bar u L,\qquad N=n+\Delta R.
+$$
+Indeed the three suprema obey the corresponding integral inequalities, and $1-\Delta^3\bar u>0$. Use endpoint upper bounds
+$$
+l+\Delta N,\qquad n/(1+\Delta d_0)+\Delta R,\qquad
+r/(1+\Delta a)+\Delta\bar u L
+$$
+by variation of constants and $e^{-z}\le1/(1+z)$ for $z\ge0$. At the end use $G=l+n/d_0+r/(ad_0)$, with the final upper components. Compare to the positive Taylor sum through degree 28 at $0.97F/A-0.001$ with the extra factor in O6.
+
+### O6. Arithmetic allowances
+
+Use the binary64 convention of E7. Initial parameter cells, subdivision endpoints and the subtraction $a-B$ are exact dyadics. The first discard threshold has slack $0.24243-8/33>10^{-6}$. The other non-dyadic discards have slack $10^{-4}$. Initialize $u$ to $0.01\pm10^{-11}$ and use the strict upper bounds at the end of O2 for $l,n,r$.
+
+* Require $\bar u<6$, $\bar v<8$, $\bar w<19$ and $\max(l,n,r)<1000$ at each step. A failed guard always triggers subdivision or rejection. For trajectory updates add or subtract $10^{-11}$ outwards at each whole-step and new endpoint bound, and subtract $10^{-11}$ from the area update. Only local rounding errors enter. In fact the derivative bounds have absolute expanded sums below 120, 8 and 9 respectively, and $|t|,|r_*|<0.7$. The absolute sums through any trajectory update are below 500, including area accumulation since $F\le18\cdot6$ on accepted steps. With fewer than 80 operations per path this gives error below $5\cdot10^{-12}$ by E7, including the small rational coefficients of the Taylor polynomials. Extrema and clipping propagate at most the largest input error.
+* For the shifted system pad every upper bound by $10^{-9}$. The only subtractive denominator is $1-\Delta^3\bar u>0.9998$. The scaled numerators, sums and bound values are below 1,300 before padding since each old component is below 1,000 and $\Delta\bar u<6/32$. With fewer than 30 operations per path and denominator reciprocal below 1.001, local error is below $10^{-10}$.
+* On accepted boxes the final tested Taylor argument is positive since $F>2A$ is required, and must be below 30. Its absolute evaluation error is below $10^{-12}$ using $F\le108$, $A\ge73/512$. Evaluation of the positive Taylor sum by Horner's rule and of $G$ use fewer than 100 operations per path and give relative errors below $10^{-12}$. In particular requiring the computed $G$ times $1+10^{-8}$ to be below that Taylor sum proves $\log G\le0.97F/A$, even allowing the error in the argument. A strict comparison to the rounded threshold for $2\cdot10^{-6}$ also implies strict inequality with the exact threshold, since the preceding representable number lies strictly below it. As in E7, contributions from subnormal rounding in these bounded local calculations are negligible compared with the allowances.
+
+## P. Extending the uniform gain bound to three
+
+**Theorem.** There is exactly one nonconstant positive cycle up to time translation for **every filter ratio** if $m\ge3$. It is hyperbolic and attracting.
+
+It remains to consider $3\le m\le33/8$ and $0<b<1/8$. We use O1–O6 with a second section and an additional exclusion. Here we bound the future filter response to show that some initial conditions would force $w$ below the minimum allowed by their section value. In this range $0<h<1/24$, $\alpha>7/33$, $d>6/33$ and $1/(\alpha d)<26$.
+
+### P1. The second section
+
+At the minimum of $w$, O1 gives $u\le(1+\alpha)h\min w<(4/3)(1/24)(1/3)<0.02$. Follow $u$ to the first of $u=0.02$ or $w=0.4$. Here $T>18$ still holds by $T\ge 2\pi/\sqrt{\alpha h}$ and $\alpha h<1/72$. Before that event $u'\ge0.6u$. As in O1,
+$$
+v\le h(\alpha+h)+\frac{u}{0.6+\alpha},\qquad
+w\le\min w+\frac{u}{(0.6+\alpha)(0.6+h)}.
+$$
+The second upper bound is strictly below $24/64$ because $\min w<1/3$ and $\alpha>7/33$. Thus the section $u(0)=0.02$ is reached. Write $w_b$ for a lower bound on $w(0)$ in one section box. Necessarily
+$$
+\min w\ \ge\ w_b-\frac{0.02}{0.6(0.6+a)}.
+\tag{P.1}
+$$
+
+Use the initial box
+$$
+[108/512,171/512]\times[0,22/512]\times[14/1024,40/1024]\times[0,24/64]
+$$
+in the order $\alpha,h,v(0),w(0)$, justified by the displayed bounds and $v\ge u/(1+\alpha)$. In O5 replace 17 initial cells by 24, the threshold $0.24243$ by $0.33334$, and $0.01,0.7$ by $0.02,0.6$ in the initial comparisons. The subdivision rule, step size and depth limit are unchanged.
+
+### P2. Excluding boxes at time 12
+
+Suppose the bounds at time 12 are $u\le X$, $v_-\le v\le v_+$, $w_-\le w\le w_+$, using $X$ here only as a numerical upper bound. By integrating the filters with zero input,
+$$
+w(12+s)\ge D(s)= w_-e^{-hs}
++\frac{v_-}{d}(e^{-hs}-e^{-\alpha s}).
+$$
+Here and below exponentials use Euler's number. For $t_0=j/8$ with $12\le j\le40$, let $e$ be an upper bound on $\exp(-t_0)$ given by the reciprocal of the degree-26 positive Taylor sum, padded by $10^{-11}$. The average of $D$ over $[0,t_0/h]$ is at least
+$$
+R=\frac{w_-(1-e)+\frac{v_-}{A-b_0}(1-e-B/a)}{t_0}.
+$$
+This follows by direct integration since $h/\alpha\le B/a$, $d\le A-b_0$ and $1-e-B/a>0$. The function $D$ first increases and then decreases, or decreases throughout, since $e^{hs}D'(s)$ is nonincreasing. Consequently its average over $[0,s]$ for $0<s\le t_0/h$ is at least $\min(w_-,R)$. Indeed the sign of the derivative of the average is the sign of $sD(s)-\int_0^s D$, whose derivative is $sD'(s)$.
+
+Take $g=\min(w_-,R)-1-10^{-8}$ and require $g>0.001$. Integrating $1-w$ gives $u(12+s)\le X e^{-gs}$ throughout that interval. The impulse response $(e^{-hs}-e^{-\alpha s})/d$ is at most $1/d_0$ with $d_0=a-B$. Thus
+$$
+w(12+t_0/h)\le (w_++v_+/d_0)e+\frac{X}{d_0g}.
+$$
+If this upper bound plus $0.0001$ is below the right side of (P.1), the box cannot contain a cycle. There is no need to compare $12+t_0/h$ with the period, since (P.1) bounds the minimum over all time.
+
+### P3. Direct stability for the remaining boxes
+
+Use the stability test only for $w_b<14/64$. Because $14/64$ is an edge of the initial mesh and children are subsets of their parents, this ensures $w(0)\le14/64$. Start at $s_0=-0.55/h$, giving $w(s)\le(14/64)e^{0.55}<0.4$ on $[s_0,0]$. The O2 comparison now uses $f(s)=0.02e^{0.6s}$, giving the initial upper bounds $(1.061,0.039,0.028)$ for $(l,n,r)$. In O3 replace the two trajectory tests by $u(18)<5\cdot10^{-6}$ and $w(18)>1.9$, keeping $F/A>2$ and $\log G\le0.97F/A$.
+
+As in O4, $s_1=18+0.25/h$ gives $h(s_1-s_0)=18h+0.8<2<hT$. On the final tail $w>1.9e^{-0.25}>1.45$, so the increase in $\log M$ is below $26\cdot5\cdot10^{-6}/0.45<1/1000$. At the two outer endpoints,
+$$
+u(s_0)\le0.02e^{-0.33/h},\qquad
+u(s_1)<5\cdot10^{-6}e^{-0.1125/h}.
+$$
+Both give $26u<h/100$ by evaluation at $h=1/24$ after division by $h$. The O4 argument again proves $\log\rho<-39/1000$ on every stability leaf. The vectorized calculation can continue the comparison variables on exclusion leaves. Their later values are unused. This proves the theorem by C7.
+
+### P4. Arithmetic
+
+Use O5–O6 including the same padding, starting $u$ at $0.02\pm10^{-11}$. The two filter derivative bounds now have absolute sums below 9. The strict comparisons for $5\cdot10^{-6}$ and $1.9$ work as for the endpoint threshold in O6. The upper Taylor argument satisfies $r_*<1.013\Delta$ since $B\le22/512$, and $1.04(1.013)^5/120<1/100$. Thus the same error estimates apply. In the extra exclusion the step ending at time 12 gives $X<7$, $v_+<9$, $w_+<20$ directly from the guards entering that step and the endpoint formulas. The Taylor sum for $\exp(t_0)$ uses positive terms with fewer than 100 operations per path, so the reciprocal padding suffices. With $d_0\ge86/512$ the absolute sums entering $R$ are below 200. Its local error and the rounding of the subtraction defining $g$ are below $10^{-9}$, covered by $10^{-8}$. Using this stored lower bound $g>0.001$ in the final comparison gives absolute terms totaling below $10^5$, with fewer than 100 operations per path. Thus $0.0001$ covers the comparison error. The replay **check_gain_pulse(True)** used 26,400 forward tests and 11,604 successful leaves, with greatest successful depth 15. Of these leaves, 9,780 are excluded at time 12 and the other 1,824 use direct stability.
+
+## Standalone replays of D, E, J, O and P
+
+Each of the following blocks can be run separately with Node.js 18 or newer. These scalar implementations provide cross-checks of the same mathematics as the project program. D and J1 use BigInt bounds. E and J2–J4 report the parameter indices, completion counts, attempts, cells removed by the backward interval, maximum successful depth and number unresolved. The last entry must be zero in every row of those two replays. O and P report the number of tests, successful leaves and maximum depth. P also reports how many leaves were resolved by exclusion.
 
 <details>
 <summary>Part D, rational and integer bounds</summary>
@@ -3904,6 +4122,125 @@ for(const seg of [[20,23],[23,29],[29,40],[40,56],[56,98]]) {
   stats.fill(0);attempt=cut=failed=worst=0;
   segment(...seg);assert(!failed);
 }
+```
+
+</details>
+
+<details>
+<summary>Part O pulse enclosure</summary>
+
+```js
+"use strict";
+// Standalone scalar check for Section O. Run with Node.js.
+const {max,min}=Math;
+const h=1/32, e=1e-11, pad=1e-9;
+let count=0, success=0, depthMax=0;
+function pulse(a,A,b,B,v,V,w,W) {
+  const d=a-B;
+  let x=.01-e,X=.01+e,l=1.043,n=.023,p=.0153,F=0;
+  for(let i=0;i<576;i++) {
+    const X1=X/(1-h)+e, V1=V+h*X1+e, W1=W+h*V1+e;
+    if(!(X1<6 && V1<8 && W1<19 && max(l,n,p)<1000))return false;
+    const x0=max(0,x*(1-h*W1)-e),v0=max(0,v*(1-h*A)-e),w0=max(0,w*(1-h*B)-e);
+    const du=x0-W1*X1,dU=X1-w0*x0,dv=x0-A*V1,dV=X1-a*v0,dw=v0-B*W1,dW=V1-b*w0;
+    const t=h*(1-W-h*dW/2),r=h*(1-w-h*dw/2);
+    F+=h*max(x0,x+h*du/2);
+    F-=e;
+    w=max(0,w+h*(v-B*w)+h*h/2*(dv-max(b*dW,B*dW))-e);
+    W=W+h*(V-b*W)+h*h/2*(dV-min(b*dw,B*dw))+e;
+    v=max(0,v+h*(x-A*v)+h*h/2*(du-max(a*dV,A*dV))-e);
+    V=V+h*(X-a*V)+h*h/2*(dU-min(a*dv,A*dv))+e;
+    x=max(0,x*(1+t*(1+t*(.5+t/6)))-e);
+    X=X*(1+r*(1+r*(.5+r*(1/6+r/24))))+X1*h**5/100+e;
+    const L=(l+h*n+h*h*p)/(1-h**3*X1)+pad,P=p+h*X1*L+pad,N=n+h*P+pad;
+    l=l+h*N+pad;
+    n=n/(1+d*h)+h*P+pad;
+    p=p/(1+a*h)+h*X1*L+pad;
+  }
+  const z=.97*F/A-.001;
+  let lower=1;
+  for(let j=28;j>0;j--)lower=1+lower*z/j;
+  return X<2e-6 && w>2 && F>2*A && z<30 && (l+n/d+p/(a*d))*(1+1e-8)<lower;
+}
+function check(box,depth) {
+  const [a,A,b,B,v,V,w,W]=box;
+  if(a+b>.24243 || A<7*b || w>A+B+.01/(.7*(.7+a))+.0001 || v>B*(A+B)+.01/(.7+a)+.0001)return;
+  count++;
+  if(pulse(...box)) {success++;depthMax=max(depthMax,depth);return;}
+  if(depth>=34)throw Error("unresolved high-gain box");
+  const widths=[3*(A-a),8*(B-b),4*(V-v),W-w],axis=2*widths.indexOf(max(...widths));
+  const left=box.slice(),right=box.slice();
+  left[axis+1]=right[axis]=(box[axis]+box[axis+1])/2;
+  check(left,depth+1);check(right,depth+1);
+}
+for(let i=0;i<17;i++)check([73/512,125/512,0,1/32,1/128,21/1024,i/64,(i+1)/64],0);
+console.log({count,success,depthMax});
+```
+
+</details>
+
+<details>
+<summary>Part P pulse enclosure and exclusions</summary>
+
+```js
+"use strict";
+// Standalone scalar check for Part P. Run with Node.js.
+const {max,min}=Math;
+const h=1/32, e=1e-11, pad=1e-9;
+let count=0, success=0, depthMax=0, excluded=0;
+function pulse(a,A,b,B,v,V,w,W) {
+  const d=a-B,wb=w;
+  let x=.02-e,X=.02+e,l=1.061,n=.039,p=.028,F=0;
+  for(let i=0;i<576;i++) {
+    const X1=X/(1-h)+e, V1=V+h*X1+e, W1=W+h*V1+e;
+    if(!(X1<6 && V1<8 && W1<19 && max(l,n,p)<1000))return false;
+    const x0=max(0,x*(1-h*W1)-e),v0=max(0,v*(1-h*A)-e),w0=max(0,w*(1-h*B)-e);
+    const du=x0-W1*X1,dU=X1-w0*x0,dv=x0-A*V1,dV=X1-a*v0,dw=v0-B*W1,dW=V1-b*w0;
+    const t=h*(1-W-h*dW/2),r=h*(1-w-h*dw/2);
+    F+=h*max(x0,x+h*du/2);
+    F-=e;
+    w=max(0,w+h*(v-B*w)+h*h/2*(dv-max(b*dW,B*dW))-e);
+    W=W+h*(V-b*W)+h*h/2*(dV-min(b*dw,B*dw))+e;
+    v=max(0,v+h*(x-A*v)+h*h/2*(du-max(a*dV,A*dV))-e);
+    V=V+h*(X-a*V)+h*h/2*(dU-min(a*dv,A*dv))+e;
+    x=max(0,x*(1+t*(1+t*(.5+t/6)))-e);
+    X=X*(1+r*(1+r*(.5+r*(1/6+r/24))))+X1*h**5/100+e;
+    if(i===383) {
+      for(let j=12;j<=40;j++) {
+        const t0=j/8;
+        let lower=1;
+        for(let j0=26;j0>0;j0--)lower=1+lower*t0/j0;
+        const decay=1/lower+e;
+        const rate=(w*(1-decay)+v/(A-b)*(1-decay-B/a))/t0;
+        const g=min(w,rate)-1-1e-8;
+        if(g>.001 && (W+V/d)*decay+X/(d*g)+.02/(.6*(.6+a))+.0001<wb) {
+          excluded++;return true;
+        }
+      }
+    }
+    const L=(l+h*n+h*h*p)/(1-h**3*X1)+pad,P=p+h*X1*L+pad,N=n+h*P+pad;
+    l=l+h*N+pad;
+    n=n/(1+d*h)+h*P+pad;
+    p=p/(1+a*h)+h*X1*L+pad;
+  }
+  const z=.97*F/A-.001;
+  let lower=1;
+  for(let j=28;j>0;j--)lower=1+lower*z/j;
+  return X<5e-6 && w>1.9 && wb<14/64 && F>2*A && z<30 && (l+n/d+p/(a*d))*(1+1e-8)<lower;
+}
+function check(box,depth) {
+  const [a,A,b,B,v,V,w,W]=box;
+  if(a+b>.33334 || A<7*b || w>A+B+.02/(.6*(.6+a))+.0001 || v>B*(A+B)+.02/(.6+a)+.0001)return;
+  count++;
+  if(pulse(...box)) {success++;depthMax=max(depthMax,depth);return;}
+  if(depth>=34)throw Error("unresolved high-gain box");
+  const widths=[3*(A-a),8*(B-b),4*(V-v),W-w],axis=2*widths.indexOf(max(...widths));
+  const left=box.slice(),right=box.slice();
+  left[axis+1]=right[axis]=(box[axis]+box[axis+1])/2;
+  check(left,depth+1);check(right,depth+1);
+}
+for(let i=0;i<24;i++)check([108/512,171/512,0,22/512,14/1024,40/1024,i/64,(i+1)/64],0);
+console.log({count,success,depthMax,excluded});
 ```
 
 </details>
