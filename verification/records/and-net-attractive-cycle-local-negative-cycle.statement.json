@@ -1,0 +1,5 @@
+{
+  "verdict": "accepted",
+  "reason": "the statement compiles and declares Bio.and_net_attractive_cycle_local_negative_cycle.statement; it still needs a human review of the translation",
+  "log": "BioSubmission_212.lean:58:8: warning: declaration uses `sorry`\nBioSubmission_212.lean:61:0: information: Bio.and_net_attractive_cycle_local_negative_cycle.statement : AndCycle.Counterexample\nBioSubmission_212.lean:62:0: information: BIO_AUDIT_5c3b30832c87b3737397ac63a86c7c5c\nBioSubmission_212.lean:63:0: information: 'Bio.and_net_attractive_cycle_local_negative_cycle.statement' depends on axioms: [propext, sorryAx]"
+}

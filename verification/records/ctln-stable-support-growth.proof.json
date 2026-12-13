@@ -1,0 +1,5 @@
+{
+  "verdict": "accepted",
+  "reason": "kernel accepted; proves Statements/ctln-stable-support-growth.lean exactly; axioms within propext, Classical.choice, Quot.sound",
+  "log": "BioSubmission_141.lean:1182:0: information: BIO_AUDIT_53726358c70854f171365ff451c95a3b\nBioSubmission_141.lean:1183:0: information: 'Bio.ctln_stable_support_growth.proof' depends on axioms: [propext, Classical.choice, Quot.sound]"
+}

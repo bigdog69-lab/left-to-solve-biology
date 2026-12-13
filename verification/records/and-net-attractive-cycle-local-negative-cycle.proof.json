@@ -1,0 +1,5 @@
+{
+  "verdict": "accepted",
+  "reason": "kernel accepted; proves Statements/and-net-attractive-cycle-local-negative-cycle.lean exactly; axioms within propext, Classical.choice, Quot.sound",
+  "log": "BioSubmission_380.lean:357:0: information: BIO_AUDIT_c088a90158c8b629571e19d8b90162f1\nBioSubmission_380.lean:358:0: information: 'Bio.and_net_attractive_cycle_local_negative_cycle.proof' depends on axioms: [propext, Classical.choice, Quot.sound]"
+}

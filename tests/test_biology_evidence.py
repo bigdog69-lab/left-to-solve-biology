@@ -7,6 +7,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
@@ -112,8 +113,16 @@ ok(ev.check(f7, "alice", lid, rd7) == [], "lean: a statement's body may be sorry
 f7c, rd7c = files({f"Statements/{lid}.lean": "axiom a : False\ntheorem t : True := by\n  sorry\n"})
 ok(any("axiom" in x for x in ev.check(f7c, "alice", lid, rd7c)), "lean: no axiom in a statement")
 f8, rd8 = files({f"proofs/{lid}.lean": "theorem t : True := by sorry\n"})
-e = ev.check(f8, "alice", lid, rd8)
-ok(any("sorry" in x for x in e) and any("statement first" in x for x in e), "lean: sorry refused; a proof needs an accepted statement")
+# The first Lean problem in a checkout can already have a statement.
+# Exercise both base states independently of the catalogue's sort order.
+with tempfile.TemporaryDirectory() as base:
+    e = ev.check(f8, "alice", lid, rd8, statements_root=base)
+    ok(any("sorry" in x for x in e) and any("statement first" in x for x in e), "lean: sorry refused; a proof needs an accepted statement")
+    os.mkdir(os.path.join(base, "Statements"))
+    with open(os.path.join(base, "Statements", lid + ".lean"), "w", encoding="utf-8") as stmt:
+        stmt.write("theorem t : True := by sorry\n")
+    e = ev.check(f8, "alice", lid, rd8, statements_root=base)
+    ok(any("sorry" in x for x in e) and not any("statement first" in x for x in e), "lean: sorry still refused when the statement exists")
 f8b, rd8b = files({f"biology/proofs/{lid}.lean": "theorem t : True := trivial\n"})
 ok(any("exactly one file" in x for x in ev.check(f8b, "alice", lid, rd8b)), "lean: the site's old biology/proofs/ path refused")
 ok(any("exactly one file" in x for x in ev.check(f, "alice", lid, rd)), "lean: an evidence folder refused for a Lean contract")

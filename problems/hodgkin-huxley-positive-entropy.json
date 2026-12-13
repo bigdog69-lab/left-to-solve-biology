@@ -1,0 +1,17 @@
+{
+  "id": "hodgkin-huxley-positive-entropy",
+  "title": "Robust positive topological entropy in the 1952 Hodgkin–Huxley equations",
+  "statement": "For the space-clamped 1952 Hodgkin–Huxley equations at 6.3 °C, prove that some 0 < δ ≤ 0.001 works for every current J within δ of 7.8575827403 µA/cm². For each such J, require a nonempty compact invariant set in the stated physical bounds with a complete continuous flow, nonzero velocity and uniqueness of complete solutions through each point. For each τ > 0 ms, prove that the time-τ map has topological cover entropy at least (τ/16) ln(1.097561494232327) nats and that this entropy equals τ times the time-one entropy. The proposed Lean statement fixes the rate functions and units.",
+  "why_open": "The published fold-of-cycles check does not test the chaos stretch goal. A candidate proof is public in the Round 12 source package. The translation, dependency build and proof await independent review. This proposal makes no claim at exactly 7.86 µA/cm².",
+  "verify": "lean",
+  "verify_note": "Review the equations, removable singularities, units, flow and entropy convention. Pin the source library, reconstruct and replay its Lean modules, then recompile the four dependent modules against the reviewed statement. Check the final proof with the project guard for exact type and allowed axioms.",
+  "fields": [
+    "Neuroscience",
+    "Dynamical Systems"
+  ],
+  "references": [
+    "https://github.com/lefttosolve-bio/left-to-solve-biology/pull/304",
+    "https://github.com/bigdog69-lab/left-to-solve-biology/tree/9556239405ec7809c29a41cc9cdbc1c48acaae94/hh-entropy-review"
+  ],
+  "proposer": "bigdog69-lab"
+}

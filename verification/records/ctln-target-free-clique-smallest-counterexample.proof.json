@@ -1,0 +1,5 @@
+{
+  "verdict": "accepted",
+  "reason": "kernel accepted; proves Statements/ctln-target-free-clique-smallest-counterexample.lean exactly; axioms within propext, Classical.choice, Quot.sound",
+  "log": "BioSubmission_412.lean:1933:0: information: BIO_AUDIT_186296b6808ce43a1f88e035c0d65566\nBioSubmission_412.lean:1934:0: information: 'Bio.ctln_target_free_clique_smallest_counterexample.proof' depends on axioms: [propext, Classical.choice, Quot.sound]"
+}

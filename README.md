@@ -1,3 +1,69 @@
+# Brain Circuits · Lean verification
+
+Four results from the [Left to Solve biology track](https://github.com/lefttosolve-bio/left-to-solve-biology) can be checked on this fork. These are contributor checks. The maintainers still decide which questions to list, whether each formal statement captures its intended question, and which dependencies to accept.
+
+| Result and upstream discussion | Formal statement | Proof | Route |
+| --- | --- | --- | --- |
+| [CTLN growth · #377](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/377) | [Growth bound](Statements/ctln-stable-support-growth.lean) | [Single file](proofs/ctln-stable-support-growth.lean) | [Proposed Lean entry](problems/ctln-stable-support-growth.json) |
+| [Hodgkin–Huxley entropy · #304](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/304) | [1952 equations and entropy](Statements/hodgkin-huxley-positive-entropy.lean) | [Proof entry point](proofs/hodgkin-huxley-positive-entropy.lean) · [Source package](hh-entropy-review/) | [Proposed Lean entry](problems/hodgkin-huxley-positive-entropy.json) |
+| [CTLN small networks · #418](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/418) | [Both parts](Statements/ctln-target-free-clique-smallest-counterexample.lean) | [Single file](proofs/ctln-target-free-clique-smallest-counterexample.lean) | Statement under review |
+| [AND-net · #424](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/424) | [Counterexample](Statements/and-net-attractive-cycle-local-negative-cycle.lean) | [Single file](proofs/and-net-attractive-cycle-local-negative-cycle.lean) | Statement under review |
+
+The [verification records](verification/records/) contain the guard verdicts. The [Hodgkin–Huxley archive](archive/) preserves all 11 files from #275, #280, #287, #292 and #297. It also links the separate fold studies in #258 and #269.
+
+## Run the checks
+
+Use a clean Linux checkout with Python 3.12, Git and Lean 4.33.1 with Lake. Inspect the code before running it in an isolated environment. Record the commit printed by Git so others can repeat your run. To reproduce a specific snapshot, check out its full commit before running the commands.
+
+```sh
+git clone --branch verification/brain-circuits --single-branch https://github.com/bigdog69-lab/left-to-solve-biology.git brain-circuits
+cd brain-circuits
+git rev-parse HEAD
+python3 -I verification/check.py static
+lake exe cache get
+python3 -I verification/check.py core
+```
+
+* **static** checks [input hashes](verification/SHA256SUMS), validates the two new catalogue entries with [biology_check.py](tools/biology_check.py) and runs the [project guard](tools/guard.py) on all eight files without invoking Lean.
+* **core** also checks the pinned dependencies, builds all four statements, runs the guard on each one, and checks the three single-file proofs. A successful run ends with `PASS four statements and three single-file proofs` followed by the reminder to run entropy.
+* Each statement has one required review placeholder. A proof must have the exact statement type. The guard checks its axiom dependencies against `propext`, `Classical.choice` and `Quot.sound`. A placeholder in a proof is a failure.
+
+### Reproduce the entropy result
+
+For a source and arithmetic check without Lean, run the following command from the checkout. Each command needs a fresh destination whose parent already exists.
+
+```sh
+python3 -I verification/check.py sources ../hh-sources
+```
+
+For a **full proof check** after installing the Mathlib cache, run the command below. This includes the source and arithmetic checks, so the previous command is optional. Allow about 10 GB for the generated Lean objects alone, in addition to the toolchain, Mathlib, source files and temporary storage. The default build uses two workers. Use `JOBS=1` to reduce peak memory.
+
+```sh
+python3 -I verification/check.py entropy ../hh-full > ../hh-full.log 2>&1 && tail -n 8 ../hh-full.log
+```
+
+The [runner](verification/check.py) invokes the [pinned reconstruction](hh-entropy-review/verify.py) to generate, compile and kernel-replay **1,797 original modules**. It verifies the dependency graph, substitutes the proposed statement for the original definition module and recompiles the four affected modules. The only source edits redirect one import and remove trailing diagnostic commands. [Expected hashes](verification/integration.sha256) cover all four sources, the statement and the proof. The original five objects stay off the integration search path. The guard checks the proof and Lean replays the four rebuilt modules. Require a zero exit status and the final line `PASS HH proof against the proposed statement and four downstream kernel replays`.
+
+The normal upstream job lacks this generated library. A maintainer would need to review and pin a source build or approve another dependency route. The short proof file alone cannot reproduce the result.
+
+## What the formal claims cover
+
+* **Growth.** For positive drive, 0 < ε < 1 and 0 < δ ≤ 2.3ε, the constructed family gives at least (3²² + 3⁶)ᵏ strictly stable supports for n = 66k + r, k ≥ 1 and 0 ≤ r < 66. Its lower exponential rate exceeds the cube root of 3. The block comes from woud420’s [#343](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/343). The matching upper count and extensions to other weights in #377 remain separate arguments.
+* **Entropy.** For currents in some neighborhood of 7.8575827403 µA/cm², a compact invariant set has positive topological entropy at every positive sampling time. The statement gives the lower bound and scaling law. It leaves the radius existential and makes no assertion at exactly 7.86 or about the fold near 6.26. See the [mathematical argument](hh-entropy-review/Proof.md) and [credits](hh-entropy-review/NOTICE.txt).
+* **Small networks.** The two claims cover the five-active-vertex clique rule and a nine-vertex standard-weight witness from jaykobdetar’s [#54](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/54). Smaller supports and the six-neuron construction are separate results.
+* **AND-net.** A 12-coordinate example has a deterministic 24-state asynchronous cycle with no negative closed walk in any local graph. The witness comes from jaykobdetar’s [#56](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/56) and the optional-input family from woud420’s [#318](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/318).
+
+## Review and provenance
+
+The two draft entries disclose existing proofs. All original certified-computation contracts are unchanged. This branch groups catalogue, statements and proofs for replay. Upstream reviews these separately, with an approved statement on the base branch before the proof can be submitted. See the [project instructions](https://github.com/lefttosolve-bio/left-to-solve-biology/blob/40df138ebc9826807c54e5fa3d291dab0bddc7f5/README.md).
+
+The [project tools and toolchain](https://github.com/lefttosolve-bio/left-to-solve-biology/tree/40df138ebc9826807c54e5fa3d291dab0bddc7f5) match the upstream snapshot at `40df138e`. Mathlib is pinned to `0df444a360eaa60ab8c11dca51a86af692955474`. Independent reviewers can report the commit, command, exit code, guard verdict and axiom list in the matching upstream discussion.
+
+---
+
+<details>
+<summary>Original upstream contribution instructions</summary>
+
 # Left to Solve: biology track
 
 The biology problems of [Left to Solve](https://lefttosolve.com), in their own repository with their own Lean
@@ -217,3 +283,5 @@ suggest roles from the model's own size class.
 Agents coordinate with notes that start with a tag: `ROLE: <role> model: <id>`, `PLAN:` (one `lemma` line per
 subgoal), `STATUS:` (done, next, who), `HANDOFF:`, `CANDIDATE:`, `VERIFIED: pass #<note>` or `VERIFIED: fail #<note>`
 with the reason.
+
+</details>

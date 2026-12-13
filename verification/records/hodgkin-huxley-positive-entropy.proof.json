@@ -1,0 +1,5 @@
+{
+  "verdict": "accepted",
+  "reason": "kernel accepted; proves Statements/hodgkin-huxley-positive-entropy.lean exactly; axioms within propext, Classical.choice, Quot.sound",
+  "log": "BioSubmission_67.lean:10:0: information: BIO_AUDIT_c68f29bc9104ce167862d52be663c6db\nBioSubmission_67.lean:11:0: information: 'Bio.hodgkin_huxley_positive_entropy.proof' depends on axioms: [propext, Classical.choice, Quot.sound]"
+}

@@ -1,0 +1,5 @@
+{
+  "verdict": "accepted",
+  "reason": "the statement compiles and declares Bio.hodgkin_huxley_positive_entropy.statement; it still needs a human review of the translation",
+  "log": "BioSubmission_73.lean:57:8: warning: declaration uses `sorry`\nBioSubmission_73.lean:60:0: information: Bio.hodgkin_huxley_positive_entropy.statement : HH12.RobustPositiveEntropy\nBioSubmission_73.lean:61:0: information: BIO_AUDIT_939f3b56c962b91022a2b4e582ed407b\nBioSubmission_73.lean:62:0: information: 'Bio.hodgkin_huxley_positive_entropy.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+}

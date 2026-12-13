@@ -1,0 +1,49 @@
+LOCAL COMPATIBILITY TEST. Reusing 1792 previously compiled dependency modules.
++ python3 -I tools/biology_check.py problems/hodgkin-huxley-positive-entropy.json
+problems/hodgkin-huxley-positive-entropy.json: OK
++ lake build Statements.«hodgkin-huxley-positive-entropy»
+✔ [2244/2244] Built Statements.«hodgkin-huxley-positive-entropy» (19s)
+Build completed successfully (2244 jobs).
++ python3 -I tools/guard.py --timeout 1200 Statements/hodgkin-huxley-positive-entropy.lean
+{"verdict": "accepted", "reason": "the statement compiles and declares Bio.hodgkin_huxley_positive_entropy.statement; it still needs a human review of the translation", "log": "BioSubmission_112.lean:57:8: warning: declaration uses `sorry`\nBioSubmission_112.lean:60:0: information: Bio.hodgkin_huxley_positive_entropy.statement : HH12.RobustPositiveEntropy\nBioSubmission_112.lean:61:0: information: BIO_AUDIT_6d82cad400e61cfa0c2f504b594ae9a9\nBioSubmission_112.lean:62:0: information: 'Bio.hodgkin_huxley_positive_entropy.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"}
++ lake env lean -j1 -s65536 -DElab.async=false -DwarningAsError=true -o PhysicalResultTwelve.olean PhysicalResultTwelve.lean
+'HH12.same_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.positive_of_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.section_of_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.neighborhood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.robust' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean -j1 -s65536 -DElab.async=false -DwarningAsError=true -o RateTwelve.olean RateTwelve.lean
+'HH12.log_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.log_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.bit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.AllTime.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.return_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean -j1 -s65536 -DElab.async=false -DwarningAsError=true -o AssemblyTwelve.olean AssemblyTwelve.lean
+'HH12.Ten.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HH12.every_current' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean -j1 -s65536 -DElab.async=false -DwarningAsError=true -o Biology/HodgkinHuxley/Entropy.olean Biology/HodgkinHuxley/Entropy.lean
+Resuming with only the trailing diagnostic prints and checks removed from RoundTwelve. All definitions and proofs are unchanged.
+Restarted after moving verified cache objects from memory to disk.
+
+real	4m22.034s
+user	0m19.655s
+sys	1m31.456s
+Compiled Biology.HodgkinHuxley.Entropy
+Checking exact proof type and axiom dependencies via unmodified guard.
+{"verdict": "accepted", "reason": "kernel accepted; proves Statements/hodgkin-huxley-positive-entropy.lean exactly; axioms within propext, Classical.choice, Quot.sound", "log": "BioSubmission_67.lean:10:0: information: BIO_AUDIT_c68f29bc9104ce167862d52be663c6db\nBioSubmission_67.lean:11:0: information: 'Bio.hodgkin_huxley_positive_entropy.proof' depends on axioms: [propext, Classical.choice, Quot.sound]"}
+
+real	4m35.399s
+user	0m17.182s
+sys	1m34.678s
+PASS local compatibility test with proposed catalogue entry and prebuilt dependencies
+Replaying changed modules only
+replaying Biology.HodgkinHuxley.Entropy
+replaying AssemblyTwelve
+replaying RateTwelve
+replaying PhysicalResultTwelve
+
+real	4m35.666s
+user	0m26.977s
+sys	1m39.019s
+PASS four downstream modules replayed
