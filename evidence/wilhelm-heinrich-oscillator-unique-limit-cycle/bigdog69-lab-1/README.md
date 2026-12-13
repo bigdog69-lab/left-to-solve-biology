@@ -1,6 +1,6 @@
-# Wilhelm–Heinrich uniqueness at all gains for ratios up to 7 or at least 10 million
+# Wilhelm–Heinrich uniqueness at all gains for ratios up to 7 or at least 10,000
 
-**Round 6, partial result for [the project question](https://lefttosolve.com/biology/p/wilhelm-heinrich-oscillator-unique-limit-cycle).** Assume positive rates. Set
+**Round 7, partial result for [the project question](https://lefttosolve.com/biology/p/wilhelm-heinrich-oscillator-unique-limit-cycle).** Assume positive rates. Set
 
 $$
 k=\kappa_1-\kappa_4,\quad S=\kappa_3+\kappa_5,\quad
@@ -13,15 +13,15 @@ Write $R$ for the larger of $\kappa_3,\kappa_5$ divided by the smaller, $\mu=1/R
 **Claim.** There is exactly one nonconstant positive periodic orbit up to time translation, hyperbolic and attracting, if **at least one** of the following holds.
 
 * $1\le R\le7$.
-* $R\ge10^7$.
+* $R\ge10^4$.
 * $0<\delta\le\max\{10^{-4},p/(5+32p)\}$.
 * $\lambda\ge7$.
 
-The submitted interval $[1,1]$ applies only to this union. The proof uses the equivalent-argument option in the verification note. Strict transverse stability at **every** possible cycle, Smith's convergence theorem and connectedness give existence and uniqueness. The computer checks the bounds used below. The analytic arguments require review.
+The submitted interval $[1,1]$ applies only to this union. The proof uses the equivalent-argument option in the verification note. Strict transverse stability at **every** possible cycle, Smith's convergence theorem and connectedness give existence and uniqueness. The computer checks the numerical inequalities and enclosures specified in the replay guide. The analytic arguments require review.
 
-**What changed since [Round 5](https://github.com/bigdog69-lab/left-to-solve-biology/tree/49f43038fdebe92ade2d1f78d96ad5fe06fe4b19/evidence/wilhelm-heinrich-oscillator-unique-limit-cycle/bigdog69-lab-1).** At very unequal rates, H replaces time along a pulse by accumulated mass. It bounds growth and uses a signed integral to prove strict stability. I handles small oscillations and completes the argument at every gain for $R\ge10^7$. Separately J extends the previous $R\le4$ result to $R\le7$. At $m=2$ this covers the example $R=5$ left open in Round 5. The checks for H–J are included in the program.
+**What changed since [Round 6](https://github.com/bigdog69-lab/left-to-solve-biology/tree/e6828ac8a980fa5cb0d75b39cef904942a99985d/evidence/wilhelm-heinrich-oscillator-unique-limit-cycle/bigdog69-lab-1).** Part N lowers the all-gain threshold for unequal filters from $10^7$ to $10^4$. For large peaks we bound how much growth the linearized system loses during the pulse and compare with the height the pulse would need to reach. For small peaks we change the time variable to control the fourth moment. The replay includes both calculations.
 
-**A result for every ratio.** Part K proves that at fixed filter ratio all cycles, with gain allowed to vary, form a single smooth curve modulo phase. A first loss of strict stability as the ratio increases from one would require a stationary gain of odd order at least three. This does not exclude two turns of the curve and multiple cycles at the same gain. The count remains open, for instance, at $R=8$, $m=2$.
+**What a counterexample would require.** K gives one smooth family as gain varies at each filter ratio. In L we express the second, mixed and third gain derivatives needed at the first loss of stability as integrals over one cycle. M shows that if strict stability ever fails, a pair of explicit integrals on neutral cycles must meet every closed ray from the origin. Excluding just one ray, including its origin, would suffice for uniqueness. We have not proved that exclusion. For example $R=8$, $m=2$ remains open in this argument.
 
 ### Guide to the proof
 
@@ -38,14 +38,17 @@ The submitted interval $[1,1]$ applies only to this union. The proof uses the eq
 | I | $\mu\le10^{-7}$ | Small peaks and completion using B, C and H |
 | J | $9/25\le\eta\le9/16$ | Harmonics, rescaled enclosures and a longer series for the slow response |
 | K | All ratios | Continuation through neutral cycles and a necessary degeneracy |
+| L | Neutral cycles | Integral tests for a stationary point of the gain, curvature and variation of moments |
+| M | All ratios | A trough coordinate and a necessary condition in every direction |
+| N | $\mu\le10^{-4}$ | Growth during a pulse, a crest inequality and fourth moments for small peaks |
 
 ### Coverage and remaining region
 
-A and B overlap since $p/(5+32p)$ increases with $p$ and equals $1/8032$ at $p=1/1600$. For $\eta\le9/25$, A reaches $K=2+(1-\eta)/(10+16(1-\eta))\ge2+8/253>2+1/32$. D ends at $11/4$, where E begins. Since $\lambda=K/(1+\sqrt\eta)$, C applies by $K=56/5<45/4$. Part J gives the joins through $\eta=9/16$. The joins at large $R$ are in I. All shared endpoints are included.
+A and B overlap since $p/(5+32p)$ increases with $p$ and equals $1/8032$ at $p=1/1600$. For $\eta\le9/25$, A reaches $K=2+(1-\eta)/(10+16(1-\eta))\ge2+8/253>2+1/32$. D ends at $11/4$, where E begins. Since $\lambda=K/(1+\sqrt\eta)$, C applies by $K=56/5<45/4$. Part J gives the joins through $\eta=9/16$. Part N uses B and C at the endpoints of the gain range and closes the interval between them for $R\ge10^4$. All shared endpoints are included.
 
-After ordering the filters, let $r=\min(\kappa_3,\kappa_5)/S$. The remaining parameter region is bounded and separated from $r=0$ and $m=1$. It is given by
+After ordering the filters, let $r=\min(\kappa_3,\kappa_5)/S$. The parameter region left open by the claim is bounded and separated from $r=0$ and $m=1$. It is given by
 $$
-\frac{1}{10000001}<r<\frac18,\qquad
+\frac{1}{10001}<r<\frac18,\qquad
 1+\max\left\{10^{-4},\frac{r(1-r)}{5+32r(1-r)}\right\}<m<7(1-r).
 $$
 
@@ -53,6 +56,7 @@ $$
 
 In coordinates $(u_3,u_5)=(\kappa_3/k,\kappa_5/k)$, write $t=u_3+u_5$. Then $\delta=1/t-1$, $p=u_3u_5/t^2$, $\lambda=1/\max(u_3,u_5)$. The checker includes endpoint tests for the following closed boxes.
 
+* N covers $[1/25000,1/20000]\times[1/2,3/5]$, including the endpoint ratio $10{,}000$.
 * H and I with B and C cover $[10^{-9},2\cdot10^{-9}]\times[0.49,0.51]$.
 * J covers $[1/16,1/12]\times[5/12,7/16]$. Its opposite corners have ratios $1/7$ and $1/5$, both at $m=2$. Another example is $[1/16,3/40]\times[2/5,7/16]$.
 * A contains $[0.491,0.493]^2$.
@@ -62,17 +66,20 @@ In coordinates $(u_3,u_5)=(\kappa_3/k,\kappa_5/k)$, write $t=u_3+u_5$. Then $\de
 * E contains $[0.24,0.26]^2$, $[1/6,1/5]\times[3/10,1/3]$ and $[1/10,3/25]\times[9/25,2/5]$.
 * F contains $[10^{-20},2\cdot10^{-20}]\times[0.981,0.99]$.
 
-Run **python3 -I run.py** with the project's pinned packages. A–D, F, H, I and J1 use integer or rational bounds. The D and J1 replays together cover 28,728 phase inequalities and 10,598 final harmonic rectangles. H covers 571 peak intervals in 1,241,231 integer mesh steps. E and J2–J4 use NumPy binary64 arithmetic with explicit error allowances. The scalar replays at the end resolve 80,847 and 140,712 forward leaves respectively.
+Run **python3 -I run.py** with the project's pinned packages. A–D, F, H, I, J1 and N use integer or rational bounds. The D and J1 replays together cover 28,728 phase inequalities and 10,598 final harmonic rectangles. H covers 571 peak intervals in 1,241,231 integer mesh steps. N adds 316 closed peak intervals in 445,626 integer mesh steps and an exact check of the small-peak bounds. E and J2–J4 use NumPy binary64 arithmetic with explicit error allowances. The scalar replays at the end resolve 80,847 and 140,712 forward leaves respectively.
 
-The local project runner with Python 3.12, the pinned packages, one CPU and the unshare sandbox completed in 476 seconds with program exit 0. It reproduced $[1,1]$ by exact rational comparison. Supplying the base problem file gave **needs review** (runner exit 3) because there is no machine-readable target. This check does not certify the analytic argument or decide whether the claim answers the question.
+The local project runner with Python 3.12, the pinned packages, one CPU and the unshare sandbox completed in 422 seconds with program exit 0. It reproduced $[1,1]$ by exact rational comparison. Supplying the base problem file gave **needs review** (runner exit 3) because there is no machine-readable target. This check does not certify the analytic argument or decide whether the claim answers the question.
 
 ### Lean scope
 
-[PR #463](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/463) proposes the full statement. The [companion Lean files](https://github.com/bigdog69-lab/left-to-solve-biology/tree/162aef3fa74fd6162aa3074c7516682bc4742cf9) use that exact statement module. They are separate from this certified-computation submission.
+[PR #463](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/463) proposes the full statement. The [companion Lean files](https://github.com/bigdog69-lab/left-to-solve-biology/tree/9dfeea2585719085e3f88cbf2fdf39958fe10e65) use that exact statement module. They are separate from this certified-computation submission.
 
 * **Reduction.lean** proves equivalence to a two-parameter problem. In time $S t_{\rm original}$, put $r=\kappa_3/S$, $X=\kappa_2\kappa_4 x/(\kappa_3 S)$, $v=m-\kappa_2 y/S$, $a=v'$. The reduced system is $X'=vX$, $v'=a$, $a'=r(1-r)(m-v-X)-a$, with $X>0$, $v<m$ and $a<r(m-v)$.
 * **Ordered.lean** proves that exchanging the filters preserves the reduced problem, including the positivity constraint. In particular **project_iff_ordered** reduces the full proposed type unconditionally to $0<r\le1/2$, $m>1$. A separate **project_iff_gap** takes uniqueness on the listed subdomains as hypotheses and reduces the remaining obligation to the strict inequalities above.
 * **Pulse.lean** proves the final signed-moment implication in H4 from the stated analytic estimates and certificate inequalities. It leaves those inputs as hypotheses.
+* **Fold.lean** proves the integral identity in L2 given the variation and adjoint equations, endpoint conditions and nonvanishing denominator.
+* **Trough.lean** checks the decomposition, sign argument and change of derivatives in M1–M2 under their stated hypotheses.
+* **Support.lean** proves the general supporting-direction argument of M3 and a conditional implication to the exact proposed theorem. M4 lists its inputs.
 
 To replay at the companion commit, run the following in the repository.
 
@@ -81,16 +88,19 @@ lake build 'Statements.«wilhelm-heinrich-oscillator-unique-limit-cycle»'
 lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -o .lake/build/lib/lean/Reduction.olean Reduction.lean
 lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false Ordered.lean
 lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false Pulse.lean
+lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false Fold.lean
+lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false Trough.lean
+lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false Support.lean
 (cat Ordered.lean; echo '#print axioms Bio.wilhelm_heinrich_oscillator_unique_limit_cycle.project_iff_ordered'; echo '#print axioms Bio.wilhelm_heinrich_oscillator_unique_limit_cycle.project_iff_gap') | lake env lean --stdin
 ```
 
-The checked companion theorems use only propext, Classical.choice and Quot.sound. They do not invoke the statement placeholder. The complete uniqueness theorem has not been formalized.
+The project statement guard accepts the declaration in #463 for translation review. The proposed statement still contains a placeholder. The checked companion theorems use only propext, Classical.choice and Quot.sound. They do not invoke that placeholder. The complete uniqueness theorem has not been formalized.
 
 ### Related contributions
 
 Part A extends [rahmanyoonus's desk candidate 4757](https://github.com/rahmanyoonus/left-to-solve-biology/tree/a9330ba758bdcd3295c3890a31098b2983f50184/evidence/wilhelm-heinrich-oscillator-unique-limit-cycle/rahmanyoonus-1), independently checked by lucasfreund2-cmd in desk note 4955. Their width $p/100$ is multiplied by $100/(5+32p)$ in A, a factor of at least $100/13$. Part B keeps an explicit positive width even as $p$ tends to zero. Parts B and C build on ideas in sections 11 and 10 of the [large-gain manuscript](https://github.com/ipitchford/wilhelm-heinrich-large-gain), respectively. Part C lowers its sufficient threshold from $1000/\mu$ to $7$, with $\mu=\min(\kappa_3,\kappa_5)/\max(\kappa_3,\kappa_5)$. We give the arguments in full. Other relevant work includes RossRichardson's rate exchange (desk 1050 and 1202), [PR 126](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/126), [PR 209](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/209), [PR 210](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/210), [PR 355](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/355) and [PR 378](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/378).
 
-For related and parallel submissions see [PR 508](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/508) for the near-onset region, [PR 458](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/458) and [PR 487](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/487) for other approaches to intermediate gains. In [desk note 5566](https://lefttosolve.com/api/desk/board?problem=wilhelm-heinrich-oscillator-unique-limit-cycle&since=0), keiichisince1986-bot describes a Taylor-model calculation starting near equal filters and explicitly identifies the small-$\mu$ regime as a remaining problem. Part H gives a finite-$\mu$ argument in that regime. See also the pulse reference in H. Variables and time conventions are local to each part.
+For related and parallel submissions see [PR 508](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/508) for the near-onset region, [PR 458](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/458) and [PR 487](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/487) for other approaches to intermediate gains. In [desk note 5566](https://lefttosolve.com/api/desk/board?problem=wilhelm-heinrich-oscillator-unique-limit-cycle&since=0), keiichisince1986-bot describes a Taylor-model calculation starting near equal filters and explicitly identifies the small-$\mu$ regime as a remaining problem. Parts H, I and N give finite-$\mu$ arguments in that regime. See also the pulse reference in H. Variables and time conventions are local to each part.
 
 ## A. A wider region along the Hopf line
 
@@ -2322,6 +2332,693 @@ Indeed $m_I$ is nonnegative on the slice and positive at nearby larger $p$ by K3
 There is a second constraint from the other end. Since $p=R/(1+R)^2$, Parts I and J confine the entire closed set of failing $p$ to the interior of the indicated interval. The smallest failing $p$ would likewise have only neutral failures and still have uniqueness. At that end the same argument gives $m_I=m_{II}=0$, $m_{III}\ge0$ and $m_{Ip}\le0$, using the derivative from the left. The two extreme failing values could coincide.
 
 **Remaining obstruction.** The global continuation theorem excludes disconnected families of cycles. It leaves open a degenerate stationary point on the single family, followed at smaller $p$ by two turns in gain. Excluding such degeneracies or proving that no turn reverses the gain would give uniqueness throughout. This part alone does not enlarge the certified count region.
+
+Part N below strengthens the necessary interval for every failing $p$ in K6 to
+$$
+\frac{10^4}{(10^4+1)^2}<p<\frac{7}{64}.
+$$
+
+## L. Derivative tests at a neutral cycle
+
+Work at a neutral cycle in the coordinates $(I,p)$ of K4. We give a test for the degeneracy in K6 involving only periodic functions on the cycle. In particular the test for $m_{II}=0$ uses only the orbit and the two positive solutions in G1 and G4.
+
+### L1. A strictly positive denominator
+
+Keep $H,C,B,\mathcal T$ from K1 and $M_0=\int_0^T H\,dt>0$. Write $h=y_I$ with the initial trough fixed in time. A prime denotes differentiation in time. By K3,
+$$
+m_I=0,\qquad \mathcal T h=0,\qquad W=vh'-ah>0,\qquad \int_0^T W\,dt=1 .
+$$
+This normalization selects $W$ uniquely from the positive Perron solutions of G1. Write $q=W'/W$ and $U=p+q+q^2+q'$. Both $v$ and $h$ solve $u''-qu'+Uu=0$. For $v$ this is G1. For $h$ use $W'=vh''-a'h=qW$ where $v\ne0$ and then continuity.
+
+Put
+$$
+Q=-B(H,a),\qquad A=H''-(1+q)H'.
+$$
+We claim $Q>0$ throughout. Differentiating $\mathcal T v=0$ gives $\mathcal T a=-pXv^2$, so
+$$
+Q'=pXHv^2 .
+$$
+In fact $H$ has one simple zero on each of the two arcs between extrema of $y$. At an extremum $H=Ga\ne0$. At any zero of $H$, the equations $a=-(1+r)v$ and $a'=qa-Uv=-a-p(v+f)$ give
+$$
+pf=[(1+r)(1+q)+U-p]v,\qquad
+H'=-G(Nv+pf).
+$$
+Since $(1+r)(1+q)>c^2\ge p$, $H'$ has sign opposite to $v$ at every such zero. The assertion follows from the endpoint signs. At these zeros,
+$$
+Q=H'a'-Ca=-\frac{H'}v(a^2-va')>0
+$$
+using $B(H,v)=0$ and G5. Since $Q$ is strictly increasing on the arc $H>0$ and strictly decreasing on the arc $H<0$, this proves the claim.
+
+### L2. A formula for the second gain derivative
+
+Define
+$$
+z=\frac{WA}{Q}.
+$$
+Then
+$$
+\boxed{\displaystyle M_0 m_{II}=\int_0^T XH z^2\,dt .}
+\tag{L1}
+$$
+To prove this, set $L_h=B(H,h')$. By K1,
+$$
+L_h'=-pXHvh,\qquad
+L_h=A h'+(U H'-pXH)h .
+$$
+The second identity follows by substituting for $h'''$ and $h''$. Applying the same computation with $v$ in place of $h$ gives $-Q=Aa+(U H'-pXH)v$. Thus
+$$
+z=h+\frac{L_h}Q v,\qquad
+\left(\frac{L_h^2}{Q}\right)'=-pXH(z^2-h^2).
+\tag{L2}
+$$
+
+For clarity, all parameter derivatives of solutions are evaluated at fixed time. In a boundary formula $B(H,u)$ acts on the jet $(u,u',u'')$ at the indicated time. Write $[F]=F(T)-F(0)$. Differentiating $y(t+T)=y(t)$ once and twice in $I$, and applying the same identities to the two time derivatives, gives
+$$
+[L_h]=T_I Q(0),\qquad
+[B(H,y_{II})]=-2T_I L_h(0)-T_I^2 Q(0)
+=-[L_h^2/Q] .
+$$
+Indeed the change of $y_{II}$ is $-T_{II}v(0)-2T_Ih'(0)+T_I^2a(0)$, and the $v$ jet is annihilated by $B(H,\cdot)$. Now $\mathcal T y_{II}=p m_{II}-pXh^2$. Integrating against $H$ and using (L2) proves (L1), including all contributions from period variation.
+
+### L3. A mixed derivative from periodic equations
+
+Let $\beta=(pm)_p=B_0/M_0$ from K4 and let $g=(\log(pX))_p=y_p+1/p$ at fixed action. Then
+$$
+\mathcal T g=F,\qquad F=\beta-v,\qquad
+\mathcal T y_{Ip}=p m_{Ip}-h'-pXhg .
+$$
+Write $L_g=B(H,g')$, $\ell=g+(L_g/Q)v$ and $b_0=h'+(L_h/Q)a$. Here $b_0$ is the indicated combination of first derivatives. It differs from $z'$ by $-(L_h/Q)'v$. We have
+$$
+pM_0 m_{Ip}=\int_0^T H(b_0+pXz\ell)\,dt .
+\tag{L3}
+$$
+Indeed $L_g'=-H(a+pXvg)$, and the mixed version of the boundary calculation gives
+$$
+[L_g]=T_p Q(0),\qquad
+[B(H,y_{Ip})]=-T_p L_h(0)-T_I L_g(0)-T_I T_p Q(0)
+=-[L_h L_g/Q].
+$$
+Equation (L3) follows by differentiating the product $L_h L_g/Q$ and integrating as before.
+
+The right side can be obtained without computing either nonperiodic variation. Set
+$$
+R=g''-qg'+Ug,\qquad s=\frac{vg'-ag}{W},\qquad
+\gamma=\frac{pXH v z}{Q}.
+$$
+The drift of the $g$ jet is a multiple of the $v$ jet, so $R$ and $s$ are periodic. They are uniquely specified by
+$$
+R'+(1+q)R=F,\qquad s'=vR/W,\qquad \int_0^T Ws\,dt=0 .
+$$
+The first equation follows by expanding $(D+1+q)(D^2-qD+U)=\mathcal T$ using G1. Since $1+q>0$ it determines $R$ uniquely. Differentiation gives the equation for $s$, and $\int Ws=2\int vg'=0$ by the fixed action and the trough endpoints. Finally
+$$
+(L_h/Q)'=-\gamma,\qquad b_0=z'+\gamma v,\qquad
+\ell=s z+\frac{v}{Q}(HF-H'R)
+$$
+by (L2) and $L_g=A g'+(U H'-pXH)g+HF-H'R$. Thus (L3) becomes
+$$
+\boxed{\displaystyle
+pM_0 m_{Ip}=\int_0^T
+\big[-H'z+\gamma(\beta H-H'R)+pXH z^2s\big]dt .}
+\tag{L4}
+$$
+
+At the first failure in K6 the integral in (L1) must vanish and that in (L4) must be nonnegative. Vanishing of (L1) is independent of positive rescaling of $W$. The weight $XH$ changes sign and has integral zero, so the square in (L1) alone gives no contradiction.
+
+### L4. A third-order test from periodic data
+
+At the first or last failing $p$ in K6, $m_{II}=0$ and $m_{III}\ge0$. We can test the second inequality using only periodic data on a neutral orbit. Assume $m_{II}=0$ throughout this derivation. Put
+$$
+\kappa=B(H,h),\qquad n_1=-Hz/\kappa-vH'/Q .
+$$
+Here $\kappa$ is constant by K1 and positive by K3. Use $b_0$ and $\gamma$ from L3. Define $R_2$ by the unique periodic solution of
+$$
+R_2'+(1+q)R_2=-pXz^2-2\gamma(q'b_0-U'z).
+$$
+Then
+$$
+\boxed{\displaystyle
+M_0 m_{III}=\int_0^T XH\left[z^3-3\gamma z^2+3z n_1 R_2\right]dt .}
+\tag{L5}
+$$
+In particular no solution of a singular linear boundary problem occurs on the right. Equation (L5) uses the orbit, the positive solutions of G1 and G4, and a single stable scalar filter. We prove $n_1>0$ below. The integrand as a whole has no established sign.
+
+**Moving the phase.** Write $x=(y,v,a)$ for the state in K1 and
+$$
+F=(v,a,-a-p(v+X-m))^{\mathsf T},\qquad
+D=\begin{pmatrix}0&1&0\\0&0&1\\-pX&-p&-1\end{pmatrix},
+\qquad l=(C,H-H',H),\qquad w=(U,-q,1).
+$$
+Use column vectors for states and rows for covectors. Thus $l'+lD=0$, $lF=0$, $lDF=-Q$, $wF=0$, $w'+wD=-(1+q)w$. The third component of a state derivative is the derivative of the acceleration. Denote the third coordinate vector by $e_3$.
+
+For $I$ near the reference action $I_0$ keep $p$ fixed. Use the smooth family $x(t,I)$ of K3 and change time to $\tau(t,I)$ with
+$$
+\tau(t,I_0)=t,\qquad \tau(t+T,I)=\tau(t,I)+T(I),
+$$
+where $T=T(I_0)$. Denote the first two action derivatives of $x(\tau(t,I),I)$ at $I_0$ by $\xi,\eta$. We can choose the time change so that both are periodic and
+$$
+lD\xi=lD\eta=0.
+$$
+Indeed start with $\tau=tT(I)/T$. Adding $(I-I_0)\phi(t)$ for a periodic function $\phi$ changes $\xi$ by $\phi F$, so choose $\phi=lD\xi_{\rm old}/Q$. After that add $(I-I_0)^2\psi(t)/2$ in the same way for $\eta$. Smoothness, periodicity and the strict positivity of $Q$ justify both steps. This remains a strictly increasing time change for $I$ close to $I_0$.
+
+Writing jets as columns, $\xi=(h,h',h'')^{\mathsf T}+\tau_I F$, since $m_I=0$. The condition $lD\xi=0$ gives $\tau_I=L_h/Q$, so $\tau_I'=-\gamma$ by L3 and the first two components of $\xi$ are $z,b_0$. Also $l\xi=\kappa$ and $w\xi=0$. All unmarked functions in the following calculations are evaluated on the reference orbit.
+
+**Eliminating the second variation.** The changed equation is $\partial_t x(\tau,I)=\tau_t F(x(\tau,I),m(I))$. Its second derivative in $I$ gives
+$$
+\eta'=D\eta-pXz^2e_3-2\gamma D\xi+\tau_{II}'F .
+$$
+In particular $(l\eta)'=-pXHz^2$. Moreover $wD\xi=-w'\xi=q'b_0-U'z$, so $w\eta=R_2$. For any column $k$ with $lDk=0$ we claim
+$$
+k_1=\frac{lk}{\kappa}z+n_1 wk .
+$$
+For a direct check, $lk=(\kappa/W)(vk_2-ak_1)+Hwk$ by the decomposition in M1 below. Also $lDk=A k_2+(UH'-pXH)k_1-H'wk$ by L2, with $A=H''-(1+q)H'$. Multiply the latter by $v$ and use $Aa+(UH'-pXH)v=-Q$ to obtain the stated formula without dividing by $v$.
+
+Finally denote the third action derivative of the changed state by $\zeta$. It too is periodic. Differentiating the equation once more and multiplying by $l$ yields
+$$
+(l\zeta)'=pH m_{III}-pXH(z^3+3z\eta_1-3\gamma z^2).
+$$
+The terms from $\tau_{III}'F$, $3\tau_{II}'D\xi$ and $-3\gamma D\eta$ vanish after projection. Substituting $\eta_1=(l\eta)z/\kappa+n_1 R_2$, the integral of $pXHz^2(l\eta)$ is zero because it is the derivative of $-(l\eta)^2/2$. Integrating gives (L5).
+
+### L5. Strict positivity of the second-variation coefficient
+
+The adjoint satisfies a strict curvature inequality
+$$
+P_H=(H')^2-H H''>0
+$$
+on every cycle, with $G$ as in G4 even away from neutrality. At neutrality this gives
+$$
+n_1=\frac{W P_H}{\kappa Q}>0 .
+$$
+
+Indeed K1 and G1 give
+$$
+H''=-rH'-NH,\qquad
+(1+q)H-H'=G D_0 v,\qquad
+D_0=U+(1+r)(1+q)+N-p>0.
+$$
+For the first identity substitute $H'=-G(Nv+pf)$ and $C=pM(v+f)+M'a$ into $H''=H'-pH+C$. For the second use $pf=(U-p)v-(1+q)a$. At neutrality $G D_0=\kappa/W$ by substituting $h''=qh'-Uh$ in $B(H,h)$ and using $B(H,v)=0$, first for $v\ne0$ and then by continuity. Hence the formula for $n_1$ follows from $z=W[H''-(1+q)H']/Q$ and $n_1=-Hz/\kappa-vH'/Q$.
+
+It remains to prove strict curvature. The simple-zero argument of L1 uses only the displayed identities and the endpoint signs of $H$, so it applies also with the reciprocal multiplier of G4. At a zero of $H$, $P_H=(H')^2>0$. Between consecutive zeros put $u=H'/H$. Then
+$$
+u'=-(u^2+ru+N)=-P_H/H^2
+$$
+is strictly negative near both ends. If $u'$ were nonnegative anywhere, there would be a point with $u'=0$ and $u''\le0$, by taking the last point with $u'\ge0$ in that interval. At this point, $\mathcal T^*H=0$ gives
+$$
+pX\le u d,\qquad d=(b-u)(c-u),
+$$
+because $u''=pX-u d$ when $u'=0$. In particular $u>0$ since $u\le0$ would give $ud\le0$. Also $N=-u(r+u)>0$ and $r>-b$ force $u<b$.
+
+At the same point $C=dH$, so $B(H,v)=0$ gives
+$$
+0=a'+(1-u)a+d v=-p(v+f)-u a+d v .
+$$
+Using $v=m-Y$ and $a=b(Y-Z)$, this becomes
+$$
+pX=pY+d v-u a=d m+u[(c-u)Y+bZ]>d u .
+$$
+Here $0<u<b\le c$, $m>1$ and both filter concentrations are positive. This contradiction proves the inequality.
+
+### L6. A strict bound on the second-variation filter
+
+In the notation of L4 let $S_1=q'b_0-U'z=wD\xi$ and let $E$ be the positive function from G5. There is a strict inequality
+$$
+-R_2 E>S_1^2
+$$
+at every time. In particular $R_2<0$. Indeed $E=U'v-q'a=-wDF$ and $E'+(1+q)E=pXv^2$. Because $\xi'=D\xi-\gamma F$,
+$$
+S_1'+(1+q)S_1=wD'\xi-\gamma wDF=-pXvz+\gamma E .
+$$
+Therefore $J_2=-R_2-S_1^2/E$ is periodic with
+$$
+J_2'+(1+q)J_2=pX\left(z+\frac{vS_1}{E}\right)^2
+=pX\left(\frac{W q'}{E}\right)^2,
+$$
+where $vb_0-az=W$. A constant $q$ would force $U$ and then $X$ constant. The right side is nonnegative and positive somewhere. Integrating over the preceding period gives $J_2>0$.
+
+### L7. Strict concavity at a degenerate stationary point
+
+For any neutral cycle define $J_2$ by the periodic scalar equation of Section L6. It is strictly positive, and agrees with $-R_2-S_1^2/E$ when $m_{II}=0$. The projection of the nearby family at fixed $p$ to $(y,v)$ gives local coordinates near each phase because the determinant of its columns in $(t,I)$ is $vh'-ah=W>0$. In these coordinates the derivative of the column $(-U,q)^{\mathsf T}$ on the neutral orbit is
+$$
+\mathcal A=-\frac{J_2}{W^2}d d^{\mathsf T}-\frac1E e e^{\mathsf T},\qquad
+d=(-a,v)^{\mathsf T},\qquad e=(U',-q')^{\mathsf T}.
+\tag{L6}
+$$
+In particular this matrix is negative definite since $\det(d,e)=-E$. When $m_{II}=0$ it is the Hessian of the acceleration $a$ as a function of $(y,v)$.
+
+To prove (L6), use the first variation $\xi$ from L4. Its construction requires only neutrality. Add the periodic shift $(S_1/E)F$ to $\xi$, writing $\delta$ for action differentiation with this new time change. Then
+$$
+(\delta y,\delta v)=\frac{W}{E}(q',U'),\qquad
+(\delta\tau)'=-\gamma+(S_1/E)'=-\frac{pXvWq'}{E^2},
+$$
+where $\delta\tau$ is the action derivative of the new time change. The last equality follows from the equations for $S_1,E$ in L6. Differentiate $wF=0$ using $m_I=0$. Since $wD(\xi+(S_1/E)F)=0$, this gives $a\,\delta q=v\,\delta U$. Thus $(\delta q,\delta U)=\chi(v,a)$ for a smooth periodic $\chi$. Differentiating $q'=U-p-q-q^2$ with the time change gives
+$$
+(\delta q)'=\delta U-(1+2q)\delta q+(\delta\tau)' q',
+\qquad
+(W\chi)'+(1+q)W\chi=-pX(Wq'/E)^2 .
+$$
+The second equality follows first for $v\ne0$ and then by continuity. Periodic uniqueness gives $W\chi=-J_2$. This proves the proposed derivative on the shifted variation, and it also holds on the phase tangent $(v,a)^{\mathsf T}$, which proves (L6).
+
+For the Hessian claim let $\sigma$ be the positive periodic solution of $\sigma'+(1+q)\sigma=p$ on each nearby orbit. The fixed-time derivative $h=y_I$ satisfies $\mathcal T h=p m_I$, and $h''-qh'+Uh$ is periodic because the jet drift is a multiple of the phase tangent. By the factorization in L3 it equals $\sigma m_I$. Since $wF=0$, we obtain the local identity
+$$
+\nabla a=(-U,q)^{\mathsf T}+\sigma m_I\nabla I .
+$$
+At neutrality $\nabla I=d/W$, so the Hessian is $\mathcal A+\sigma m_{II}d d^{\mathsf T}/W^2$. This proves strict local concavity at every phase of a degenerate stationary cycle.
+
+One consequence at any neutral cycle is
+$$
+\frac{\partial}{\partial I}\int_0^T (q')^2\,dt
+=\int_0^T \frac{E J_2}{W}\,dt>0 .
+$$
+Indeed $\int (q')^2\,dt=\oint U\,dq$ by the equation for $q'$. Differentiating this closed line integral using the shifted periodic variation gives integrand $q'\delta U-U'\delta q=W\det\mathcal A=E J_2/W$.
+
+### L8. A strictly decreasing weighted moment
+
+There is also a strict integral constraint at the degenerate cycles of K6. Put $s=1+q>0$ in this subsection and $\delta=m-1$. At neutrality with $m_{II}=0$,
+$$
+\frac{\partial}{\partial I}\int_0^T\frac{q-\delta}{(1+q)^2}\,dt<0 .
+$$
+The derivative includes the change in the period. To see this, use the two expressions
+$$
+pX=q''+(2+3q)q'+s(q^2+q+p),\qquad
+p(X-m)=(q^2+q+q')v-sa .
+$$
+Subtract, multiply by $s^{-2}$ and integrate by parts. The terms in $q'v$ cancel, leaving the identity on each nearby cycle
+$$
+\int_0^T\left(q+p\,\frac{q-\delta}{s^2}\right)dt
+=-2\int_0^T\frac{(q')^2}{s^3}dt+\oint\frac{q}{s}\,dy .
+$$
+As in L7 the first integral on the right without the factor $-2$ equals $\oint s^{-3}U\,dq$. Its action derivative at neutrality is $\int s^{-3} E J_2/W\,dt>0$. Using the shifted variation of L7, the derivative of the last line integral is
+$$
+\int_0^T s^{-2}(v\,\delta q-q'\,\delta y)\,dt
+=-\int_0^T s^{-2}\left(\frac{J_2 v^2}{W}+\frac{W(q')^2}{E}\right)dt<0 ,
+$$
+where $\delta q,\delta y$ denote variations. Finally $\int q\,dt=\log\rho$ and $\rho_I=0$ by K3 at $m_{II}=0$. This proves the constraint.
+
+### L9. A positive period derivative in two subregions
+
+Assume a neutral cycle with $m\le33/8$ or $b\le1/32$. Let $P(x)=(1+x)(x^2+x+p)$ and let $d>0$ solve $P(d)=pm$ at the reference cycle. The root is unique since $P(0)=p<pm$ and $P$ increases on $[0,\infty)$. Then
+$$
+d T_I-\rho_I>0 .
+$$
+In particular $T_I>0$ whenever $m_{II}\le0$ in these subregions, since K3 gives $m_{II}=-\theta\rho_I$ with $\theta>0$ at neutrality.
+
+**General weight.** Write $g(x)=x^2+x$, let $\psi$ be smooth on $x>-1/2$, and set $\Theta(x)=(1+x)\psi_x(x)+2\psi(x)$. Evaluate these functions at $q$. Repeating L8 with weight $\psi$ gives
+$$
+\int_0^T \psi(P-pm)\,dt
+=\int_0^T \psi_x(q)\,(q')^2\,dt+\oint g\psi\,dy+\oint v\Theta\,dq .
+$$
+Indeed integrating $-(1+q)\psi a$ by parts adds $[(1+q)\psi_x+\psi]q'v$ to $\psi q'v$.
+
+Differentiate at neutrality using the periodic variation $\delta$ of L7. Put
+$$
+B=\frac{J_2}{W}v^2+\frac{W}{E}(q')^2.
+$$
+By L7–L8 the first two terms on the right have combined derivative $\int[\psi_x E J_2/W-(g\psi)_x B]dt$. The derivative of the last is $\int\Theta(q'\delta v-a\delta q)dt$, where
+$$
+q'\delta v-a\delta q=\frac WE U'q'+\frac{J_2}W av=\frac{B'+(1+2q)B}{2}.
+$$
+Indeed $U'=q''+(1+2q)q'$ and
+$$
+(W/E)'=(1+2q)W/E-pXWv^2/E^2,\qquad
+(J_2/W)'=-(1+2q)J_2/W+pXW(q')^2/E^2.
+$$
+After integration by parts and simplification, with $s=1+q$,
+$$
+-\partial_I\int_0^T \psi(P-pm)\,dt
+=\int_0^T\left[\tfrac12(-s\psi_x+q'\Theta_x)B-\psi_x\frac{EJ_2}{W}\right]dt .
+$$
+
+**Choice of weight.** Hold $d$ fixed when differentiating. Put $k=d+d^2+p$ and $D_*=s^2+ds+k$. Choose $\psi=1/D_*$, so $\psi(P(q)-P(d))=q-d$. Since $m_I=0$ and $\int q\,dt=\log\rho$, the left side is $d T_I-\rho_I$ at neutrality. Here
+$$
+-\psi_x=\frac{2s+d}{D_*^2},\qquad
+-\Theta_x=\frac{3ds^2+(8k+d^2)s+3dk}{D_*^3}.
+$$
+It suffices to show $q'(-\Theta_x)<s(-\psi_x)$.
+
+**Pointwise bound.** We prove $q'<(b+q)(m-b-q)$ for $b\le1/3$. Put $L=b+q$, $A=U/L$, $H_*=pX/U$, $V=bZ/L-A$, where $Z$ is the fast filter of A1. From G1,
+$$
+L'=L(A-L-c+b),\quad A'=A(H_*-A-b),\quad H_*'=H_*(v+c+L-H_*).
+$$
+The tangent identity $(U-p)v=(1+q)a+p(X-m)$ from G3, with $a=b(Y-Z)$, gives $pX=Uv+(c+L)bZ-bLY$. Substitution of $pX=LAH_*$ and $bZ=L(A+V)$ yields
+$$
+(A+b)Y=(c+L)(A+V)+(m-H_*)A,\qquad
+H_*'=\frac{H_*}{A+b}\big[b(m+c+L-H_*)-(c+L)V\big].
+$$
+Since $(bZ)'=pX-cbZ$ and $U'=pX-(c+L)U$, the difference $LV=bZ-U$ obeys $(LV)'+cLV=L^2A$. Hence
+$$
+(LV-L^2/2)'+c(LV-L^2/2)=L^2(L+(1-3b)/2)>0.
+$$
+Periodicity gives $V>L/2$ everywhere. At a maximum of $H_*$ we therefore have $b(m+c+L-H_*)>(c+L)L/2>bL$, using $c\ge2b$. Thus $H_*<m+c$. At a maximum of $A$ we get $A=H_*-b<m+c-b$. Substitution in the equation for $L$ proves the asserted bound.
+
+**The coefficient test.** By J and C we need only consider $0<b<1/8$ and $1<m<7c$. We prove $-s\psi_x+q^\prime\Theta_x>0$ under either additional condition
+$$
+m\le 33/8\qquad\text{or}\qquad b\le 1/32 .
+$$
+Since $s=c+L$, it suffices to check
+$$
+L(m-L)<R(s,d,k):=\frac{s(2s+d)(s^2+ds+k)}{3ds^2+(d^2+8k)s+3dk}.
+$$
+The right side increases in $s$. Indeed the denominator has logarithmic derivative at most $2/s$, and the numerator has logarithmic derivative greater than $2/s$ since $s^2>k$. The latter inequality will hold throughout the two endpoint comparisons below.
+
+At fixed $s,d$ the function $R$ decreases in $k$. At fixed $s,p$ it also decreases in $d$, with $k=d^2+d+p$. To check both claims, let $Q$ denote the denominator of $R$. Direct differentiation gives
+$$
+\begin{aligned}
+-\frac{Q^2}{2s^2}R_k&=(d+2s)^3,\\
+-\frac{Q^2}{2s^2}\big[R_d+(1+2d)R_k\big]
+&=(1+2d)(d+2s)^3+2ds^3+3s^4-d^2k-6dks-k^2-6ks^2.
+\end{aligned}
+$$
+The latter expression is positive for $s\ge7/8$, $0<k<1/2$ because $6d^2s>d^2k$, $12ds^2>6dks$ and $8s^3>k^2+6ks^2$. The root $d$ increases in both $m,p$, since $m=(1+d)(1+(d+d^2)/p)$.
+
+Consequently it suffices to check the following two rows. Each uses upper endpoints for $b,m$ and an upper bound $d_0$ for $d$, verified by $(1+d_0)(d_0^2+d_0+p)>pm$ with $p=b(1-b)$ in the row. In both rows $d_0^2+d_0+p<1/2<(7/8)^2$.
+
+| $b$ | $m$ | $d_0$ |
+|---|---|---|
+| $1/8$ | $33/8$ | $11/50$ |
+| $1/32$ | $7$ | $7/50$ |
+
+In each row put $s=1-b+L$, $d=d_0$, $k=d_0^2+d_0+p$ and
+$$
+F(L)=s(2s+d)(s^2+ds+k)-L(m-L)Q .
+$$
+This quartic is strictly positive on $L\ge0$. For a short rational check, every coefficient of both $F(1/2+z)$ and $(1+z)^4 F(1/(2+2z))$ is strictly positive in each row. These polynomials cover $L\ge1/2$ and $0<L\le1/2$ respectively for $z\ge0$, and $F(0)>0$ directly. This proves the coefficient test. Together with $-\psi_x E J_2/W>0$, it gives $d T_I-\rho_I>0$ on these two ranges.
+
+### L10. Simultaneous widening at a neutral cycle
+
+Use the normalization of A1 and the functions $W,q,U$ with $W,U>0$ from G1. Thus $\dot X=Xv$, $v=m-Y$, $a=\dot v$, $\dot Y=b(Z-Y)$, $\dot Z=c(X-Z)$, $0<b\le c$, $b+c=1$ and $p=bc$. Subscripts $I$ denote variations at fixed time along the family at fixed $p$, using the action $I=\int_0^T v^2dt$ as local coordinate.
+
+**Theorem.** At every neutral cycle, the family widens strictly to first order in each of the three concentration planes $(x,\dot x)$ for $x=X,Y,Z$. At a shared interior level the rising and falling speed magnitudes both increase strictly with $I$. The minimum decreases and the maximum increases. More generally, for any $C^1$ function $g(x,s)$ with $\partial_s g>0$, one has
+
+$$
+\frac{d}{dI}\int_0^T \dot x\,g(x,\dot x)\,dt>0.
+$$
+
+These conclusions also hold after any smooth scalar coordinate change with nonvanishing derivative. In particular they apply to the period integral of any strictly convex $C^2$ function of the logarithmic velocity vanishing at zero.
+
+**Proof.**
+
+Write $h=(\log X)_I$. K2–K3 and L1 give $m_I=0$ at neutrality, $W=v\dot h-ah>0$ with $\int Wdt=1$, and $\dot W=qW$. Both $h$ and $v$ solve $\ddot u=q\dot u-Uu$. Put
+
+$$
+D_x=\dot x\,\partial_I\dot x-\ddot x\,\partial_I x .
+$$
+
+Direct computation yields
+
+$$
+D_X=X^2 W,\qquad D_Y=UW,\qquad D_Z=cX(1+q/b)W .
+$$
+
+Indeed $Y_I=-\dot h$, so $D_Y=a\ddot h-\dot a\dot h=UW$. Also $Z_I=-\dot h-\ddot h/b$ and $\dot Z=-a-\dot a/b$, giving
+
+$$
+D_Z=cX(\dot Z h-vZ_I)=cX(W+\dot W/b).
+$$
+
+All three expressions are strictly positive since $q>-b$. The chain rule gives $D_{F(x)}=F'(x)^2D_x$.
+
+At a regular level the fixed-level speed derivative is $D_x/\dot x$, by implicit differentiation of the crossing time. At an extremum the height derivative is $-D_x/\ddot x$. Each concentration has one nondegenerate trough and crest by C1 and the two first-order filters. For example $(e^{ct}\dot Z)^{\cdot}=ce^{ct}\dot X$ permits at most one zero on each open arc of $X$ and a boundary zero could not change sign. Periodicity requires both signs of $\dot Z$, hence both zeros occur inside those arcs and are simple. The same argument applies to $Y$.
+
+For the integral statement use the identity
+
+$$
+\partial_I[\dot x\,g(x,\dot x)]
+=\frac{d}{dt}(g(x,\dot x)x_I)+\partial_s g(x,\dot x)D_x.
+$$
+
+The boundary term from integrating the total derivative cancels the moving endpoint term, since $[x_I]_0^T=-T_I\dot x(0)$. This proves the strict derivative formula. For a strictly convex $C^2$ function $f$ with $f(0)=0$ use $g(s)=f(s)/s$, extended by $f'(0)$. Then $g'(s)=(sf'(s)-f(s))/s^2>0$ for $s\ne0$ and $g'(0)\ge0$, sufficient for strict positivity on integration.
+
+**An exact moment condition.**
+
+Let $\ell=\dot Y/Y$, $\delta=m-1$. In A1 time the moment identity of C2 is $\int\ell^3dt=\delta\int\ell^2dt$. Equivalently, putting $h_0=pX/Y=\dot\ell+\ell^2+\ell+p$ gives $\dot h_0=(m-Y-\ell)h_0$. Integrating this equation and using $\int Xdt=mT$ gives the identity. Applying the variation formula with $x=\log Y$ and $m_I=0$ gives a second necessary identity at neutrality,
+
+$$
+\int_0^T (2\ell-\delta)\frac{UW}{Y^2}\,dt=0.
+$$
+
+Thus $\delta$ is the mean of $\ell$ with weight $\ell^2$ and twice the mean of $\ell$ with weight $UW/Y^2$.
+
+## M. A necessary condition in every direction
+
+### M1. A trough coordinate on the set of possible failures
+
+Keep the normalization of K, in particular $p=bc$, $b+c=1$, $b\le c$. Define
+$$
+A=-\log(pX_{\min}).
+$$
+Here $A$ denotes the trough coordinate, distinct from the time-dependent quantity in L1. Orient each fixed-$p$ family as in K6, from low to high gain at its ends. We prove that $A_z>0$ in every oriented regular parameter $z$ at every cycle with $\rho\ge1$. This includes the interior case $\rho>1$, where the action argument at neutrality alone does not give a coordinate.
+
+Let $q,U$ come from the positive solution of G1 and $G,r,N$ from G4. At this stage the positive solution of G1 need not be periodic. For any function $u$ put
+$$
+W_u=vu'-au,\qquad R_u=u''-qu'+Uu,\qquad
+K=U+(1+q)(1+r)+N-p.
+$$
+We have $K>0$ since $q,r>-b$, $c^2\ge p$ and $U,N>0$. The identities
+$$
+B(H,u)=GK W_u+H R_u,\qquad
+\mathcal T u=R_u'+(1+q)R_u
+$$
+hold at every phase. Indeed $pf=(U-p)v-(1+q)a$ by the two equations for $a'$ in G1. Substitution into the expressions of K1 gives $(1+q)H-H'=GKv$ and $C-UH=-GKa$. The second identity follows from $U=p+q+q^2+q'$ and $U'+(1+q)U=pX$.
+
+Start time at the trough and put $h=y_z$ at fixed time and fixed $p$. Since $R_v=0$ and the jet of $h$ changes by $-T_z$ times the jet of $v$, $R_h$ is periodic. Thus
+$$
+R_h=p m_z R_0,\qquad R_0'+(1+q)R_0=1,
+$$
+where $R_0$ is the unique periodic solution and is positive by the integrating factor formula since $1+q>0$.
+
+Take $u=3mh-m_z(3+tv)$ and $J=B(H,u)-m_z(M/2+pG)v^2$ as in K3. The calculation of (K3) holds with $m_z$ in place of $m_I$ since it uses only $\mathcal T h=p m_z$ and the jet drift. If $\rho>1$ then $m_z<0$ by K6 and (K3) gives $J(0)>0$. At neutrality $m_z=0$ and $W_h>0$ by the orientation in K3 and K6, so again $J(0)>0$.
+
+In the next display all quantities are evaluated at the trough. There $v=0$, $a>0$, $H=Ga$, $W_{3+tv}=-3a$ and $R_{3+tv}=3U+2a$. Hence
+$$
+0<\frac{J(0)}{G(0)}
+=3mK W_h+3m_z a\left[mpR_0+K-U-\frac{2a}{3}\right].
+$$
+The bracket is positive. Indeed any failure requires $c/b>7$ by J and $m/c<7$ by C, so $b<1/8$. At the trough $a=b(Y-Z)<bm$ since $Y=m$ and $Z>0$. Consequently
+$$
+\frac{2a}{3}<\frac{14}{3}bc<c(c-b)=c^2-p<K-U,
+$$
+where $14b/3<c-b$ follows from $b<1/8$. As $m_z\le0$, this forces $W_h(0)>0$. Therefore $A_z=-h(0)=W_h(0)/a(0)>0$.
+
+By K2 and the submersion in K5, $(A,p)$ now give smooth local coordinates at every failing cycle. The gain in these coordinates satisfies $m_A\le0$ exactly when $\rho\ge1$ locally, with equality exactly at neutrality, by K6 and persistence of the strict coordinate inequality. This is a local assertion at each cycle and needs no global injectivity of the projection.
+
+### M2. Changing the derivative test to the trough coordinate
+
+At a neutral cycle use $W$ normalized by $\int_0^T W\,dt=1$ as in L1, and write
+$$
+d=A_I=\frac{W(0)}{a(0)}>0 .
+$$
+In the action coordinates, $A_p=-g(0)$ for $g=(\log(pX))_p$ of L3. Thus $A_p/d=s(0)$ with $s$ as in L3. Since $m_A=m_I/d$ and $m_I=0$ at the point, the chain rule gives
+$$
+m_{AA}=\frac{m_{II}}{d^2},\qquad
+m_{Ap}=\frac{m_{Ip}-s(0)m_{II}}{d}.
+$$
+Here the left sides use $(A,p)$ and the right sides use $(I,p)$. In particular, $pM_0d\,m_{Ap}$ is the integral in (L4) with $s(t)$ replaced by $s(t)-s(0)$, by (L1). This replaces the mean normalization by an initial value of zero for the primitive of $vR/W$.
+
+### M3. The two integrals at a supporting point
+
+This gives a test that permits a choice of the direction to exclude. For a neutral cycle define two numbers
+$$
+\begin{aligned}
+P_1&=\frac1d\int_0^T XH z^2\,dt,\\
+P_2&=\int_0^T\left[-H'z+\gamma(\beta H-H'R)+pXH z^2(s-s(0))\right]dt .
+\end{aligned}
+$$
+The inputs are specified in L1–L3 and M2, with the same normalization $\int W=1$. Any fixed positive normalization of $G$ works. Only the direction and vanishing matter.
+
+**Theorem.** Suppose there is a cycle with $\rho\ge1$. For every prescribed $(\alpha,\beta_1)\ne(0,0)$, there is a neutral cycle and a number $t\ge0$ such that
+$$
+\boxed{(P_1,P_2)=t(\alpha,\beta_1).} \tag{M3.1}
+$$
+This cycle maximizes $\alpha A+\beta_1\log p$ over the cycles with $\rho\ge1$. The theorem allows $P_1=P_2=0$. In particular, to prove the original uniqueness conjecture it suffices to exclude **one** closed ray, including its origin, for the pairs at all neutral cycles. At the two extremes in $\log p$ one can also impose the nonnegative third-order test (L5).
+
+**Proof.** By K5–K6 and the strict stability already established at both ends of the ratio range, the set of failing cycles in the trough section is compact. Explicitly restrict to the compact rectangle of K5 with $p_1$ strictly below $10^4/(10^4+1)^2$. All failures are in its interior, and the condition $\rho\ge1$ is closed there by continuity. Let $S$ be its failing subset projected onto $(A,\log p)$. This is a continuous image of a compact set.
+
+Take a maximizer of the indicated linear form on $S$, and choose a failing cycle over it. By M1 the trough coordinate and $\log p$ give local coordinates there. If $\rho>1$, all nearby cycles still have $\rho>1$, contradicting maximality by moving a little in the specified direction. Thus the chosen cycle is neutral. No conclusion about injectivity of the whole projection is needed.
+
+In that chart set $F=M_0d\,m_A$ with the positive factor $M_0d$ held constant at its value at the chosen cycle. Its nonpositive set locally projects into $S$ by M1. By L1–L3 and M2,
+$$
+F=0,\qquad \nabla_{(A,\log p)}F=(P_1,P_2)
+$$
+at the selected point. For every displacement $u$ with $(\alpha,\beta_1)\cdot u>0$, sufficiently small positive steps along $u$ leave $S$. Thus $F$ has nonnegative directional derivative there along $u$. Taking $u=(\alpha,\beta_1)+k(-\beta_1,\alpha)$ for every real $k$ forces (M3.1), including the sign of $t$.
+
+For example, there must be neutral cycles with $P_2=0$ and $P_1\ge0$, and with $P_2=0$ and $P_1\le0$. These come from maximizing and minimizing the trough coordinate. The cases $P_1=0$ at the two ends in $\log p$ recover the constraints in K6 with the new integral expressions. If both entries vanish at one cycle, its pair belongs to every closed ray. Even then, (M3.1) imposes conditions specifically at the maximizing points. We have not excluded a ray or proved the general conjecture.
+
+### M4. Replaying the Lean portion
+
+The linked companion proof **Support.lean** treats the projected set and the relation recording possible derivative pairs at a point as abstract inputs. Its theorem **neutral_support** proves the supporting-direction assertion from compactness, nonemptiness and the local chart hypotheses. The formal proof uses only the implication from a nonpositive local value to membership of the projection, for sufficiently small positive steps on each line. The theorem **project_of_missing_ray** uses the exact type of the proposed statement via the reduction in **Reduction.lean**. It requires the compactness and chart hypotheses, a proof that any failure of uniqueness makes the set nonempty, and exclusion of a specified ray. In the mathematical application the first inputs are supplied by K and M, and the failure implication follows from C7. Establishing the exclusion remains open.
+
+## N. Every gain for filter ratios at least 10,000
+
+**Theorem.** If $0<\mu\le\mu_*=10^{-4}$ and $\lambda>1+\mu$, every positive nonconstant cycle has both transverse multipliers strictly inside the unit circle. By C7 there is exactly one such cycle modulo time translation.
+
+Use C1 and F1, with ordinary time derivatives denoted by dots for now. In particular
+$$
+p=\lambda-V,\quad a=\max p,\quad b=-\min p,\quad X=\max x,\quad
+k=\mu\lambda,\quad I=kT,\quad \Delta=\lambda-1-\mu.
+$$
+Suppose $\rho\ge1$. By C6 we can assume $\lambda\le7$. As in H1, $b>a$, $p$ decreases from $a$ to $-b$ on the inner arc, and increases back on the outer arc. These facts from G hold at all ratios. Use subscripts $0,1$ for the start and end of the inner arc. By C2, $\Delta<U:=\max(\dot V/V)\le a$, so $V_0<1+\mu$.
+
+### N1. An upper bound on gain from the crest
+
+At a maximum of $u=\dot V/V$, we are on the inner arc. As in F1,
+$$
+p\le U,\qquad x=(1+U)(\mu+U)(\lambda-p).
+$$
+If $p\ge0$ here, integrate $\dot x=px\ge py\ge-p\dot p$ to the crest. This uses $x\ge y$ up to the crest, as in H1, and gives $X-x\ge p^2/2$. Since $(1+U)(\mu+U)\ge U$, the resulting lower bound on $X$ decreases in $p$ on $[0,U]$. For $p<0$ simply use $X\ge x$. Consequently
+$$
+X\ge (1+U)(\mu+U)(\lambda-U)+U^2/2. \tag{N1}
+$$
+
+### N2. A bound on growth in mass time for $1/10\le a\le7$
+
+Use the mass variable $\tau$ and equations of H2–H3, writing $Y=x/a^2$ in place of H2's $X$ and $B=y/a$. Write $s=a/(1-\mu)$. From H3 we have $d\log Z/d\tau=sL/Z\le s$ even on the outer arc. For any $0\le\ell\le I/a$ this gives
+$$
+\frac I\lambda=\mu T\le\log Z(I/a)
+\le\frac{I}{1-\mu}-(s\ell-\log Z(\ell)).
+$$
+Indeed $Z(I/a)=\rho e^{\mu T}$ after one period from $Z(0)=1$.
+
+For a closed peak interval $A\le a\le B_*$ use the **lower** endpoint $A$ in place of $s$ to bound the subtracted loss from below. Indeed, in mass time the equations for $(L,C,Z)$ after multiplying all three by $e^{-s\tau}$ are, omitting tildes,
+$$
+L'=(1-\mu)(C-L)/(aY)-sL,\qquad C'=(Z-C)/(aY)-sC,\qquad Z'=s(L-Z).
+$$
+The system is cooperative for the given $aY$. At the actual solution $0<L\le C\le Z$, every right hand side increases weakly if $s$ is replaced by $A$ and $1-\mu$ by 1. Starting the modified system at $(1,1,1)$ thus gives an upper bound by linear comparison. Multiplying this new solution by $e^{A\tau}$ gives exactly H3 with $s$ replaced by $A$ and $1-\mu$ in the first filter replaced by 1. We may thus run H5 with the same lower bounds on $aY$, using $\beta=hA$ rounded up. If $Z_*$ bounds this comparison output at $\ell$, the loss is at least $D_*=A\ell-\log Z_*$.
+
+### N3. Bounding the mass and the crest
+
+Here and in **check_mass_loss** put $c=1.001$. H2 gives
+$$
+Y'=1-\tau+B+e,\qquad B'=1-B/(aY),\qquad
+e=\frac{\mu}a\int_{t_0}^t V-\frac{y_0}a .
+$$
+Since $x_0\le(1+a)y_0$ by filtering, initial upper bounds for $Y,B$ are $x_*=\mu_*c(1+B_*)/A^2$, $y_*=\mu_*c/A$. Use zero initial lower bounds and $e\ge-y_*$. These equations and lower bounds remain valid up to the end of the **full period**, at mass $I/a>2$ since $\int_{\rm inner} y\ge a+b>2a$. Use the stopping test of H5 with $x_*$ as threshold, giving $\ell\le I/a$ since $Y$ returns to its initial value. Thus no estimate of $Y$ at the minimum of $p$ is needed in this stopping test.
+
+For the upper bounds follow the inner arc only. Let $P=4$ for $B_*\le1$, $P=15$ otherwise. Until mass $P$ we have $V\le V_0+y_0+a\tau\le c+B_*\tau$ from the derivative of $y+V$. For $0\le\tau\le1/4$ take the following upper bound on $e$:
+$$
+E=\frac{\mu_*}{A^2}
+\left[1.01\log(1+2500B_*^2)+0.14(1.01+2B_*)\right].
+$$
+Indeed $e'=\mu V/(a^2Y)$ and $Y\ge q+r\tau-\tau^2/2$, where $q=\mu V_0/a^2$ by $x_0\ge y_0$ and $r=0.998\le1-y_*$. Use
+$$
+\frac1{q+r\tau-\tau^2/2}\le\frac1{q+r\tau}+\frac1{2r(r-\tau/2)}
+$$
+for the constant term $V_0(1+\mu)$ in the bound on $V$, and $\tau/Y\le1/(r-\tau/2)$ for the rest. Integrate, using $\log(r/(r-1/8))<0.14$ and monotonicity of $z\log(1+d/z)$ for $z,d>0$ with $z=\mu V_0\le1.0001\mu_*$ and $d=r B_*^2/4$. Here $V_0(1+\mu)\le c$.
+
+At each mesh point $t\ge1/4$ in mass time, until the switch below, increase $E$ by
+$$
+h\mu_*[c+B_*(t+h)]/(A^2 x_l)
+$$
+for use on that step. Here $x_l>0$ is H5's lower bound on $Y$ over the step. Switch instead when $t-B_+-E\ge3/2$ at the left endpoint, where $B_+$ bounds $B$ there. Then $p\le-a/2$ if still on the inner arc. For this and all remaining steps use the fixed value $E+2\mu_*(c+B_*P)/A^2$ in the upper updates. This bounds the **average** of $e$ from the switch to any later mass point up to the inner endpoint or $P$. Indeed with switch and later physical times $t_s,t_f$,
+$$
+\int_{\tau_s}^{\tau_f}(e-e(\tau_s))\,d\tau
+=\frac{\mu}{a}\int_{t_s}^{t_f} V(t)(\tau_f-\tau(t))\,dt
+\le \frac{2\mu(c+B_*P)}{a^2}(\tau_f-\tau_s)
+$$
+since $\tau_f-\tau(t)\le2x(t)/a^2$ by exponential decay. This suffices by summing the updates for $Y$ from the switch. On each step $Y\le Y_++h$ by $Y'\le1$, so the upper comparison for $B$ still follows inductively.
+
+All filter updates, notation for mesh cells and roundings are as in H5. The upper $Y$ becomes negative by $P$, yielding upper mass time $t_*$ for the inner arc. The largest previous $Y_++h$ gives $X\le X_*$ after multiplication by $B_*^2$. On the outer arc use H1's end pieces with cutoff $0.7$ in place of $0.9$. On the middle piece $x\le107\mu e^{-20}<10^{-6}k$ by $V_1\le c+B_*P$, the endpoint bounds and $0.51a^2/[2\mu(1.001+2a)]>20$. Thus
+$$
+I\le I_*:=\frac{B_*}{0.999999}\left[t_*+\mu_*\frac{(1+B_*)c+c+2B_*}{0.7A^2}\right].
+$$
+
+Across 316 closed intervals and 445,626 steps the integer replay checks $D_*>0$, $d=1/(1-\mu_*)-D_*/I_*>0$ and $z=1/d-1-\mu_*>0$, using upper bounds on logs as in H5. Hence $\lambda\ge1/d$ by N2 and $z\le\Delta<U\le B_*$. Whenever $z\le B_*$ the code verifies
+$$
+X_*<\min\{f(z),f(B_*)\},\qquad f(w)=w(1+w)(1+z-w)+w^2/2.
+$$
+But $X\ge f(U)$ by (N1) and $f$ has no interior minimum on the positive axis, a contradiction.
+
+### N4. Small peaks and a change of clock
+
+It remains to consider $a\le0.1$. Part B allows us to assume $\Delta>10^{-4}$. We first show
+$$
+a>0.005,\quad X<0.064a,\quad b<1.129a,\quad \Delta<0.0072. \tag{N2}
+$$
+Integrate $\dot x\le(1+a)p(\mu V-\dot p)$ up to the crest, using $x_0\ge\mu(\lambda-a)$, $x_0\le(1+a)\mu(\lambda-a)$ and $\int p=\log(X/x_0)$ on this segment, to get
+$$
+X/(1+a)\le a^2/2+\mu\lambda[1+\log(X/(\mu(\lambda-a)))].
+$$
+If $a\le0.005$, then $X\ge0.995(\mu+10^{-4})$ by (N1). Substitute this lower bound for $X$ after replacing $\lambda$ outside the log by $1.006$ and $\lambda-a$ inside by $0.995$. The left minus right increases in $X$ here. With $t=10^4\mu\le1$, use $\log(1+1/t)\le0.2+1/(2t)$ by concavity. This forces
+$$
+0.995(1+t)\le1.005[0.125+1.006(0.5+1.2t)],
+$$
+false at both endpoints. For $a\ge0.005$, if $X\ge0.064a$, we can similarly substitute $0.064a$ and replace $\mu,\lambda,\lambda-a$ by $\mu_*,1.101,0.9$, increasing the right side. The left minus right is positive at $0.005,0.1$, increases up to $0.02$ and is concave thereafter.
+
+For $F(x)=x-k-k\log(x/k)$ we have $F(x_0)\le\mu a^2/[2(1-a)]$ since $|x_0-k|\le\mu a$ by $\mu(\lambda-a)\le x_0\le(1+a)\mu(\lambda-a)$ and $\lambda-1-a<\mu$. Differentiate $p^2/2+F(x)$ to get $p(\dot y-\mu p)$. Integrating by parts on the inner arc with $y=\mu V-\dot p$ gives
+$$
+(1+\mu)(b^2-a^2)/2\le F(x_0)+\int_{\rm inner}\dot p^2
+\le F(x_0)+X(a+b).
+$$
+Since $a+b\ge2a$, we obtain $b-a\le2X+\mu a/(2(1-a))$, proving the bound on $b$. Use $U\le X/(\lambda-a)$ for the last bound in (N2).
+
+Take $W>0$ from G1. It is the first component used in C6 up to a constant, since both are the first signed minor in log concentration and its time derivative after constant changes of scale. In C1 time $\dot W/W=R-\mu$ with $R$ as in F4. For any subinterval of length at most $T$, integration of $\dot R\le y-(1-\mu)R$ gives
+$$
+(1-\mu)\int \dot W/W\le a+b+\frac{X}{1-\mu}
++\mu T(\Delta+2\mu+b/2).
+$$
+Indeed $\int_0^T(-p)_+\le Tab/(a+b)\le Tb/2$ by zero mean. By B2,
+$$
+\mu T\le(1+\mu)(12\sqrt\mu+8(b+0.0064))<1.076,
+$$
+since in B2 notation $\omega H\le b+\max|\dot p|\le b+0.0064$ by (N2) and $\dot p=\mu V-y$. Thus the increase of $\log W$ is below $0.29$. Because $W(t+T)=\rho W(t)\ge W(t)$ this gives $\max W/\min W<1.35$ on any period, even if the maximum occurs first.
+
+### N5. A fourth moment bound for the original velocity
+
+Now use B's notation and primes, in particular $s=\sqrt\mu\,t$, $q=p/\sqrt\mu$ and $q^\prime=\dot p/\mu$ with $t,p$ on the right in C1 units. Set $A=\langle q^2\rangle$, $C=\langle q^4\rangle$. In the clock $d\sigma=W\,ds$, where $s$ is B's scaled time, $|q|$ is strictly concave on each sign interval. Indeed G1 gives $v''-(W'/W)v'=-Uv$ in G1 time with $U>0$, and constant changes of units preserve this sign. Thus $z=|q|/\max_i|q|$ on sign interval $i$ has nondecreasing density under uniform $\sigma$, as in B4.
+
+Take $h=0.87$, $w=0.295$. Under ordinary time, on each sign interval,
+$$
+\langle z^2-w\rangle_i\ge0,\qquad \langle(1-z^2)(5z^2-h)\rangle_i\ge0 .
+$$
+Indeed multiply each integrand by $1.35$ on its negative set. The modified uniform integrals on $[0,1]$ are still positive because
+$$
+1/3-w>0.35\cdot 2w^{3/2}/3,\qquad
+1-h>0.35h\sqrt{h/5}(1-h/25).
+$$
+The second comparison uses $\int_0^1(1-z^2)(5z^2-h)\,dz=2(1-h)/3$. Both signs persist with nondecreasing density by the single sign change. To return to ordinary time, weight by $(\max W)/W$. Its values lie in $[1,1.35]$ by N4, so the modified integrand is a pointwise lower bound.
+
+Write $P=a^2/\mu$ for the smaller squared peak, $t=(b/a)^2\le t_*=1.129^2$ and $B=(t_*-1)(5t_*-h)/(t_*-w)$. On either interval put $r=1$ or $t$ so $rP$ is the local squared peak, $y=\langle q^2\rangle_i/P\in[wr,r]$. Then
+$$
+5\langle q^4\rangle_i/P^2\le(5+h)ry-hr^2
+\le(5+h)y-h+B(y-w).
+$$
+The second inequality is affine in $y$. For $r=t$ it holds at $y=w$ since $(5+h)w<2h$, and at $y=t$ since $(t-1)(5t-h)/(t-w)$ increases for $t\ge1$. Average and maximize the resulting linear bound divided by $5(A/P)^2$ to get
+$$
+A\ge wP,\qquad C/A^2\le(5+h+B)^2/[20(h+Bw)]<2.08. \tag{N3}
+$$
+
+### N6. Bounding the errors in the amplitude identity
+
+Keep B's $D=q''+q$, $V=\langle q^2q'D\rangle$, $W=\langle(q')^2q\rangle$ from B5 (now $W$ is a scalar). Use
+$$
+u=0.113,\quad Y=0.0064,\quad d=0.0072,\quad m_*=1+d.
+$$
+Thus $\omega\|q\|_\infty\le1.129a\le u$, $\omega^2\|q'\|_\infty\le Y$, $\delta<d$, $\omega^2\le\mu_*$. In B1's (1), $pM=X/(1+\mu)^3$, $B=2X/(1+\mu)^2$ in terms of C1's $X$, giving $L<0.73$ by $J^2\le Y$ and $K\ge2-2\mu_*$.
+
+Define
+$$
+j=\langle q^2(q')^2\rangle/C,\quad f=j/(1-u),\quad n=j/(1-u)^2,\quad
+Z=\langle q(q')^2D+2q'q''D\rangle.
+$$
+Testing $D=qq'+\omega(qD-D')-\delta q$ against $D$ as in B5 gives $\|D\|^2\le n C$ and $\|qq'\|\|D\|\le f C$. The bounds below are affine or maxima of affine functions of $j$.
+$$
+\begin{aligned}
+\omega^2|Z|/C&\le z=(Y+2\mu_*)f+2Yn,\\
+\omega|\langle q^4D\rangle|/C&\le e=ud+u^2(1+5j+4f),\\
+\omega |V|/C&\le v=\max\{1.129\cdot0.04 f,\ 1.129 m_*\mu_*/(0.04w)+z\}.
+\end{aligned}
+$$
+For $Z$ use $q''=D-q$. For the second bound test against $q^4$ and use $\langle q^5 D\rangle=\langle q^6-5q^4(q')^2\rangle$. For the third, Cauchy–Schwarz gives $\omega |V|/C\le1.129a f$. If $a\ge0.04$ instead use $V=-mW+\omega Z$ by B5, $\omega|W|\le1.129a A$ and $C\ge A^2\ge wPA$.
+
+Testing against $q^3$ gives $3j=m-\omega(\langle q^4 D\rangle+3V)/C\le m_*+e+3v$. At $j=0.38$ the right side is strictly below $3j$ and this persists for larger $j$ since each affine intercept is positive. Thus $j<0.38$. Finally testing against $qD$ gives
+$$
+\langle qD^2\rangle=V-\delta\langle q^2D\rangle+
+\omega\langle(q^2+q'/2)D^2\rangle.
+$$
+Here $\langle q^2 D\rangle>0$ by B5. In B5's amplitude identity use $3V+2W=(3-2/m)V+2\omega Z/m$ and $\langle qq''D\rangle\le\langle qD^2\rangle$. Since $\varepsilon/A=1/L^2$, division by $A^2$ and (N3) yield
+$$
+\frac{1-u}{0.73^2}
+\le 2.08\left[\frac23+\frac e3+(3-2/m_*)v+2z+2\big(v+(u^2+Y/2)n\big)\right].
+$$
+This fails even at $j=0.38$, as checked with the preceding rational bounds in **check_weighted_peak**. The contradiction finishes the proof.
 
 ## Standalone replays of D, E and J
 

@@ -1,6 +1,6 @@
 """Wilhelm–Heinrich, partial uniqueness only. See README.md for the domains.
 
-Rational checks in A-D, F, H, I and the harmonic extension.
+Rational checks in A-D, F, H, I, N and the harmonic extension.
 Binary64 enclosures with explicit allowances in E and the section extension.
 The analytic reduction, including Smith's theorem, needs human review.
 """
@@ -1562,6 +1562,146 @@ def check_sections_extension():
         require(i < j and section(i, j, 46, 72) > 0)
 
 
+def check_mass_loss():
+    Q = 10**15
+    mu, c = F(1, 10000), F(1001, 1000)
+    cQ2 = 1001*Q**2//1000
+
+    def ceil(v):
+        return -((-Q*v)//1)
+
+    def log_hi(v):
+        def test(t):
+            x = Q
+            for j in range(48, 0, -1):
+                x = Q+t*x//(Q*j)
+            return x >= Q*v
+        l, u = 0, 20*Q
+        require(test(u))
+        while u-l > 1:
+            m = (l+u)//2
+            if test(m):
+                u = m
+            else:
+                l = m
+        return F(u, Q)
+
+    def verify(i, j, g):
+        a, b, h = F(i, Q), F(j, Q), Q >> g
+        require(i < j and h%2 == 0 and (h << g) == Q)
+        cap = 4 if b <= 1 else 15
+        beta = ceil(h*a/Q)
+        require(0 < beta < Q)
+        y = ceil(mu*c/a)
+        x = ceil(mu*c*(1+b)/a**2)
+        e = ceil(mu/a**2*(F('1.01')*log_hi(1+2500*b*b) + (F('1.01')+2*b)*F('.14')))
+        switched = False
+        L = C = Z = Q
+        X = B = t = low = peak = 0
+        Y, D = x, y
+        while t < cap*Q:
+            peak = max(peak, Y+h)
+            xl = X+h*min(0, Q-t-h-y)//Q
+            if not switched and 4*t >= Q:
+                if 2*(t-D-e) >= 3*Q:
+                    switched = True
+                    e += ceil(2*mu*(c+b*cap)/a**2)
+                else:
+                    require(low == 0 and xl > 0)
+                    e += -(-h*(cQ2+j*(t+h))*Q//(10000*i*i*xl))
+            if low == 0:
+                if t >= Q and xl <= x:
+                    low = t
+                else:
+                    s = i*max(0, xl)//Q
+                    rn, rd = max(0, 2*s-h), 2*s+h
+                    bn = s+((B-s)*rn//rd if B>=s else (B-s)*s//(s+h))
+                    X += h*(Q-t-h//2-y+min(B, bn))//Q
+                    B = bn
+                    top = -(-Q*Z//(Q-beta))
+                    cn = top-(top-C)*rn//rd
+                    ln = cn-(cn-L)*rn//rd
+                    Z -= -beta*ln//Q
+                    C, L = min(Z, cn), min(Z, ln)
+            v = -(-j*(Y+h)//Q)
+            dn = v-((v-D)*v//(v+h) if D>=v else (v-D)*max(0,2*v-h)//(2*v+h))
+            Y -= -h*(Q-t-h//2+e+max(D,dn))//Q
+            D = dn
+            t += h
+            if Y < 0:
+                break
+        require(Y < 0 and switched and 0 < low < t)
+        loss = a*low/Q-log_hi(F(Z,Q))
+        outer = mu*((1+b)*c+c+2*b)/(F('.7')*a**2)
+        mass = b*(F(t,Q)+outer)/F('.999999')
+        den = 1/(1-mu)-loss/mass
+        require(loss > 0 and den > 0)
+        z = 1/den-1-mu
+        require(z > 0)
+        if z <= b:
+            require(min(z*(1+z)+z*z/2, b*(1+b)*(1+z-b)+b*b/2) > b*b*peak/Q)
+        return t//h
+
+    start, boxes, steps = Q//10, 0, 0
+    for end, n, g in [(11,14,11),(13,14,10),(16,14,9),(25,24,8),(50,30,8),
+                       (100,30,8),(150,25,8),(200,25,8),(250,25,8),(300,26,8),
+                       (400,40,8),(550,31,8),(700,18,8)]:
+        begin = start
+        for k in range(1, n+1):
+            stop = begin+(end*(Q//100)-begin)*k//n
+            steps += verify(start, stop, g)
+            boxes += 1
+            start = stop
+    require(start == 7*Q and boxes == 316 and steps == 445626)
+
+
+def check_weighted_peak():
+    # Rational constants in N, including the two sign intervals and the B5 estimate.
+    mu, top = F(1, 10000), F('.1')
+    a0, Z, r = F('.005'), F('.064'), F('1.129')
+    X, u, d, L = top*Z, F('.113'), F('.0072'), F('.73')
+
+    def exp_down(t):
+        v = F(1)
+        for j in range(40, 0, -1):
+            v = 1+t*v/j
+        return v
+
+    require(exp_down(F('.7')) > 2)
+    for t in (0, 1):
+        require(F('.995')*(1+t) > (1+a0)*(F('.125')+F('1.006')*(F('.5')+F('1.2')*t)))
+    l = F('1.101')
+    for a, h in ((a0, F('1.3')), (top, F('4.3'))):
+        require(exp_down(h)*9*mu/10 > Z*a)
+        require(Z*a/(1+a) > a*a/2+l*mu*(1+h))
+    require(Z/F('1.02')**2 > F('.02')+l*mu/a0 and l*mu < F('.02')**2)
+    require(1+2*Z+mu/(2*(1-top)) < r and r*top < u and X/(1-top) < d)
+    require((1+mu)*(F('.12')+8*(u+X)) < F('1.076'))
+    m = 1+d
+    width = (top+u+X/(1-mu)+F('1.076')*(d+2*mu+u/2))/(1-mu)
+    require(width < F('.29') and (1+width+width**2/(2*(1-width/3))) < F('1.35'))
+    require((L*L-2*X)**2*(2-2*mu) > (1+4*mu+2*X)*L*L and L*L > 2*X)
+
+    h, w, M = F('.87'), F('.295'), F('1.35')
+    require(F(1,3)-w > (M-1)*F(2,3)*w*F('.544') and F('.544')**2 > w)
+    require(1-h > (M-1)*h*F('.418')*(1-h/25) and F('.418')**2 > h/5)
+    t = r*r
+    b = (t-1)*(5*t-h)/(t-w)
+    require((5+h+b)**2 < 20*F('2.08')*(h+b*w))
+    k = F('.38')
+    f, n = k/(1-u), k/(1-u)**2
+    z = (X+2*mu)*f+2*X*n
+    e = u*d+u*u*(1+5*k+4*f)
+    v = max(r*F('.04')*f, m*r*mu/(F('.04')*w)+z)
+    require(z < F('.0091') and e < F('.060') and v < F('.020'))
+    require(3*k > m+e+3*v)
+    rhs = F(2,3)+e/3+(3-2/m)*v+2*z+2*(v+(u*u+X/2)*n)
+    require((1-u)/L**2 > F('2.08')*rhs)
+    # A closed box in the newly covered rate region.
+    l, u, v, w = F(1,25000), F(1,20000), F(1,2), F(3,5)
+    require(0 < l < u < v < w and u+w < 1 and u/v == mu)
+
+
 if __name__ == "__main__":
     check_identity()
     check_strip()
@@ -1576,4 +1716,6 @@ if __name__ == "__main__":
     check_small_peak()
     check_harmonic_extension()
     check_sections_extension()
+    check_mass_loss()
+    check_weighted_peak()
     print(json.dumps({"interval": ["1", "1"]}))
