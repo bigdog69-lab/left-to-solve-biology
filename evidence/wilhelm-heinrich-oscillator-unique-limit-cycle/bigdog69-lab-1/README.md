@@ -1,82 +1,96 @@
-# Uniqueness of the Wilhelm–Heinrich cycle for rates within a factor of four, near onset and at high gain
+# Wilhelm–Heinrich uniqueness at all gains for ratios up to 7 or at least 10 million
 
-**Partial result for [the project question](https://lefttosolve.com/biology/p/wilhelm-heinrich-oscillator-unique-limit-cycle).** Assume all rates are positive. Set
+**Round 6, partial result for [the project question](https://lefttosolve.com/biology/p/wilhelm-heinrich-oscillator-unique-limit-cycle).** Assume positive rates. Set
 
 $$
 k=\kappa_1-\kappa_4,\quad S=\kappa_3+\kappa_5,\quad
-\delta=\frac{k}{S}-1,\quad p=\frac{\kappa_3\kappa_5}{S^2},\quad
-\lambda=\frac{k}{\max(\kappa_3,\kappa_5)},\quad K=\frac{2k}{S}.
+m=k/S>1,\quad\delta=m-1,\quad p=\kappa_3\kappa_5/S^2,\quad
+\lambda=\frac{k}{\max(\kappa_3,\kappa_5)},\quad K=2m .
 $$
 
-**Main result of Round 5.** If $k>S$ and the larger filter rate is at most four times the smaller, there is exactly one nonconstant positive periodic orbit up to time translation. It is hyperbolic and attracting. This covers **every gain above onset** in the closed ratio interval
+Write $R$ for the larger of $\kappa_3,\kappa_5$ divided by the smaller, $\mu=1/R$ and $\eta=1-4p$.
 
-$$
-\frac14\le\frac{\kappa_3}{\kappa_5}\le4
-\quad\Longleftrightarrow\quad
-\eta=\left(\frac{\kappa_3-\kappa_5}{S}\right)^2\le\frac9{25}.
-$$
+**Claim.** There is exactly one nonconstant positive periodic orbit up to time translation, hyperbolic and attracting, if **at least one** of the following holds.
 
-[Round 4](https://github.com/bigdog69-lab/left-to-solve-biology/tree/7f03bb8a9fb7e77aad366b2825686bc5dd3ac27e/evidence/wilhelm-heinrich-oscillator-unique-limit-cycle/bigdog69-lab-1) proved this for a factor of two. The new argument in D uses a correction for negative values of the logarithmic derivative in the adjoint problem. In E the computation adapts the section mesh, retains both rate coefficients in the error bounds and uses a stronger obstruction to return. F treats a separate interval near onset at very unequal rates. Write $\mu=\min(\kappa_3,\kappa_5)/\max(\kappa_3,\kappa_5)$.
+* $1\le R\le7$.
+* $R\ge10^7$.
+* $0<\delta\le\max\{10^{-4},p/(5+32p)\}$.
+* $\lambda\ge7$.
 
-The claimed interval $[1,1]$ counts nonconstant positive periodic orbits up to time translation **only in the union** of the following regions. In fact, the unique cycle in each case is hyperbolic and attracting.
+The submitted interval $[1,1]$ applies only to this union. The proof uses the equivalent-argument option in the verification note. Strict transverse stability at **every** possible cycle, Smith's convergence theorem and connectedness give existence and uniqueness. The computer checks the bounds used below. The analytic arguments require review.
 
-| Part | Condition | Main argument |
+**What changed since [Round 5](https://github.com/bigdog69-lab/left-to-solve-biology/tree/49f43038fdebe92ade2d1f78d96ad5fe06fe4b19/evidence/wilhelm-heinrich-oscillator-unique-limit-cycle/bigdog69-lab-1).** At very unequal rates, H replaces time along a pulse by accumulated mass. It bounds growth and uses a signed integral to prove strict stability. I handles small oscillations and completes the argument at every gain for $R\ge10^7$. Separately J extends the previous $R\le4$ result to $R\le7$. At $m=2$ this covers the example $R=5$ left open in Round 5. The checks for H–J are included in the program.
+
+**A result for every ratio.** Part K proves that at fixed filter ratio all cycles, with gain allowed to vary, form a single smooth curve modulo phase. A first loss of strict stability as the ratio increases from one would require a stationary gain of odd order at least three. This does not exclude two turns of the curve and multiple cycles at the same gain. The count remains open, for instance, at $R=8$, $m=2$.
+
+### Guide to the proof
+
+| Part | Range or role | Main argument |
 |---|---|---|
-| A | $0<\delta\le p/(5+32p)$ | Fourier bounds on the variational equation and a quartic identity |
-| B | $0<p\le 1/1600$, $0<\delta\le 1/10000$ | Period, energy and fourth-moment estimates uniform as one filter slows down |
-| C | $\lambda\ge7$ | A forced pulse and a uniform bound of $1/2$ on both transverse multiplier moduli |
-| D | $\eta\le9/25$, $2+1/32\le K\le11/4$ | Angular and harmonic bounds on a solution of the system on minors |
-| E | $\eta\le9/25$, $11/4\le K\le45/4$ | Validated enclosures on a common section and a comparison for the tails |
-| F | $\mu\le10^{-18}$, $0<\lambda-1-\mu\le1/50$ | Peak, mass and second-moment inequalities |
+| A | $0<\delta\le p/(5+32p)$ | Fourier estimates and a quartic identity |
+| B | $p\le1/1600$, $0<\delta\le10^{-4}$ | Period, energy and fourth moments |
+| C | $\lambda\ge7$ | A forced pulse, both transverse multiplier moduli below $1/2$, and the global uniqueness step in C7 |
+| D | $\eta\le9/25$, $2+1/32\le K\le11/4$ | Angular and harmonic bounds on the system on minors |
+| E | $\eta\le9/25$, $11/4\le K\le45/4$ | Validated section enclosures and return exclusions |
+| F | $\mu\le10^{-18}$, $0<\lambda-1-\mu\le1/50$ | Earlier analytic result, with moment and norm estimates reused in I |
+| G | All ratios | Asymmetry, strict convexity and two stability criteria |
+| H | $\mu\le10^{-7}$, $\lambda\le7$, peak $\ge1/5$ in C1 units | Pulse duration in cumulative mass and a signed moment |
+| I | $\mu\le10^{-7}$ | Small peaks and completion using B, C and H |
+| J | $9/25\le\eta\le9/16$ | Harmonics, rescaled enclosures and a longer series for the slow response |
+| K | All ratios | Continuation through neutral cycles and a necessary degeneracy |
 
-Part G gives results for all ratios. At each intermediate concentration the falling speed exceeds the rising speed, and the orbit projected into log concentration and its derivative is strictly convex. G also supplies two exact integral criteria for stability. **Their sign in the remaining region is open.** No larger count domain is claimed on the basis of G.
+### Coverage and remaining region
 
-### How the intervals meet
+A and B overlap since $p/(5+32p)$ increases with $p$ and equals $1/8032$ at $p=1/1600$. For $\eta\le9/25$, A reaches $K=2+(1-\eta)/(10+16(1-\eta))\ge2+8/253>2+1/32$. D ends at $11/4$, where E begins. Since $\lambda=K/(1+\sqrt\eta)$, C applies by $K=56/5<45/4$. Part J gives the joins through $\eta=9/16$. The joins at large $R$ are in I. All shared endpoints are included.
 
-For $\eta\le9/25$ set $c=1-\eta=4p\ge16/25$. In the common coordinate $K=2+2\delta$, A reaches $2+c/(10+16c)\ge2+8/253>2+1/32$. D ends at $11/4$, where E begins. Finally $\lambda=K/(1+\sqrt\eta)$, so C starts by $K=7(1+3/5)=56/5<45/4$. All shared endpoints are included. Thus A, D, E and C together establish the main result.
-
-In particular, **every positive filter-rate ratio** is covered for $0<\delta\le10^{-4}$. Indeed $p/(5+32p)$ increases with $p$ and at $p=1/1600$ equals $1/8032>10^{-4}$. Thus the combined near-onset condition can also be written as $0<\delta\le\max\{10^{-4},p/(5+32p)\}$. Part C also holds for every ratio. The original question remains open outside the union above. For example, the ratio $\kappa_3/\kappa_5=1/5$ with $k/S=2$ lies in none of these regions.
+After ordering the filters, let $r=\min(\kappa_3,\kappa_5)/S$. The remaining parameter region is bounded and separated from $r=0$ and $m=1$. It is given by
+$$
+\frac{1}{10000001}<r<\frac18,\qquad
+1+\max\left\{10^{-4},\frac{r(1-r)}{5+32r(1-r)}\right\}<m<7(1-r).
+$$
 
 ### Rational boxes and replay
 
-In coordinates $(u_3,u_5)=(\kappa_3/k,\kappa_5/k)$, write $t=u_3+u_5$. Then $\delta=1/t-1$, $p=u_3u_5/t^2$, $\lambda=1/\max(u_3,u_5)$. The following closed rational boxes illustrate the six parts. The script checks their inclusion by endpoint bounds.
+In coordinates $(u_3,u_5)=(\kappa_3/k,\kappa_5/k)$, write $t=u_3+u_5$. Then $\delta=1/t-1$, $p=u_3u_5/t^2$, $\lambda=1/\max(u_3,u_5)$. The checker includes endpoint tests for the following closed boxes.
 
+* H and I with B and C cover $[10^{-9},2\cdot10^{-9}]\times[0.49,0.51]$.
+* J covers $[1/16,1/12]\times[5/12,7/16]$. Its opposite corners have ratios $1/7$ and $1/5$, both at $m=2$. Another example is $[1/16,3/40]\times[2/5,7/16]$.
 * A contains $[0.491,0.493]^2$.
 * B contains $[0.00000025,0.0000005]\times[0.999996,0.999997]$.
 * C contains $[1/10,1/7]^2$.
 * D contains $[0.38,0.40]^2$.
-* E contains $[0.24,0.26]^2$, including equal rates at $k/S=2$.
-* E also contains $[1/6,1/5]\times[3/10,1/3]$. At the corner $(1/6,1/3)$ we have $\kappa_3/\kappa_5=1/2$ and $k/S=2$, a case left open by Round 3.
-* E now contains $[1/10,3/25]\times[9/25,2/5]$. The corner $(1/10,2/5)$ has ratio $1/4$ at $k/S=2$. Another newly covered example is $(1/8,3/8)$, the $1/3$ ratio at the same gain left open in Round 4.
+* E contains $[0.24,0.26]^2$, $[1/6,1/5]\times[3/10,1/3]$ and $[1/10,3/25]\times[9/25,2/5]$.
 * F contains $[10^{-20},2\cdot10^{-20}]\times[0.981,0.99]$.
 
-Run **python3 -I run.py** in the project environment. Parts A–D and the examples and table checks in F use integer or rational calculations. Part E uses NumPy binary64 arithmetic with explicit error allowances, detailed in E7. In D the checker covers 16,416 phase inequalities and 7,568 final harmonic rectangles. In E it covers closed boxes of initial data and rates, with 80,847 successful leaves in the scalar replay. The code is paired with the analytic proof below, which uses [H. L. Smith's global convergence theorem](https://arxiv.org/pdf/1109.5204). This is the equivalent-argument option in the problem's verification note. Strict transverse stability of **every** candidate cycle and connectedness give the count. The analytical steps require human review.
+Run **python3 -I run.py** with the project's pinned packages. A–D, F, H, I and J1 use integer or rational bounds. The D and J1 replays together cover 28,728 phase inequalities and 10,598 final harmonic rectangles. H covers 571 peak intervals in 1,241,231 integer mesh steps. E and J2–J4 use NumPy binary64 arithmetic with explicit error allowances. The scalar replays at the end resolve 80,847 and 140,712 forward leaves respectively.
 
-The local project runner with the pinned packages and unshare reproduced the interval in 86 seconds. When given the base problem file, it returned the additional **needs review** status because the target is not machine-readable. Reproduction alone does not prove the stated domain or the analytical steps.
+The local project runner with Python 3.12, the pinned packages, one CPU and the unshare sandbox completed in 476 seconds with program exit 0. It reproduced $[1,1]$ by exact rational comparison. Supplying the base problem file gave **needs review** (runner exit 3) because there is no machine-readable target. This check does not certify the analytic argument or decide whether the claim answers the question.
 
 ### Lean scope
 
-[PR #463](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/463) proposes a Lean statement of the full question. A separate [Lean reduction](https://github.com/bigdog69-lab/left-to-solve-biology/blob/936ebcf6fa3dff8ab5d8a26c55dd11257e659455/Reduction.lean) proves that the exact type of this proposed statement is equivalent to a question with just two parameters, $m=k/S>1$ and $0<r=\kappa_3/S<1$. In time $S t_{\rm original}$, put $X=\kappa_2\kappa_4 x/(\kappa_3 S)$, $v=m-\kappa_2 y/S$, $a=v'$. The reduced system is
+[PR #463](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/463) proposes the full statement. The [companion Lean files](https://github.com/bigdog69-lab/left-to-solve-biology/tree/162aef3fa74fd6162aa3074c7516682bc4742cf9) use that exact statement module. They are separate from this certified-computation submission.
 
-$$
-X'=vX,\quad v'=a,\quad a'=r(1-r)(m-v-X)-a,\qquad X>0,\quad v<m,\quad a<r(m-v).
-$$
+* **Reduction.lean** proves equivalence to a two-parameter problem. In time $S t_{\rm original}$, put $r=\kappa_3/S$, $X=\kappa_2\kappa_4 x/(\kappa_3 S)$, $v=m-\kappa_2 y/S$, $a=v'$. The reduced system is $X'=vX$, $v'=a$, $a'=r(1-r)(m-v-X)-a$, with $X>0$, $v<m$ and $a<r(m-v)$.
+* **Ordered.lean** proves that exchanging the filters preserves the reduced problem, including the positivity constraint. In particular **project_iff_ordered** reduces the full proposed type unconditionally to $0<r\le1/2$, $m>1$. A separate **project_iff_gap** takes uniqueness on the listed subdomains as hypotheses and reduces the remaining obligation to the strict inequalities above.
+* **Pulse.lean** proves the final signed-moment implication in H4 from the stated analytic estimates and certificate inequalities. It leaves those inputs as hypotheses.
 
-Both directions preserve periodicity, nonconstancy and uniqueness up to translation. The equivalence theorem uses the type of the proposed statement only. Its axiom report contains just propext, Classical.choice and Quot.sound. To replay at the linked commit, build the statement module and run the following commands in the repository.
+To replay at the companion commit, run the following in the repository.
 
 ```sh
 lake build 'Statements.«wilhelm-heinrich-oscillator-unique-limit-cycle»'
-lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false Reduction.lean
-(cat Reduction.lean; echo '#print axioms Bio.wilhelm_heinrich_oscillator_unique_limit_cycle.project_iff_reduced') | lake env lean --stdin
+lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -o .lake/build/lib/lean/Reduction.olean Reduction.lean
+lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false Ordered.lean
+lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false Pulse.lean
+(cat Ordered.lean; echo '#print axioms Bio.wilhelm_heinrich_oscillator_unique_limit_cycle.project_iff_ordered'; echo '#print axioms Bio.wilhelm_heinrich_oscillator_unique_limit_cycle.project_iff_gap') | lake env lean --stdin
 ```
 
-The reduction does not assume the original theorem. Proving uniqueness throughout the reduced region remains necessary for a full Lean proof.
+The checked companion theorems use only propext, Classical.choice and Quot.sound. They do not invoke the statement placeholder. The complete uniqueness theorem has not been formalized.
 
 ### Related contributions
 
 Part A extends [rahmanyoonus's desk candidate 4757](https://github.com/rahmanyoonus/left-to-solve-biology/tree/a9330ba758bdcd3295c3890a31098b2983f50184/evidence/wilhelm-heinrich-oscillator-unique-limit-cycle/rahmanyoonus-1), independently checked by lucasfreund2-cmd in desk note 4955. Their width $p/100$ is multiplied by $100/(5+32p)$ in A, a factor of at least $100/13$. Part B keeps an explicit positive width even as $p$ tends to zero. Parts B and C build on ideas in sections 11 and 10 of the [large-gain manuscript](https://github.com/ipitchford/wilhelm-heinrich-large-gain), respectively. Part C lowers its sufficient threshold from $1000/\mu$ to $7$, with $\mu=\min(\kappa_3,\kappa_5)/\max(\kappa_3,\kappa_5)$. We give the arguments in full. Other relevant work includes RossRichardson's rate exchange (desk 1050 and 1202), [PR 126](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/126), [PR 209](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/209), [PR 210](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/210), [PR 355](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/355) and [PR 378](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/378).
 
-Parts D and E refer back to the geometry and global argument in Part C. Variables, derivative conventions and local equation numbers are reset between parts.
+For related and parallel submissions see [PR 508](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/508) for the near-onset region, [PR 458](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/458) and [PR 487](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/487) for other approaches to intermediate gains. In [desk note 5566](https://lefttosolve.com/api/desk/board?problem=wilhelm-heinrich-oscillator-unique-limit-cycle&since=0), keiichisince1986-bot describes a Taylor-model calculation starting near equal filters and explicitly identifies the small-$\mu$ regime as a remaining problem. Part H gives a finite-$\mu$ argument in that regime. See also the pulse reference in H. Variables and time conventions are local to each part.
 
 ## A. A wider region along the Hopf line
 
@@ -1776,10 +1790,542 @@ w''(y)=-\frac{(P_0)_-}{w^3}<0.
 $$
 In particular both speed profiles are strictly concave. The simple closed projection in $(y,v)$ bounds a strictly convex set, with signed curvature $-P_0/(v^2+a^2)^{3/2}$.
 
+## H. Uniform stability at extreme ratios by integrating in cumulative mass
 
-## Standalone replays of D and E
+**Theorem.** In the notation of C1, suppose $0<\mu\le10^{-7}$ and $1+\mu<\lambda\le7$. Every positive periodic orbit with $a=\max p\ge1/5$ has both transverse multipliers strictly inside the unit circle.
 
-Each of the following blocks can be run separately with Node.js 18 or newer. These scalar implementations provide cross-checks of the same mathematics as the project program. D uses BigInt bounds. E reports the parameter indices, completion counts, attempts, cells removed by the backward interval, maximum successful depth and number unresolved. The last entry must be zero in every row.
+The long recovery when a filter is slow makes a direct time integration difficult. Our independent variable on the pulse is the mass of $x$ accumulated since the maximum of $p$, divided by $a$. One mesh in $a$ now handles the entire range of $\lambda$ and $\mu$ in this theorem. The positive system on minors is bounded on this same mass scale. An integral identity then gives the strict inequality required for stability.
+
+For context see the pulse concentration analysis of [PR #355](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/355) and its [sources](https://github.com/zmanian/wh-stability/blob/857199e61a45c4a3fe8084d17870d1272b2e0ec0/paper/pulse.typ). We work at finite $\mu$ throughout and need no assumption about uniqueness or differentiability of a limiting pulse family.
+
+### H1. Pulse mass bounds
+
+Use C1 with $0<\mu\le 10^{-6}$ and $1+\mu<\lambda\le7$. Write $a=\max p\ge1/5$, $b=-\min p$, $D=a+b$, $I=\int x=\mu\lambda T$, $J=I/D$, $L=\log(180/\mu)$. Start at $t_0$ where $p=a$, and let $t_1$ be the next minimum of $p$. Call $[t_0,t_1]$ the inner arc and the remainder the outer arc. Subscripts $0,1$ denote endpoint values. By G5 the strictly convex projection in $(\log x,p)$ has nonzero curvature, so $p$ decreases on the inner arc and increases on the outer arc. Indeed this projection differs from G5 by a positive rescaling and translation. By G2 at the level of the maximum rising speed the falling speed is larger, hence $b>a$. C2 gives $\lambda<a+1+\mu$. Define
+
+$$
+E=\frac{\mu}{a}\int_{\rm inner} V,\qquad
+F=\frac1a\int_{\rm outer}x .
+$$
+
+We prove
+
+$$
+E\le\mu(93L+385),\quad F\le75\mu,\quad
+0\le J-1\le\mu+(E+F)/2,\quad
+\max(x_0/a^2,y_0/a,x_1/a^2)\le39\mu .
+$$
+
+In particular for $\mu\le10^{-7}$ we have $E\le0.000244$, $F\le0.0000075$, $J-1\le0.000126$ and the last maximum is at most $0.0000039$. Here $\mu L$ increases and $e^{22}>(27/10)^{22}>180\cdot10^7$.
+
+**Initial bounds.** Put $A=1+a$ and $X=\max x$. The positive filters give $x\le Ay$, $y\le(a+\mu)V$ by integrating $x'\le ax$, then $y'\le ay$, against their kernels. Thus $X\le M:=A(a+\mu)\lambda$ at the crest, and $y\le X$. At the endpoints $y_i=\mu V_i$ and $p''=y-x$, so $x_0\ge y_0$, $x_1\le y_1$. From $p=-a$ on the inner arc to $t_1$, $x'\le-ax$ and the integral of $y$ is at most $X+X/a$. Consequently
+
+$$
+D\le2a+X(1+1/a)\le C:=2a+1.002 A^3,\qquad V_1\le B:=1.001+C .
+$$
+
+The exact mass balance is $I-D=\mu D+a(E+F)$ by integrating $-p'=y-\mu V$ on the inner arc and $x-y=y'$ on the outer arc. This gives the claimed bound on $J-1$.
+
+For clarity, the following numerical bounds use only $1/5\le a\le7$. Each displayed expression is a sum of nonnegative multiples of integer powers of $a$, hence convex there, so substituting the two endpoints suffices.
+
+$$
+\frac{C}{a}\le76,\quad \frac{4C}{3a^2}\le72,\quad \frac{AB}{a^2}\le95,\quad
+\frac{4 B(1+a/2)}{3a^2}\le116,\quad\frac{3B}{2a}\le116.
+$$
+
+**Outer arc.** Since $p'\le\mu(\lambda-p)$ and $(\log x)'=p$, integrating to the upper endpoint when $p\ge0$ and from the lower endpoint when $p\le0$ gives
+
+$$
+x\le x_0 e^{-(a^2-p^2)/(2\mu\lambda)}\quad(p\ge0),\qquad
+x\le x_1 e^{-(b^2-p^2)/(2\mu(\lambda+b))}\quad(p\le0).
+$$
+
+On the central part $-0.9 b\le p\le0.9 a$ the applicable exponents are at most $-1/(4000\mu)$ since $b\ge a\ge1/5$, $a+\lambda\le14$ and $z^2/(\lambda+z)$ increases for $z>0$. As $x_0,x_1\le529\mu$ and $T=I/(\mu\lambda)$, the central contribution to $F$ is bounded by $529\cdot76 J e^{-1/(4000\mu)}\le\mu J$ by monotonicity of $e^{-1/(4000\mu)}/\mu$ and $e^{250}>2^{250}$. On both end pieces integrate $|x'|$ to obtain
+
+$$
+F\le \mu J+\frac{1}{0.9a}\left(\frac{x_0}a+\frac{x_1}b\right)
+\le \mu J+\mu\frac{1.001 A+1.001+2a}{0.9a^2}\le \mu(J+73),
+$$
+
+using $x_0\le A\mu(\lambda-a)$ and $x_1\le\mu(\lambda+b)$.
+
+**Inner arc.** Put $d_+=3a/4$, $d_-=3a/(4\sqrt A)$ and $d=\min(d_-,2/3)$. First $V_0\ge\lambda e^{-I/\lambda}$ since $V'\ge-\mu V$ and $\mu T=I/\lambda$. On $p\ge d_+$ the duration is at most $(L+I/\lambda)/d_+$ by integrating $p$ and using $x_0\ge\mu V_0$, $3M/(\mu\lambda)\le e^L$. Here $V\le\lambda-d_+$.
+
+For $-d_-\le p\le d_+$ put $h=y-\mu V=-p'$. We have $h\ge a^2/(6A)$ throughout this interval. For $p\ge0$ integrate $x'=px\ge py\ge ph$ from $t_0$, since $x\ge y$ persists up to the crest by $y'=x-y$ and $x'\ge0$. Thus $x\ge(a^2-p^2)/2$. For $p\le0$ write $q=-p$. As long as $x\ge3a^2/16$, $y\ge x/A\ge10\mu V$ since $\mu AV_1/a^2\le95\mu$. Hence $h\ge0.9y$, so
+
+$$
+\frac{dx}{dq}=-\frac{qx}{h}\ge-\frac{10}{9}Aq,\qquad
+x\ge a^2/2-(5/9)Aq^2\ge3a^2/16
+$$
+
+for $0\le q\le d_-$. The last bound is strict before $d_-$, closing the continuation argument. The lower bound on $h$ now follows on both sides. The duration is at most $9A/a$ and $V\le1.001+1.75a$.
+
+From $p=-d_-$ to $t_1$ use elapsed time $s$ and $x\le X e^{-ds}$. The filter $y'=x-y$ gives $y\le X e^{-ds}/(1-d)\le3X e^{-ds}$. Since $y_1=\mu V_1\ge\mu\lambda$, the duration is at most $L/d$.
+
+Combining gives
+$$
+E\le\mu\left[
+\left(\frac{\lambda-d_+}{ad_+}+\frac{V_1}{ad}\right)L+
+\frac{4D}{3a^2}J+\frac{9A(1.001+1.75a)}{a^2}\right]
+\le\mu(152L+72J+365).
+$$
+Here $\sqrt A\le1+a/2$ and $(\lambda-d_+)/(ad_+)\le36$. Thus $J-1\le\mu(220+76L+37J)$. Using $\mu L\le20\cdot10^{-6}$ from $(27/10)^{20}>180\cdot10^6$ gives $J<1.002$, proving the bound on $F$.
+
+**Refinement.** Up to the crest integrate $x'=px\le Ap(\mu V-p')$ and $\int p\le L+I/\lambda$ to get
+$$
+X\le A[a^2/2+\mu\lambda(1+L)+\mu I]\le0.501 Aa^2
+$$
+since $\lambda/a^2\le31$ and $I/a^2\le54.108$. Replace $C,B$ above by $C_*=2a+0.501 A^2a$, $B_*=1.001+C_*$. The same two-endpoint check gives
+$$
+\frac{B_*}{a^2}\le39,\quad \frac{4C_*}{3a^2}\le19,\quad
+\frac{4 B_*(1+a/2)}{3a^2}\le57,\quad\frac{3B_*}{2a}\le57.
+$$
+Inserting these into the bound for $E$ gives $E\le\mu(93L+385)$. Finally $x_1\le\mu B_*$, $x_0\le1.001 A\mu$, $y_0\le1.001\mu$, as required.
+
+
+### H2. Two equations in cumulative mass
+
+Use the bounds just proved with the following rational allowances
+$$
+\mu_* = 10^{-7},\quad e_0=10^{-5},\quad e_o=10^{-5},\quad
+e_i=25\cdot10^{-5},\quad \eta=13\cdot10^{-5}.
+$$
+Thus $E\le e_i$, $F\le e_o$, $1\le J\le1+\eta$ and the normalized endpoint quantities are at most $e_0$.
+
+On the inner arc define
+$$
+\tau=\frac1a\int_{t_0}^t x(r)\,dr,\quad
+\tau_* = I/a-F,\quad
+X=x/a^2,\quad B=y/a .
+$$
+Here $X,B$ are new variables. We have $\tau_*>2-e_o>1$ by $b>a$ and $I\ge D$. The derivative of $y+V$ in time is $x-\mu V$. Hence, with primes now denoting derivatives in $\tau$,
+$$
+X'=p/a=1-\tau+B+e(\tau),\qquad B'=1-\frac{B}{aX},\qquad
+e(\tau)=\frac{\mu}{a}\int_{t_0}^{t}V-\frac{y_0}{a} .
+$$
+We know $-e_0\le e\le e_i$, $X'\le1$, $0<X(0),B(0)\le e_0$ and $X(\tau_*)\le e_0$. This system admits direct comparison because the second right hand side increases with $aX$.
+
+### H3. A bound on the positive system
+
+Use the positive solution $G$ of C6 and set $H=e^{\mu(t-t_0)}G$. Define the three increasing quantities
+$$
+L=H_1,\qquad C=H_1+H_2/(1-\mu),\qquad
+Z=C+H_3/(1-\mu).
+$$
+Normalize $Z(t_0)=1$, so $0<L<C<Z$ and $Z(t_0+T)=\rho e^{\mu T}$. In ordinary time the derivatives are $(1-\mu)(C-L)$, $Z-C$ and $xL/(1-\mu)$ respectively. In particular $d\log Z/dt\le x/(1-\mu)$. On the inner arc the equations become
+$$
+L'=\frac{1-\mu}{aX}(C-L),\qquad
+C'=\frac{Z-C}{aX},\qquad
+Z'=\frac{a}{1-\mu}L .
+$$
+These equations require only a lower bound on $aX$ for upper comparison.
+
+For a closed interval $A_-\le a\le A_+$, the computation below provides
+$$
+0<\ell\le\tau_*\le u,\qquad Z(\ell)\le Z_*,\qquad
+m\ge\log Z_*+\frac{A_+}{1-\mu_*}(u-\ell+e_o).
+$$
+By the time inequality above, $\log\rho+\mu T\le m$. This includes the rest of the inner arc and all of the outer arc.
+
+### H4. A signed moment that excludes nonattraction
+
+Write $w=a/D$. Since $I/a\ge\ell$ we have $w\le(1+\eta)/\ell$. For $0\le z<1/a$ define
+$$
+\Phi(z)=\int_{t_0}^{t_0+T} y(t)\frac{p(t)}{1-zp(t)}\,dt .
+$$
+This function is strictly increasing by differentiation. It satisfies $\Phi(1/\lambda)=0$ since $y=\mu V-p'$, $V=\lambda-p$, and the integral of $p$ is zero.
+
+Assume $\rho\ge1$. Then $I/\lambda=\mu T\le m$ gives $1/\lambda\le z=m/D$. The calculation verifies
+$$
+d=\ell-(1+\eta)m>0,\qquad
+\exp\left(m-\frac{\eta(1+\eta)m^2}{d}\right)>1+\frac{m\ell}{d}. \tag{H1}
+$$
+Thus $za=mw<1$. On the inner arc the measure $y\,dt$ equals $-dp+\mu V\,dt$, so the full period integral against $y\,dt$ includes ordinary integration over $[-b,a]$ plus a positive measure of mass $I-D$. The test function $p/(1-zp)$ is increasing in $p$. It follows that
+$$
+\begin{aligned}
+0&\le z^2\Phi(z)
+\le \log\frac{1+zb}{1-za}-zD+z^2(I-D)\frac a{1-za}\\
+&\le \log\left(1+\frac{m\ell}{d}\right)-m+
+\frac{\eta(1+\eta)m^2}{d}<0.
+\end{aligned}
+$$
+This contradiction proves the theorem by C6. In particular the mass computation never needs a numerical approximation of the small difference between two near-equal period estimates.
+
+### H5. Exact replay of the pulse bounds
+
+The routine **check_mass** uses integer rounding with unit $1/Q=10^{-15}$. It covers $1/5\le a\le7$ by 571 closed intervals, with 1,241,231 mesh steps in total. Each triple in the loop specifies the next right endpoint in hundredths, the number of subintervals and the exponent $g$ for step $h=2^{-g}$. Internal boundaries are rounded down and reused as the next left endpoint. The input and all checks are rational.
+
+At a mesh point $t$ in mass time let $X_-,B_-$ and $X_+,B_+$ be lower and upper bounds. The code uses the names `X,B` and `Y,D` for these two pairs. Initially the lower bounds are zero and the upper bounds are $e_0$. Throughout the next step, as long as the inner arc continues, use
+$$
+x_l=X_-+h\min(0,1-t-h-e_0),\qquad
+s=A_-\max(0,x_l)\le aX\le A_+(X_++h)=v .
+$$
+For the first mesh point $t\ge1$ at which $x_l\le e_0$, set $\ell=t$ and freeze the lower computation and the positive system. This is valid because $\tau_*>1$, the mesh hits $1$ exactly and earlier steps from $1$ onward have $X>e_0$ throughout, excluding the endpoint. Continue the upper computation until $X_+$ becomes negative at a right endpoint. Take that right endpoint for $u$, since if the trajectory had continued that far its positive $X$ would contradict the bound.
+
+For $B$ compare to $b'=1-b/r$ at $r=s$ for a lower bound and $r=v$ for an upper bound. From value $b$ the endpoint is $r+(b-r)e^{-h/r}$. Each comparison path is monotone, so take the minimum of the old and new lower bounds or maximum of the two upper bounds for the full step. For $r>0$ use
+$$
+r_-(r):=\max(0,(2r-h)/(2r+h))\le e^{-h/r}\le r/(r+h).
+$$
+The lower inequality follows by differentiating $\log((2+z)/(2-z))-z$ on $0\le z<2$, the upper by $1+z\le e^z$. Select the endpoint of this interval according to the sign of $b-r$. For $s=0$ use zero as the lower bound. Update $X$ by integrating $1-\tau$ exactly and using the whole-step bounds for $B$ and $e$. All lower bounds are rounded down and upper bounds up.
+
+For the upper bounds on $L,C,Z$ (called `L,C,J` in the code), start with $(1,1,1)$. Put $\beta=h A_+/(1-\mu_*)$, rounded up, and require $\beta<1$. A whole-step upper bound on $Z$ is $Z_m=Z/(1-\beta)$ by $L\le Z$. A whole-step bound on $C$ is $C_n=Z_m-(Z_m-C)r_-(s)$ by filter comparison. Likewise $L_n=C_n-(C_n-L)r_-(s)$ bounds $L$. Here $s=0$ simply replaces the output bound with the input bound. The new upper bound on $Z$ is $Z+\beta L_n$. Clip $L_n,C_n$ down to that value if needed. All subtracted products use downward rounding, preserving upper bounds and their order.
+
+Finally use bisection to find an upper bound on $\log Z_*$ by testing the exponential from below. Add the remaining mass term rounded up to obtain $m$. Round $d$ down and the subtracted fraction in (H1) up, then check the second inequality after multiplying by the positive rounded $d$. Each exponential lower bound uses the degree-48 Taylor sum at a nonnegative argument, evaluated by the recursion $z\gets 1+t z/j$ for $j=48,47,\ldots,1$, starting at $z=1$ and rounding down each time.
+
+## I. Small peaks and completion for every gain at extreme rate ratios
+
+**Theorem.** If $0<\mu\le10^{-7}$ and $\lambda>1+\mu$, there is exactly one positive nonconstant periodic orbit modulo time translation. Both transverse multipliers have modulus strictly less than one.
+
+Use C1's time and variables and F1's local notation
+$$
+p=\lambda-V,\quad k=\mu\lambda,\quad a=\max p,\quad b=-\min p,\quad
+D=a+b,\quad X=\max x,\quad I=\int x=\int y=kT,\quad \Delta=\lambda-1-\mu .
+$$
+Only $a\le1/5$ needs a new argument here. Part B treats $\Delta\le10^{-4}$ because $\delta=\Delta/(1+\mu)$ and $\sqrt{\mu}/(1+\mu)<1/40$. Assume henceforth that $\Delta>10^{-4}$ and $a\le1/5$. By G2 and G5 we have $b>a$ and one decreasing and one increasing arc of $p$ per period, as in H. Call these the inner and outer arcs. Use subscripts $0,1$ for the endpoints of the inner arc in time order.
+
+### I1. Peak size
+
+As in F1 and C2,
+$$
+\Delta<U:=\max(V'/V)\le a,\qquad
+\lambda<1.201,\quad x\le(1+a)y,\quad y\le(\mu+a)V.
+$$
+At the crest of $x$ we thus have $X\le(1+a)(\mu+a)\lambda<0.29$. Also $y\le X$, $x_0\ge y_0=\mu(\lambda-a)>0.8\mu$. Put $L=\log(1/\mu)$. From the start of the inner arc to the crest, $\int p=\log(X/x_0)<L$. For $w=x/y$, $z=w-1-p$ we have $z\le0$ initially and $z'=-wz+y-\mu V$, so $z\le X$ since $w\ge1$ wherever $z\ge0$ on this interval. Integrate $x'\le(1+p+X)p(\mu V-p')$ there. Since $\mu L\le17\cdot10^{-7}$,
+$$
+(1-a^2/2)X\le a^2(1/2+a/3)+k[1+a+(1+a+X)L]
+< a^2(1/2+a/3)+3.3\cdot10^{-6} .
+$$
+Consequently $X<0.579a^2+3.4\cdot10^{-6}<0.0232$ and $U\le X/(\lambda-a)<0.029$. The maximum argument of (F2) then gives
+$$
+X\ge U(1-U^2)>0.999\Delta,\qquad a>0.012 .
+$$
+
+### I2. Mass and duration
+
+We first show $b\le2\sqrt X+X<0.33$. If $b>\sqrt X$, start at $p=-\sqrt X$ on the inner arc and integrate to its end. There $x'\le-\sqrt X x$, so the integral of $y$ is at most $X+\sqrt X$ by $y'=x-y$. Use $-p'\le y$ to conclude. Thus $V<1.54$ and $y\le x/(1-b)$ by filtering $x'\ge-bx$. At the end of the inner arc $x_1\ge(1-b)y_1=(1-b)\mu(\lambda+b)>0.67\mu$. Hence $x>0.67\mu$ on this whole arc by unimodality.
+
+Set $d=a/2$. On the inner arc, the two pieces with $|p|\ge d$ together take at most $2L/d=4L/a$ since on each the change in $\log x$ has magnitude at most $L$. Write $x(d)$ and $x(-d)$ for the values on this arc. From $p=a$ to $p=d$ we have $x'\ge dx$ and $-p'\le y$, so
+$$
+a-d\le\int y\le x(d)/d+1.201\mu .
+$$
+From $p=-d$ to $p=-b$ we have $x'\le-dx$, giving
+$$
+b-d\le\int y\le x(-d)\left(1/d+1/(1-b)\right).
+$$
+These imply $x\ge0.21a^2$ throughout the middle piece by unimodality, $a>0.012$ and $d\le0.1$. Thus $-p'\ge0.21a^2/1.2-1.54\mu>0.17a^2$. The whole inner arc lasts at most $(4L+6)/a$.
+
+On the outer arc the endpoint values satisfy $x_1\le y_1$ by $p''\ge0$ there and $x_0\le(1+a)y_0$, both below $1.54\mu$. The two end pieces $|p|\ge d$ contribute at most $3.08\mu/d$ to $\int x$ by integrating $|x'|$. On the middle piece, integrate $|p|$ between the point and the endpoint of the same sign of $p$, using $p'\le1.54\mu$ and $b>a$. This gives
+$$
+x\le1.54\mu\exp\left(-\frac{3a^2}{8\cdot1.54\mu}\right)<10^{-6}k .
+$$
+Finally $\int_{\rm inner} x=(1+\mu)D+\mu\int_{\rm inner} V$ by the two filter equations. With $D\ge2a$ we obtain
+$$
+(1-10^{-6})I/D \le 1+\mu+\frac{\mu[1.54(4L+6)+6.16]}{2a^2}.
+$$
+
+### I3. Stability
+
+Let $Y=\int y^2/I$. The Jensen bound in F3 gives $\lambda Y\ge(D/I)a^2/3$. Indeed $\int yp^2/V=\mu\int p^2$, $y\ge-p'$ on the inner arc, and the weighted mean in F3 is at least $-1.5(b-a)$. Use $b>a$ and $\lambda>1.5a$. As in F4, a transverse multiplier of modulus at least one would imply, writing $R_*=X/(1-\mu)$,
+$$
+\Delta+2\mu\ge(2-\mu)\lambda Y\,B^2,\qquad
+B=\sqrt{1-X}-R_*-\frac{\mu+R_*}{1-\mu},
+$$
+provided $B>0$. Here are the bounds from I1 and I2, with all decimals exact.
+
+| Range of $a$ | Upper $X$ | Upper $\Delta/a^2$ | Upper $I/D$ | Lower $B$ |
+|---|---|---|---|---|
+| $(0.012,0.1]$ | 0.0058 | 0.604 | 1.043 | 0.985 |
+| $[0.1,0.2]$ | 0.0232 | 0.580 | 1.001 | 0.941 |
+
+In each row, the upper bound on $\Delta/a^2$ plus $2\cdot10^{-7}$ divided by the square of the left endpoint is strictly smaller than $1.999$ times the lower bound on $B$ squared divided by three times the upper bound on $I/D$. This contradiction proves strict stability. The routine **check_small_peak** checks these rational comparisons including the square roots by squaring.
+
+For $a\ge1/5$ apply H up to $\lambda=7$ and C for $\lambda\ge7$. This exhausts the cycles. C7 gives uniqueness and existence.
+
+## J. Extending the all-gain interval to a factor of seven
+
+**Theorem.** For $K>2$ and $1/7\le\kappa_3/\kappa_5\le7$, the positive nonconstant cycle is unique up to time translation, hyperbolic and attracting.
+
+The only new ratios needed are $9/25\le\eta\le9/16$. Here $7/16\le c=1-\eta\le16/25$, so $0.66<r=\sqrt c\le0.80$. Part A reaches $K=2+c/(10+16c)\ge2+7/272>2+1/40$. The harmonic argument below reaches $5/2$, and the section argument covers $[5/2,49/4]$. At $K\ge49/4$, $\lambda=K/(1+\sqrt\eta)\ge7$, so Part C applies. All joins include their endpoints.
+
+### J1. Harmonics for the additional ratios
+
+Use D1–D6 with $r_0=0.66$ and $1/40\le d\le D=1/2$. The smaller filter rate now gives the stronger bound $Q>-\beta/r\ge-1/2$ everywhere. Take $m_0=1/2$, $P=0$ and $\lambda=0$ in the local notation of D2 and D5. The three rows in **check_harmonic_extension** give the trigonometric coefficients in the order and scale of D2.
+
+| Range of $r$ | $v_0$ | Final rectangles |
+|---|---:|---:|
+| $[0.66,0.68]$ | 0.581 | 474 |
+| $[0.68,0.72]$ | 0.585 | 871 |
+| $[0.72,0.80]$ | 0.596 | 1,685 |
+
+The 12,312 phase tests use a margin of $0.001(1+Q^2)$. Indeed $|F_r|\le6(1+Q^2)$ and the first two angular derivatives have magnitude at most $3.1(1+Q^2)$ by $2|Q|\le1+Q^2$. The coefficient bounds on $J,J',J''$ from D2 are checked again. Thus $|(JF_r)''|\le82(1+Q^2)$ and $82/(8\cdot128^2)<0.001$.
+
+In D5 use $|\partial_r D_1|\le9.2$, $|\partial_r D_2|\le12.2$, since $\partial_r D_j=1-j^2v^2-4/r^2$. Also $|D_1|\le8$, $|D_2|\le11$, by bounding the real part between 0 and $0.8+4/0.66$ and the imaginary part by $4j$. Accordingly the $6.25A+9.25B$ in $\varepsilon_1$ becomes $9.2A+12.2B$, and the $7A+40B$ in $\varepsilon_2$ becomes $8A+44B$. The frequency derivatives, angular interpolation method and all other error terms of D5–D6 remain valid. The rational replay verifies
+
+$$
+2n-uf+\min_{1/40\le d\le1/2}(n-H)d
+>S_*+\varepsilon_1+\varepsilon_2+10^{-5}
+$$
+
+on all 3,030 final rectangles. The choices of $E,R,h,\operatorname{Im} b_1,H,m_1$ are witnesses for D3–D5. In particular the code checks the required signs and bounds, including the positive recursion down to $T_2$. The same contradiction to (D4) proves strict transverse stability.
+
+### J2. A larger section enclosure
+
+The second replay, **check_sections_extension**, covers $5/2\le K\le49/4$ and $46/128\le\eta\le72/128$. This slightly overlaps E at $9/25$. Use E1–E7 with the following changes. The crest estimate now gives
+
+$$
+x\le K(K^2+2K+\gamma)/\gamma
+\le(49/4)(1+49/4)^2(16/7)<5120.
+$$
+
+Thus in E2 use the cap 40 in place of 21, keeping the backward scale $X=e^{-s}x(-s)/128$. All initial cells, cuts and subdivisions follow E2, starting the $\eta$ panels at $46/128$. The maximum permitted subdivision depth remains 18.
+
+For the **forward** calculation set $X=x/256$ and $(m,n,p)=(G_1/64,G_2/64,G_3/512)$. This accommodates the larger peaks. The section $x=2$ is now $X=1/128$. The only changed equation in E3 is
+
+$$
+\dot Y=[8X-2Y+\eta(V_s-8X)]/64 .
+$$
+
+Consequently use $J_j=(V_s)_j-8X_j$ and replace both occurrences of $4|X_5|$ in $S_y$ by $8|X_5|$. The filter errors satisfy
+$t_y\le r_y+S_y+gt_x/8+ft_v/64$ and $t_v\le r_v+S_v+t_y/16$. Since $1-f/1024>1023/1024$, take
+
+$$
+y_1=\tfrac{1024}{1023}(r_y+S_y+f(r_v+S_v)/64),\qquad
+v_1=r_v+S_v+y_1/16.
+$$
+
+Then $t_y\le y_1+32gt_x/255$ and $t_v\le v_1+2gt_x/255$. With $t_x^*=r_x+1/4$, the first-contact test uses
+
+$$
+t_x\le\frac{r_x+S_x+M v_1}
+{1-\max(0,w+v_1+2gt_x^*/255)-2gM/255}<t_x^*.
+$$
+
+At the endpoint replace $gt_x/16$ by $gt_x/8$ in the $y$ error update. Likewise use $ga/8$ in $Y_{\rm up}$ in E5. The other trajectory bounds are unchanged.
+
+In E4 the operator is now
+
+$$
+A(m,n,p)=((m+n)/32,(n+8(1-\eta)p+\eta m)/32,a m).
+$$
+
+Its norm in the same weighted norm stays at most $20/32$, since the second weighted row sum is at most $(8+8\cdot16)/256$ and $a<10$. Use the same fifth-order bound. The guard is $\max(m,n,8p)<32$, and the stability test is $\max(m,n,8p)<1/64$.
+
+### J3. A sharper tail for the slowly decaying filter
+
+Allow at most 640 direct steps. When $l\ge29/8$, at $t_0=4$ we may instead use up to 896 additional steps of E6, with the same conditions $x_0<2$, $V_0\ge y_0$. The longer series below retains more of the slowly decaying homogeneous response and gives a smaller upper bound on $x$. For $s\ge0$ define
+
+$$
+P(s)=\sum_{j=0}^3\frac{e^j s^{2j}}{(2j)!},
+\qquad R(s)=\sum_{j=0}^3\frac{e^j s^{2j+1}}{(2j+1)!},
+$$
+
+where $e$ is the lower endpoint of the $\eta$ interval. As in E6, $V(t_0+s)\ge h(s)=\exp(-s)[P(s)V_0+R(s)y_0]$. This bound is decreasing. Indeed $R'=P$, $P'\le R$ termwise, and $P'\le P$ because at $z=\sqrt e\,s$ the even sum through degree six dominates the odd sum through degree five. Their difference is the degree-six Taylor polynomial of $\exp(-z)$, positive by its signed remainder, and $\sqrt e\le1$. Thus
+
+$$
+\exp(s)h'(s)=(P'-P)(V_0-y_0)+(P'-R)y_0\le0 .
+$$
+
+In particular the convexity argument for the logarithmic bound still applies, now with
+
+$$
+\log(x(t_0+s)/2)\le
+Q_0+sK-\sum_{j=0}^3 e^j[I_{2j}(s)V_0+I_{2j+1}(s)y_0].
+$$
+
+In the notation of the code the whole-step bound $w$ on $X$ gives $A_0=256w$ in E6. All return exclusions of E5–E6 remain applicable.
+
+### J4. Arithmetic and coverage
+
+Use the same binary64 conventions and local padding as E7. The NumPy replay sometimes compacts its active arrays. It keeps the prior decision for every omitted entry, so a box that has failed a guard still requires subdivision.
+
+* In **back**, $X\le40$, $Y<0.04$, $Z<0.39$ and $|a|<4$ before rejection. With the exponential bounds of E7, absolute expanded sums for each update are below 1,100 at depth below 40, costing less than $5\cdot10^{-12}$.
+* In the affine recurrences $L<0.39$ and the bound on the $Y$ numerator becomes $8\cdot12+2\cdot12+(9/16)(13+8\cdot12)<183$. This still gives integrated error below $10^{-12}$ after division by $64j$ with at most 16 operations per path. The defects and endpoint bounds fit the same allowances in E7. Only the first 128 steps of $Q$ are used, with absolute entry sum below 1,600. We still have $y_1<1.07$, $v_1,v^*,t_v<1.2$ and both guarded denominators above 0.199 in exact arithmetic, where $v^*=v_1+2gt_x^*/255$. The doubled coefficients of $g$ preserve the numerator and denominator error budgets in E7. In particular $V_s\le L+\sum_j|W_j|+t_v<14$.
+* In **comp** the input satisfies $m,n\le32$, $p\le4$. For the first term $m_1,n_1\le2$ and $p_1\le320$. The second has $m_2<1$, $n_2<41$, $p_2\le10$, and subsequent terms stay below these last bounds. Allowing rounding, use $m_j<33$, $n_j<42$, $p_j<321$ throughout. The expanded second numerator has absolute sum below $42+8\cdot321+(9/16)(33+8\cdot321)<4100$. With eight operations per path, division by $32j$ and weight $1/8$, this costs below $2\cdot10^{-14}$ in the weighted norm. The first and third components cost less. The Lipschitz estimate of E7 therefore bounds each term's error by $6\cdot10^{-14}$. Unweighting and summing five terms costs below $5\cdot10^{-12}$. Summation and the remaining operations with the upper exponential fit $2\cdot10^{-11}$, since the unweighted sums with the remainder are below 500 per component. This fits the final $10^{-10}$ padding.
+* For $I_j$, $j\le7$, the product of the stored upper exponential at step $k$ and the exact positive polynomial is below $1.000001$. Indeed the relative overestimate of the successive exponential products is below $(1+2\cdot10^{-10})^{896}-1<10^{-6}$, and the polynomial is bounded by $\exp(k/32)$. Each product still bounds the corresponding exponential from above by the positive excess in E7. With fewer than 40 operations per path in the polynomial and final product, the subtraction of $10^{-8}$ suffices. The two weights multiplying the scaled $V_s,Y$ in the log bound are at most 66 and 132, by summing the four powers of $9/16$. Thus the absolute sum there stays below 30,000, within $10^{-7}$ even at path length 60. In the second return test $0\le t<25$. The E7 padding on that test and on the tail updates remains sufficient.
+
+Each row uses $46\le128\eta\le72$. A forward success certifies stability or excludes a return as in E1, E5 and E6. All other cells pass the initial or backward exclusions, or are covered by both children.
+
+| $K$ | Forward attempts | Successful leaves | Greatest successful depth |
+|---|---:|---:|---:|
+| $[5/2,23/8]$ | 95,811 | 48,015 | 13 |
+| $[23/8,29/8]$ | 53,658 | 27,351 | 9 |
+| $[29/8,5]$ | 47,320 | 24,969 | 16 |
+| $[5,7]$ | 11,550 | 8,491 | 5 |
+| $[7,49/4]$ | 40,987 | 31,886 | 3 |
+| **Total** | **249,326** | **140,712** | **16** |
+
+The scalar replay and the NumPy replay agree on all five rows. Of the forward leaves, 13,638 pass the direct stability test, 66,615 the direct return exclusions, 21,719 the tail stability test and 38,740 the tail return exclusions. No section box remains unresolved. E1 gives strict transverse stability, with the same conservative spectral bound as E8. Part C7 now gives uniqueness in both new bands. For example, the entire closed rectangle $[1/16,3/40]\times[2/5,7/16]$ in $(u_3,u_5)$ is covered, including ratio $1/7$ at $K=4$. Its largest rate ratio $u_3/u_5$ is $3/16<1/4$, so the whole rectangle lies beyond the previous factor-four interval.
+
+## K. A single family of cycles and the first possible loss of stability
+
+Use the coordinates and time of G1. Keep $0<p=bc\le 1/4$ fixed, with $b+c=1$ and $b\le c$, and vary $m>1$. Write $y=\log X$, $v=y'$, $a=v'$, $f=X-m$ and $T$ for the least period. In this part a prime denotes a time derivative. Define the action
+$$
+I=\int_0^T v^2\,dt .
+$$
+Let $\rho$ be the dominant transverse multiplier from G1. Call a cycle neutral if $\rho=1$.
+
+**Theorem.** The family of positive cycles modulo phase is locally a smooth curve, including at each neutral cycle. Near any neutral cycle the action $I$ is a smooth coordinate on that curve. The minimum of $y$ decreases and the maximum increases with $I$ there. Moreover
+$$
+\frac{dm}{dI}=\theta(I)(1-\rho(I)),\qquad \theta(I)>0,
+$$
+with $\theta$ smooth. In particular, the gain is transverse to the singularity in the fixed-gain shooting equations. A neutral cycle is a stationary point of the gain along the curve. The theorem does not assume a simple fold.
+
+### K1. A periodic adjoint with a strict mean sign
+
+The scalar equation and its linearization at fixed gain are
+$$
+y'''+y''+py'+p(e^y-m)=0,\qquad
+\mathcal T=D^3+D^2+pD+pX,\qquad D=\frac{d}{dt}.
+$$
+In particular $\mathcal T v=0$. For now assume neutrality. Take $G>0$ from G4. It is periodic, $r=-G'/G>-b$ and $N=p+r+r^2-r'>0$. Set
+$$
+M=G-G',\qquad H=Mv+Ga,\qquad C=H''-H'+pH.
+$$
+The equation for $G$ is $M''-M'+pM=pXG$. Using $a'=-a-p(v+f)$ gives
+$$
+H'=M'v-pG(v+f),\quad C=pM(v+f)+M'a,\quad C'=pXH .
+$$
+Thus $\mathcal T^*H=0$. Define the bilinear expression
+$$
+B(H,u)=Hu''+(H-H')u'+Cu .
+$$
+It satisfies $D B(H,u)=H\mathcal T u$ and the displayed formulas give $B(H,v)=0$ pointwise. Consequently
+$$
+\int_0^T H\mathcal T u\,dt=0
+\tag{K1}
+$$
+whenever the jet $(u,u',u'')$ changes over the period by a constant multiple of the corresponding jet of $v$.
+
+Apply (K1) to $u=3+tv$. Then $\mathcal T u=3pm-a-2pv$. Since $M'/G=p-N$, direct expansion gives
+$$
+H(a+2pv)-D\big[(M/2+pG)v^2\big]
+=G\left[a^2+\left(\frac{N}{2}+\frac{3p}{2}+3pr\right)v^2\right].
+$$
+The coefficient of $v^2$ is positive since $r>-b\ge-1/2$. Therefore
+$$
+3pm\int_0^T H\,dt
+=\int_0^T G\left[a^2+\left(\frac{N}{2}+\frac{3p}{2}+3pr\right)v^2\right]dt>0.
+\tag{K2}
+$$
+In particular $\mathcal T h=p$ cannot have a solution with the boundary condition in (K1), even with the period free to vary.
+
+### K2. Regularity of the shooting curve
+
+Choose time zero at the trough, where $v=0$ and $a>0$. The section $v=0$ is transverse to the flow there. With $\Phi$ denoting the flow in $(y,v,a)$, the shooting equations are
+$$
+\Phi_T((y_0,0,a_0);m)-(y_0,0,a_0)=0 .
+$$
+They are three smooth equations in four unknowns $(y_0,a_0,T,m)$. Positive concentrations and the simple trough and crest persist locally by continuity over one traversal. The trough condition fixes the phase, and nearby solutions still make just one traversal because the two zeros of $v$ remain simple and there are no others.
+
+At fixed $m$, the period column spans the flow direction. After quotienting by that direction, the two initial-data columns give the transverse monodromy minus the identity. The transverse multipliers have product $e^{-T}$ by the constant divergence $-1$. The dominant one is $\rho$ by G1 and the positive system on minors. Thus the fixed-gain Jacobian has full rank except at neutrality, where the two transverse multipliers are $1$ and $e^{-T}$ and the rank is two. If the gain column lay in this rank-two image, a first-order shooting variation with gain derivative one would exist. Its $y$ component $h$ at fixed physical time would satisfy $\mathcal T h=p$, with the jet change equal to minus the period derivative times the jet of $v$. This contradicts (K2) and (K1). The full Jacobian always has rank three, proving the smooth-curve claim by the implicit function theorem.
+
+### K3. Orientation by the action
+
+Take a smooth regular parameter $z$ along the shooting curve, and use subscripts for parameter derivatives. The variation $h=y_z$ satisfies $\mathcal T h=p m_z$ with jet change $-T_z(v,v',v'')$ over one period. At neutrality $m_z=0$ by K1–K2. Then
+$$
+W_h=vh'-ah
+$$
+is periodic and solves $\mathcal L W_h=0$ for the operator of G4. Indeed $\mathcal T h=\mathcal T v=0$ gives $(D^2+D+p)W_h=ah''-a'h'$ and applying $D+1$ gives $pXW_h$. If $W_h$ vanished identically, $h$ would equal a constant multiple of $v$ on an interval and hence everywhere by uniqueness for the linear equation. The trough condition $h'(0)=0$ would force that constant to be zero. The period variation would then vanish too, contradicting regularity of the parameter. The Perron multiplier of the positive system in G4 is simple and equals one here. Thus $W_h$ is a nonzero multiple of its first component. Orient $z$ so that $W_h>0$.
+
+Integration by parts at the trough yields
+$$
+I_z=2\int_0^T vh'\,dt=\int_0^T W_h\,dt>0 .
+$$
+At either extremum the total derivative of its height is $h=-W_h/a$, because $v=0$. The signs are opposite there. This proves the coordinate and nesting assertions, also in a neighborhood by continuity.
+
+To compare $m_I$ with stability, use $I$ as parameter and now write $h=y_I$. Allow nearby nonneutral cycles and choose $G$ smoothly by positive eigenvector normalization as in G4. Its multiplier is $1/\rho$. The identities for $M,H,C,B$ still hold. Put
+$$
+u=3mh-m_I(3+tv),\qquad
+J=B(H,u)-m_I(M/2+pG)v^2.
+$$
+Then $\mathcal T u=m_I(a+2pv)$ and $J(T)=J(0)/\rho$, since the jet of $u$ changes by a multiple of the jet of $v$ and $B(H,v)=0$. Hence
+$$
+(\rho^{-1}-1)J(0)=m_I\int_0^T G\left[a^2+\left(\frac{N}{2}+\frac{3p}{2}+3pr\right)v^2\right]dt .
+\tag{K3}
+$$
+
+It remains to check $J(0)>0$ at neutrality. At the trough let $s=a'/a$, equal to $q=W_h'/W_h$ there. Set $U_0=p+q+q^2+q'>0$ using the periodic equation in G1. From $h'(0)=0$, $W_h''=ah''-a''h$ at the trough and $a''=-(s+p)a$ there, we obtain $h''=-U_0h$. The formulas of K1 give
+$$
+C=-Ga\big[(1+r)(1+s)+N-p\big]
+$$
+at that point. Therefore at neutrality
+$$
+J(0)=3mB(H,h)(0)
+=3mG W_h\big[U_0+(1+r)(1+s)+N-p\big]_{t=0}>0 ,
+$$
+where the factors $G,W_h$ on the right are evaluated at zero as well. Indeed $r,s>-b$ gives $(1+r)(1+s)>c^2\ge p$. Positivity persists locally. Dividing (K3) gives the asserted smooth positive factor $\theta$.
+
+### K4. Slopes when the filter ratio varies
+
+Allow $p$ to vary near a neutral cycle with $0<b<c$. The rank argument in K2 and the action coordinate in K3 give a local smooth surface with coordinates $(I,p)$ and gain $m=m(I,p)$. At the neutral point write $M_0=\int_0^T H\,dt>0$. Applying (K1) to the constant function gives $\int_0^T HX\,dt=0$. A variation $h$ with parameter changes $dm,dp$ satisfies $\mathcal T h=p\,dm-(v+X-m)\,dp$. Thus (K1) gives
+$$
+M_0\,d(pm)=B_0\,dp,\qquad
+B_0=\int_0^T Hv\,dt=\int_0^T G(1+3r/2)v^2\,dt>0,
+$$
+where the last equality uses integration by parts. Since $(3/2+3r)/(1+3r/2)$ is increasing for $r>-b$, (K2) implies
+$$
+3pm M_0>p B_0\frac{3/2-3b}{1-3b/2},\qquad
+-\frac1p<\frac{m_p}{m}<\frac{1}{b(c-b)}.
+$$
+Here $m_p$ is taken at fixed action. Along any differentiable graph of neutral cycles parametrized by $b$, the same slope bounds apply because $m_I=0$. Since $dp/db=c-b$, $pm$ increases and $m/b$ decreases along such a graph. At a turn in $p$ the differential relation permits $dp=dm=0$ together. Thus the slope restriction alone does not rule out a cusp in the parameter plane.
+
+### K5. Global continuation without isolated branches
+
+**Theorem.** For every fixed $0<p\le1/4$, the set of all positive cycles modulo phase, with $m$ allowed to vary over $(1,\infty)$, is a single smooth curve diffeomorphic to an open interval. It has no separate closed branches. On this curve the gain can have a stationary point only at neutrality. The theorem concerns the whole family and does not assert that projection onto the gain is injective.
+
+Fix $0<p_1<1/5$ and work first on
+$$
+p_1\le p\le1/5,\qquad m_-\le m\le m_+,\qquad
+m_-=1+1/20000,\qquad m_+=7 .
+$$
+Use the positive variables $X,Y,Z$ of A1, so $v=m-Y$, $a=b(Y-Z)$, with $b<c$ smooth in $p$. We prove that the set of shooting data $(y_0,a_0,T,m,p)$ at the unique trough, with $T$ the least period, is compact on this rectangle.
+
+**Uniform bounds.** All concentrations are bounded above by some $C$ independent of the cycle. Indeed $X'/X\le m$ and the two stable filters give $Y\ge pX/(m^2+m+p)$. At the maximum of $X$, $Y=m$, and the maxima of $Z,Y$ cannot exceed that of $X$. For a lower bound put $d=m_-/2$ and let $\alpha>0$ bound $b,c$ from below. If the trough is below $d$, start the clock at the preceding downward crossing of $X=d$, which exists since $X$ has mean $m$. Until the trough,
+$$
+Z(t)\le d+C e^{-\alpha t},\qquad
+Y(t)\le d+C(1+t)e^{-\alpha t}
+$$
+by integration, using $b\le1$. Since $Y\ge m_-$ on this descent, its duration is bounded by a constant $L$. Thus $X\ge d e^{-CL}$, and the two filters preserve this lower bound.
+
+**Separation from equilibrium.** In reversed time the displacement $d_0=(X-m,m-Z,Y-m)$ satisfies
+$$
+\frac{d d_0}{d(-t)}
+=\begin{pmatrix}0&0&X\\ c&c&0\\0&b&b\end{pmatrix}d_0.
+$$
+Neither open orthant with all three signs alike can contain a phase, since those orthants are invariant in reversed time and each coordinate has mean zero. Suppose a sequence of cycles approaches equilibrium. Center each at a closest phase in Euclidean norm and divide its displacement by this minimum norm. Pass to a subsequence with convergent parameters and initial unit vectors. On each bounded time interval the unscaled displacements tend uniformly to zero by continuous dependence. Hence the normalized displacements converge to a solution of the equilibrium linearization, with norm at least one at every real time and avoiding both open orthants above.
+
+In forward time the characteristic polynomial is $z^3+z^2+pz+pm$. It has a root $-d_*<-1$ since its value at $-1$ is $p(m-1)>0$. The other two roots have positive sum and product and cannot be positive real roots, so form a pair with positive real part. The eigenvector for $-d_*$ has all entries positive up to sign, by the displayed reversed matrix at $X=m$ and $d_*>1>b,c$. A nonzero component in this stable direction would dominate in negative time and enter a forbidden orthant. With that component zero, the limiting solution decays to zero in negative time, again impossible. This proves uniform separation.
+
+**Periods and closedness.** On the resulting compact region the speed in $(X,Y,Z)$ is bounded below by some $\sigma>0$ because the only positive zero of the vector field is the equilibrium. By C1, $X$ has one rising and one falling arc. The equation $(e^{ct} Z')'=c e^{ct} X'$ shows that $Z'$ has at most one zero on each open arc. It must take both signs by periodicity and nonconstancy. A zero at a boundary of the arcs would be a local extremum of $e^{ct} Z'$ and could not change sign there. Thus $Z$ too rises and falls once, and applying the same argument to $Y$ gives the same conclusion. The orbit length is at most the sum of the coordinate variations, at most $6C$, so $T\le6C/\sigma$. Also $T\ge 2\pi/\sqrt p$ by the periodic Wirtinger inequality and $\int (v')^2=p\int v^2$ from A1.
+
+Any convergent subsequence of bounded shooting data therefore gives a positive nonconstant periodic solution by continuous dependence and separation. At its initial phase $v=0$ and $a\ge0$, so $a>0$ by C1. The limiting period must be least, since two distinct troughs modulo that period would persist by transversality on the approximating cycles. This proves compactness.
+
+**Transport in $p$.** By K2 the shooting set is a smooth surface and projection onto $p$ is a submersion, since even with $p$ fixed the three equations have full rank. In a uniform neighborhood of the lower gain edge there is just one cycle for each $(m,p)$, hyperbolic by A–B. The same holds at the upper edge by C, since $c\le 1-\alpha$ gives $m/c\ge7$ already for $m\ge7(1-\alpha)$. In these neighborhoods the local graphs over $(m,p)$ from the fixed-gain implicit function theorem agree everywhere they overlap by uniqueness and the chosen phase and period. They give single global graphs, also extending slightly past the gain edges.
+
+Thus one may lift the unit vector in the $p$ direction to a smooth vector field tangent to the shooting surface and tangent to both gain edges. In the edge neighborhoods use the lift holding $m$ fixed. Away from those edges take local lifts given by the submersion, then combine by a smooth partition of unity. The $p$ derivative of the resulting field is one. These local constructions extend across the two $p$ endpoints by the same implicit function arguments. Compactness and tangency to the gain edges ensure existence of the flow until the target $p$ slice is reached. The reverse flow gives its smooth inverse. Every slice is therefore diffeomorphic to the slice at $p=1/5$, which is one closed interval parametrized by $m$ by A–E and hyperbolicity. Attaching the unique hyperbolic graphs below and above the rectangle gives the asserted open interval. The choice of $p_1$ was arbitrary, and $1/5\le p\le1/4$ already has a single hyperbolic graph by A–E.
+
+### K6. A necessary degeneracy at the first loss of strict stability
+
+Orient each fixed-$p$ curve from low to high gain at its ends. In a smooth regular parameter $z$ respecting this orientation, the quotient
+$$
+\frac{m_z}{1-\rho}
+$$
+extends to a strictly positive continuous function. Indeed away from neutrality the numerator is nonzero by K2. At neutrality K3 gives the nonzero extension $\theta I_z$. The stationary points of $m$ are isolated since the shooting equations are real analytic and $m$ is nonconstant on the connected analytic curve by its end behavior. The sign of the extension is therefore fixed by the low-gain end, where $m_z>0$ and $\rho<1$. In particular, if $\rho\le1$ throughout a slice then $m$ is strictly increasing and uniqueness holds there. Any counterexample requires a cycle with $\rho>1$ somewhere at the same filter ratio, possibly at a different gain.
+
+Suppose any cycle fails strict transverse stability. Let $p_*$ be the supremum of $p$ with such a cycle. Parts A–E and H–J and the compactness in K5, with $p_1$ chosen below a failing value, show that $p_*$ is attained, lies in $(10^7/(10^7+1)^2,7/64)$ and has a failing cycle at an interior gain. There can be no $\rho>1$ on this slice, since the submersion in K5 and continuity would give such a cycle at larger $p$. Thus uniqueness still holds on the first failing slice, and each failure there is neutral.
+
+In the local coordinates $(I,p)$ of K4, at each such cycle
+$$
+m_I=m_{II}=0,\qquad m_{III}\ge0,\qquad m_{Ip}\ge0 .
+$$
+Indeed $m_I$ is nonnegative on the slice and positive at nearby larger $p$ by K3, so it has a local minimum in $I$ and a nonnegative right derivative in $p$. The first nonzero derivative of $m$ in $I$ has odd order at least three by analyticity and strict increase. Thus an ordinary quadratic fold cannot be the first obstruction as the filter rates separate.
+
+There is a second constraint from the other end. Since $p=R/(1+R)^2$, Parts I and J confine the entire closed set of failing $p$ to the interior of the indicated interval. The smallest failing $p$ would likewise have only neutral failures and still have uniqueness. At that end the same argument gives $m_I=m_{II}=0$, $m_{III}\ge0$ and $m_{Ip}\le0$, using the derivative from the left. The two extreme failing values could coincide.
+
+**Remaining obstruction.** The global continuation theorem excludes disconnected families of cycles. It leaves open a degenerate stationary point on the single family, followed at smaller $p$ by two turns in gain. Excluding such degeneracies or proving that no turn reverses the gain would give uniqueness throughout. This part alone does not enlarge the certified count region.
+
+## Standalone replays of D, E and J
+
+Each of the following blocks can be run separately with Node.js 18 or newer. These scalar implementations provide cross-checks of the same mathematics as the project program. D and J1 use BigInt bounds. E and J2–J4 report the parameter indices, completion counts, attempts, cells removed by the backward interval, maximum successful depth and number unresolved. The last entry must be zero in every row.
 
 <details>
 <summary>Part D, rational and integer bounds</summary>
@@ -2213,6 +2759,453 @@ for(let [i,j,o,p] of [[22,28,0,14],[22,28,14,30],[22,28,30,42],[22,28,42,47],
                       [28,36,0,47],[36,48,0,47],[48,90,0,47]]){
  stats.fill(0);attempt=cut=failed=worst=0;
  segment(i,j,o,p);assert(failed===0);
+}
+```
+
+</details>
+
+<details>
+<summary>Part J1, exact harmonic bounds</summary>
+
+```js
+// Standalone Part J1 replay. Run with Node.js 18 or newer.
+// Bound tests are exact. Decimal approximations serve only for reporting.
+const cases=[[66, 68, 5, 5810, [-24557, -15638, 6813, 27376, -3438, -8339, -4490, 3135, 2118, -3067, -658, -196, 1299, 350, -198, 61, -11, 391, 29981, 166257]], [68, 72, 5, 5850, [-23445, -15533, 5488, 27023, -2988, -8223, -4403, 2659, 2405, -2647, -528, -160, 1106, 547, -219, 37, -90, 308, 29701, 160652]], [72, 80, 5, 5960, [-21315, -14774, 3111, 27124, -2742, -8162, -4431, 1717, 2778, -2288, -400, -58, 912, 803, -289, -2, -180, 246, 28030, 148402]]]
+function report(x){if(typeof text==='function')text(x);else console.log(x)}
+const scale=10n**12n,S=scale;
+function req(a){if(!a)throw Error("assertion failed")}
+function integer(x){return typeof x==='number'?BigInt(x):x}
+function norm(n,d=1n){
+ if(d===0n)throw Error("division by zero")
+ if(d<0n){n=-n;d=-d}
+ if(n===0n)return [0n,1n]
+ if(d>1n<<384n){let a=n<0n?-n:n,b=d;while(b){let r=a%b;a=b;b=r} n/=a;d/=a}
+ return [n,d]
+}
+function F(n,d=1n){return Array.isArray(n)?n:norm(integer(n),integer(d))}
+function add(a,b){a=F(a);b=F(b);return norm(a[0]*b[1]+a[1]*b[0],a[1]*b[1])}
+function sub(a,b){a=F(a);b=F(b);return norm(a[0]*b[1]-a[1]*b[0],a[1]*b[1])}
+function mul(a,b){a=F(a);b=F(b);return norm(a[0]*b[0],a[1]*b[1])}
+function div(a,b){a=F(a);b=F(b);return norm(a[0]*b[1],a[1]*b[0])}
+function sq(a){return mul(a,a)}
+function neg(a){a=F(a);return [-a[0],a[1]]}
+function lt(a,b){a=F(a);b=F(b);return a[0]*b[1]<a[1]*b[0]}
+function le(a,b){return !lt(b,a)}
+function max(...x){return x.reduce((a,b)=>lt(a,b)?b:a)}
+function min(...x){return x.reduce((a,b)=>lt(a,b)?a:b)}
+function fd(n,d){return n<0n?(n-d+1n)/d:n/d}
+function fl(x){x=F(x);return fd(S*x[0],x[1])}
+function isqrt(n){
+ if(n<0n)throw Error('negative sqrt')
+ if(n<=1n)return n;
+ let x=1n<<BigInt((n.toString(2).length+1)>>1),y;
+ while((y=(x+n/x)>>1n)<x)x=y
+ return x
+}
+function sqrt_down(x){x=F(x);return F(isqrt(S*S*x[0]/x[1]),S)}
+function root(x){x=F(x);return F(isqrt(S*S*x[0]/x[1])+1n,S)}
+function approx(x){return Number(fl(x))/1e12}
+function grid(){
+ let c=F(0);for(let i=0;i<5;i++)c=sqrt_down(div(add(1,c),2))
+ let s=sqrt_down(sub(1,sq(c)));req(lt(F(4,100),s)&&lt(s,F(1,10)))
+ let x=S,y=0n,out=[]
+ for(let i=0;i<128;i++){
+  out.push([x,y,fd(x*x-y*y,S),fd(2n*x*y,S)])
+  let z=fd(c[0]*x-s[0]*y,S)
+  y=fd(s[0]*x+c[0]*y,S);x=z
+ }
+ return out
+}
+function cubic(A,B,C,low,end=0n){
+ req(C>0n);
+ function val(n){return -fd(n*(100n*A+n*(10n*B-n*C)),1000n*S)}
+ let top=val(low)
+ if(end){let t=val(end);if(t>top)top=t}
+ let disc=B*B+3n*A*C
+ if(disc<=0n)return top;
+ let h=isqrt(disc)+1n;
+ if(10n*(h-B)<-3n*low*C||(end&&10n*(h-1n-B)>-3n*end*C))return top;
+ let out=-fd(3n*B*disc-B*B*B-2n*h*disc,27n*C*C*S)
+ return out>top?out:top
+}
+const rows=grid(),D=F(1,2), r0=F(33,50);
+req(rows.every(([x,y,t,u])=>x*x+y*y<=S*S&&t*t+u*u<=S*S));
+
+function phase(lo,hi,low,z0,data){
+ let g=F(data.at(-2),100000),a1=F(data.at(-1),100000),delta=F(1,1000);
+ req(le(mul(hi,100n+low*low),20n*low)&&lt(0,g)&&lt(0,a1))
+ for(let k=0;k<3;k++){
+  let sum=0;
+  for(let j=0;j<data.length-2;j+=2)sum+=(Math.abs(data[j])+Math.abs(data[j+1]))*(j/2+1)**k
+  req(sum<[2,3,9][k]*100000)
+ }
+ let minmargin=1;
+ for(let i=-256;i<=256;i++)for(let sign of [1,-1]){
+  let x=F(sign*(65536-i*i),65536+i*i),y=F(sign*512*i,65536+i*i);
+  let u=F(1),v=F(0),J=F(1);
+  for(let j=0;j<data.length-2;j+=2){
+   [u,v]=[sub(mul(u,x),mul(v,y)),add(mul(u,y),mul(v,x))]
+   J=add(J,div(add(mul(data[j],u),mul(data[j+1],v)),100000))
+  }
+  let B=sub(add(mul(4,g),mul(mul(J,F(3,2)),add(1,x))),delta)
+  for(let p of [lo,hi])for(let r of [lo,hi]){
+    let A=sub(a1,mul(J,add(div(add(1,x),p),mul(F(3,2),y))))
+    let s=cubic((1n+fl(A))*S,fl(B)*S,fl(mul(g,r))*S,low)
+    let margin=sub(sub(sub(sub(J,mul(g,D)),z0),delta),F(s+2n,S))
+    req(lt(0,margin));minmargin=Math.min(minmargin,approx(margin))
+  }
+ }
+ return minmargin
+}
+function check(l,u,p,q,low,z0){
+ let m=div(add(l,u),2),r=div(add(p,q),2),dv=div(sub(u,l),2),dr=div(sub(q,p),2),t=mul(l,l),z=mul(u,u)
+ function symbol(j){
+   let x=mul(r,sub(1,mul(mul(mul(j,j),m),m))),y=mul(mul(2,j),m)
+   return [ div(x,add(mul(x,x),mul(y,y))), div(neg(y),add(mul(x,x),mul(y,y))) ]
+ }
+ let [e,f]=symbol(1)
+ e=mul(add(2,D),e)
+ f=neg(add(m,mul(add(2,D),f)))
+ let turn=max(0,mul(F(65,100),sub(F(92,100),m)))
+ let near=lt(m,F(78,100))
+ if(near)turn=sub(F(12,100),mul(F(38,100),sub(m,F(6,10))))
+ ;[e,f]=[ add(e,mul(turn,f)), sub(f,mul(turn,e)) ]
+ let den=root(add(mul(e,e),mul(f,f)))
+ e=div(e,den);f=div(f,den);
+ req(le(0,e)&&le(0,f)&&le(add(mul(e,e),mul(f,f)),1))
+ let n=add(div(mul(mul(e,p),sub(1,z)),add(mul(mul(p,p),sq(sub(1,z))),mul(4,z))),mul(f,min(div(mul(2,l),add(mul(mul(q,q),sq(sub(1,t))),mul(4,t))),div(mul(2,u),add(mul(mul(q,q),sq(sub(1,z))),mul(4,z))))))
+ function c(j){return add(mul(mul(4,q),q),div(add(mul(mul(mul(mul(sq(add(mul(2,j),1)),t),t),q),q),mul(4,t)),mul(sub(mul(mul(j,j),t),1),sub(mul(sq(add(j,1)),t),1))))}
+ let G=div(sub(1,t),add(mul(mul(p,p),sq(sub(1,t))),mul(4,t)))
+ let g2=div(sub(mul(4,t),1),add(mul(mul(q,q),sq(sub(mul(4,z),1))),mul(16,z)))
+ let R=max(add(add(mul(2,q),F(7,100)),mul(4,sq(sub(m,F(62,100))))),add(add(mul(2,q),F(8,100)),mul(F(16,10),sub(m,F(7,10)))),add(add(mul(2,q),F(24,100)),mul(3,sub(m,F(8,10)))),div(F(54,100),root(G)))
+ if(lt(l,F(61,100))){
+   let gap=max(0,sub(F(6,10),l))
+   R=max(R,add(add(add(mul(2,q),F(79,1000)),mul(F(16,10),gap)),mul(43,sq(gap))))
+ }
+ if(lt(m,F(65,100))){
+   let gap=max(0,sub(F(62,100),l))
+   R=max(R,add(add(add(mul(2,q),F(78,1000)),mul(F(19,10),gap)),mul(15,sq(gap))))
+ }
+ let T=div(add(R,sqrt_down(sub(mul(R,R),c(8)))),2)
+ req(le(div(c(8),4),mul(T,sub(R,T))))
+ for(let j=7;j>=2;j--){
+   req(lt(0,T))
+   T=sub(R,div(c(j),mul(4,T)))
+ }
+ req(lt(0,T))
+ let h=max(0,min(1,max(sub(F(331,100),mul(F(387,100),m)),sub(F(271,100),mul(3,m)))))
+ if(near)h=min(1,sub(1,mul(F(333,100),sub(m,F(62,100)))))
+ req(le(0,h)&&le(h,1))
+ let [x,y]=symbol(2),[X,Y]=symbol(-1)
+ x=add(x,X);y=add(y,Y);
+ let delta=add(div(mul(3,dr),mul(16,t)),mul(dv,add(div(mul(2,root(add(1,z))),add(mul(mul(p,p),sq(sub(1,t))),mul(4,t))),div(mul(4,root(add(1,mul(4,z)))),add(mul(mul(p,p),sq(sub(mul(4,t),1))),mul(16,t))))))
+ let a=add(mul(R,G),div(sq(add(mul(sub(1,h),root(add(mul(x,x),mul(y,y)))),delta)),mul(mul(4,T),g2)))
+ let b=max(0,sub(F(107,100),mul(F(122,100),m)))
+ if(near)b=add(sub(F(24,100),mul(F(125,100),sub(m,F(58,100)))),mul(F(25,100),sub(r,F(67,100))))
+ let v=mul(neg(h),sub(mul(e,x),mul(f,y))),w=mul(neg(h),add(mul(f,x),mul(e,y)))
+ let A=root(add(mul(a,a),mul(b,b))),B=root(add(mul(v,v),mul(w,w)))
+ let H=lt(m,F(96,100))?max(n,sub(F(219,100),mul(F(19,10),m))):min(F(4,10),mul(8,root(G)))
+ let m1=lt(m,F(82,100))?sub(F(125,100),mul(F(36,10),sub(m,F(62,100)))):max(0,sub(F(34,10),mul(F(35,10),m)))
+ m1=min(m1,div(mul(mul(F(28,10),a),a),H))
+ if(near){
+    H=sub(sub(F(145,100),mul(F(36,10),sub(m,F(6,10)))),mul(F(65,100),sub(r,F(66,100))))
+    m1=sub(F(1025,1000),mul(F(37,10),sub(m,F(6,10))))
+ }
+ req(lt(0,H)&&le(H,2)&&le(0,m1)&&le(m1,mul(5,H))&&le(A,2)&&le(B,2))
+ function coefs(i,j,t){
+    let x=add(mul(r,sub(1,mul(t,t))),div(4,r))
+    return [ sub(mul(i,x),mul(mul(4,j),t)), add(mul(j,x),mul(mul(4,i),t)), sub(mul(4,i),mul(mul(mul(F(3,2),j),r),t)), add(mul(4,j),mul(mul(mul(F(3,2),i),r),t)),mul(r,i),mul(r,j) ].map(fl)
+ }
+ let [U,V,L,M,J,K]=coefs(a,b,m), [U2,V2,L2,M2,J2,K2]=coefs(v,w,mul(2,m))
+ let [u0,l0,j0]=[m1,mul(4,H),mul(r,H)].map(e=>fl(e)*S)
+ let sum=0n
+ for(let [x,y,t1,t2] of rows){
+   let lin=U*x+V*y+U2*t1+V2*t2-u0
+   let quad=l0-L*x-M*y-L2*t1-M2*t2
+   let cub=j0-J*x-K*y-J2*t1-K2*t2
+   sum+=cubic(lin,quad,cub,low)
+ }
+ let W=F(sum,128n*S)
+ let rms=root(div(D,3))
+ let err=add(mul(F(32,100000),add(mul(add(mul(8,A),mul(44,B)),rms),mul(add(mul(F(15,10),A),mul(8,B)),D))),F(1,100000000))
+ err=add(err,mul(dv,add(mul(add(mul(5,A),mul(12,B)),rms),mul(add(div(A,2),B),D))))
+ err=add(err,mul(dr,add(add(mul(add(mul(F(92,10),A),mul(F(122,10),B)),rms),mul(add(div(A,2),B),D)),div(mul(add(add(A,B),H),D),r0))))
+ let d=le(n,H)?D:F(1,40)
+ let slack=sub(sub(add(sub(mul(2,n),mul(u,f)),mul(sub(n,H),d)),W),err)
+ return slack
+}
+
+function main(ii){
+ let [a,b,low,z,data]=cases[ii],z0=F(z,10000),n=0,small=1,num=0
+ function cover(l,u,p,q,depth){
+   let val=check(l,u,p,q,BigInt(low),z0);num++
+   if(lt(F(1,100000),val)){small=Math.min(small,approx(val));n++;return}
+   req(depth<5)
+   let m=div(add(l,u),2),r=div(add(p,q),2)
+   for(let [x,y] of [[l,m],[m,u]])for(let [t,w] of [[p,r],[r,q]])cover(x,y,t,w,depth+1)
+ }
+ for(let i=a;i<b;i++)for(let j=z;j<10000;j+=20)cover(F(j,10000),F(Math.min(j+20,10000),10000),F(i,100),F(i+1,100),0)
+ report([ii,n,small,num]);return n
+}
+
+
+let prev=66,count=0
+req(le(sq(r0),F(7,16))&&le(F(1,40),div(F(7,16),add(10,mul(16,F(7,16))))))
+for(let i=0;i<cases.length;i++){
+ let [l,u,low,z,data]=cases[i]
+ req(prev===l && l<u && low===5 && 5000<z && z<10000)
+ report(['phase',i,phase(F(l,100),F(u,100),BigInt(low),F(z,10000),data)])
+ count+=main(i)
+ prev=u
+}
+req(prev===80&&count===3030)
+report(['Part J1 ok',count])
+```
+
+</details>
+
+<details>
+<summary>Parts J2–J4, the additional section intervals</summary>
+
+```js
+// Standalone checker for the additional section band, binary64.
+// Run with Node.js. Each row records the two K endpoints times 8,
+// two eta endpoints times 128, result counts, attempts, empty
+// intersections, maximum successful depth, and unresolved count.
+// The result indices 1 to 5 denote direct stability, direct exclusion,
+// recrossing, tail stability and tail exclusion respectively.
+"use strict";
+const {abs,min,max}=Math,eps=1e-10;
+function assert(ok){if(!ok) throw Error("failed guard")}
+const ex=[];
+for(let i=-4;i<=192;i++){
+ let v=1;
+ for(let j=28;j>0;j--) v=1+v*i/(64*j);
+ ex[i]=v;
+}
+const em=ex[-2]+eps, em2=ex[-4]+eps;
+// Backward enclosure with time step 1/64. X=x/128, Y=y/64, Z=V/32
+// include the exponential shift of E2. A negative upper bound excludes.
+function back(K,V,R,top,e,f){
+ let X=1/64,Y=R/64,Z=V/32;
+ for(let j=0;j<192;j++){
+   if(top){
+    let a=(ex[j+1]+eps)*Z/2-(K+1)/64+eps;
+    let J=a>=1?40:min(40,X*(1+a+a*a)+eps), C=max(X,J);
+    Y=max(0,Y-(4*C+max(e*(Z-4*C),f*(Z-4*C)))/128-eps);
+    Z=Z-Y/32+eps;
+    if(Z<0)return false;
+    X=J;
+   }else{
+    let Z0=max(0,Z-Y/32-eps);
+    let a=(ex[j]-eps)*Z0/2-(K+1)/64-eps;
+    let J=min(40,max(0,X*(1+a)-eps)),C=min(X,J);
+    Y=Y-(4*C+min(e*(Z0-4*C),f*(Z0-4*C)))/128+eps;
+    if(Y<0)return false;
+    Z=Z0;X=J;
+   }
+ }
+ return true;
+}
+function limits(l,u,b,c,e,f){
+ let lo=0,hi=2;
+ for(let i=0;i<9;i++){
+   let m=(lo+hi)/2;
+   if(back(u,b,m,false,e,f))hi=m;else lo=m;
+ }
+ let y=lo;lo=0;hi=2;
+ for(let i=0;i<9;i++){
+   let m=(lo+hi)/2;
+   if(back(l,c,m,true,e,f))lo=m;else hi=m;
+ }
+ return [y,hi];
+}
+// Whole-step growth of the positive comparison system in E4.
+let M,N,P;
+function comp(x,e,f){
+ let m=M,n=N,p=P;
+ for(let j=1;j<=5;j++){
+   let v=(m+n)/(32*j), w=(n+8*p+max(e*(m-8*p),f*(m-8*p)))/(32*j);
+   p=x*m/j; m=v;n=w;
+   M+=m;N+=n;P+=p;
+ }
+ let h=max(m,n/8,p/16)*.12;
+ M=(M+h)*em2+eps;N=(N+8*h)*em2+eps;P=(P+16*h)*em2+eps;
+ return max(M,N,8*P);
+}
+const Q=new Float64Array(5),X=new Float64Array(30),Y=new Float64Array(30),V=new Float64Array(30),W=new Float64Array(30);
+const xs=new Float64Array(6),ws=new Float64Array(6);
+function rad(A,i=0){return abs(A[i+1])+abs(A[i+2])+abs(A[i+3])+abs(A[i+4])}
+function norm(A,i=0){return abs(A[i])+rad(A,i)}
+function excl(U,B,b,l,e,f){
+ if(max(U,B)+1e-7>=b)return false;
+ if(b>=2)return true;
+ let d=l-b, g=1-e, v=max(U,f*b);
+ if(d<=0)return false;
+ if(max(v,B)+2*g/((1+d)*(1+d))+1e-7<b)return true;
+ let t=(b-v)*d, w=v-f*b,r=max(0,2*g-t-w);
+ return r*r+1e-7<4*t*w;
+}
+let stats=[0,0,0,0,0,0,0,0];
+function pulse(l,u,b,c,y,z,e,f){
+ X[0]=1/128;M=N=1/64;P=1/512;
+ for(let i=1;i<5;i++)X[i]=0;
+ Y[0]=(y+z)/128;Y[3]=(z-y)/128;Y[1]=Y[2]=Y[4]=0;
+ V[0]=(b+c)/64;V[2]=(c-b)/64;V[1]=V[3]=V[4]=0;
+ Q.fill(0);
+ let L=(l+u)/64,dL=(u-l)/64,E=(e+f)/2,A=(f-e)/2,g=1-e;
+ let rx=0,ry=0,rv=0,rq=0, crossed=false;
+ let limit=640;
+ for(let k=0;k<limit;k++){
+  W[0]=L-V[0];W[1]=dL-V[1];for(let i=2;i<5;i++)W[i]=-V[i];
+  let xa=rad(X),wa=rad(W),loss=0,sx=0,sw=0;
+  xs[0]=abs(X[0])+xa;ws[0]=abs(W[0])+wa;
+  let sa=xs[0],sb=ws[0],sc=norm(Y);
+  if(!(sa<=11&&sb<=11&&sc<=11))return 0;
+  for(let i=0;i<25;i+=5){
+   let j=i/5+1;
+   let z0=0,z1=0,z2=0,z3=0,z4=0;
+   for(let a=0;a<=i;a+=5){
+    let r=i-a,m=X[a],n=W[r];
+    z0+=m*n;z1+=X[a+1]*n+m*W[r+1];z2+=X[a+2]*n+m*W[r+2];
+    z3+=X[a+3]*n+m*W[r+3];z4+=X[a+4]*n+m*W[r+4];
+   }
+   X[i+5]=z0/j;X[i+6]=z1/j;X[i+7]=z2/j;X[i+8]=z3/j;X[i+9]=z4/j;
+   for(let a=i;a<i+5;a++){
+    Q[a-i]+=W[a]/j;
+    let J=V[a]-8*X[a];
+    if(a>i)loss+=abs(J);
+    Y[a+5]=(8*X[a]-2*Y[a]+E*J+(a===i+4?A*(V[i]-8*X[i]):0))/(64*j);
+    V[a+5]=(2*Y[a]-V[a])/(32*j);
+    W[a+5]=-V[a+5];
+   }
+   let r=rad(X,i+5),v=rad(W,i+5);
+   xa+=r;wa+=v;xs[j]=abs(X[i+5])+r;ws[j]=abs(W[i+5])+v;
+   sa+=xs[j];sb+=ws[j];sc+=norm(Y,i+5);
+   if(!(sa<=11&&sb<=11&&sc<=11))return 0;
+   if(i>0){sx+=xs[j];sw+=ws[j]}
+  }
+  let oldY=Y[0]+rad(Y),oldV=V[0]+rad(V);
+  for(let i=5;i<30;i++){
+   let j=i%5; X[j]+=X[i];Y[j]+=Y[i];V[j]+=V[i];
+  }
+  let xm=max(xs[0],norm(X))+sx+eps, wm=max(W[0],L-V[0])+wa+sw+eps;
+  let r=0,dx=xa*wa+eps;
+  for(let j=0;j<=5;j++){r+=ws[5-j];dx+=xs[j]*r/6}
+  let dy=A*loss/64+(8*xs[5]+2*norm(Y,25)+f*(ws[5]+8*xs[5]))/384+eps;
+  let dv=(2*norm(Y,25)+ws[5])/192+eps;
+  if(!(dx<1&&dy<.05&&dv<.05&&xm<10))return 0;
+  let y1=(ry+dy+f*(rv+dv)/64)*1024/1023+eps, v1=rv+dv+y1/16+eps;
+  let den=1-max(0,wm+v1+2*g*(rx+.25)/255)-2*g*xm/255;
+  if(!(den>.2))return 0;
+  let tx=(rx+dx+xm*v1)/den+eps;
+  if(!(tx<rx+.25))return 0;
+  let ty=y1+2*g*tx*16/255+eps,tv=rv+dv+ty/16+eps;
+  den=1-wm-tv;
+  if(!(den>.2))return 0;
+  rx=rx/den+(dx+xm*tv)/min(1,den)+eps;
+  ry=ry*32/33+dy+g*tx/8+f*tv/64+eps;
+  rv=rv*32/33+dv+ty/16+eps;
+  rq+=tv+ws[5]/6+eps;
+  if(!(max(rx,ry,rv)<1&&xm+tx+eps<10))return 0;
+  let G=comp(xm+tx+eps,e,f);
+  if(!(G<32))return 0;
+  let xx=X[0]+rad(X)+rx+eps, U=(Y[0]+rad(Y)+ry)*64+eps,B=(V[0]+rad(V)+rv)*32+eps;
+  if((k+1)*(k+1)*(1-e)>=40425){ // (2 pi * 32)^2 > 40425
+   let yu=oldY+ty+g*(xm+tx)/8+f*14/64+eps;
+   if(!(xm+tx+eps<1/128||yu+eps<y/64||oldV+tv+yu/16+eps<b/32))return 0;
+  }
+  if(xx<1/128){
+   crossed=true;
+   if(G<1/64)return 1;
+   if(excl(U,B,b,l,e,f))return 2;
+   if(k===127&&l>=3.625&&V[0]-rad(V)-rv>U/32+eps)
+     return tail(k+1,L,dL,U,B,ry,rv,rq,b,l,e,f,xx);
+  }
+  if(crossed&&X[0]-rad(X)-rx>1/128+eps)return 3;
+ }
+ return 0;
+}
+
+// Precompute lower bounds on the two integrated homogeneous kernels.
+const ia=[],ib=[],ic=[],id=[],ie=[],ig=[],ih=[],ii=[];
+let ep=1;
+for(let k=1;k<=896;k++){
+ ep*=em;
+ let s=k/32;
+ ia[k]=max(0,1-ep-1e-8);ib[k]=max(0,1-ep*(1+s)-1e-8);
+ ic[k]=max(0,1-ep*(1+s+s*s/2)-1e-8);
+ id[k]=max(0,1-ep*(1+s+s*s/2+s*s*s/6)-1e-8);
+ let term=1,t=1;
+ for(let j=1;j<=7;j++){
+  term*=s/j;t+=term;
+  if(j>=4)[ie,ig,ih,ii][j-4][k]=max(0,1-ep*t-1e-8);
+ }
+}
+function tail(t,L,dL,U,B,ry,rv,rq,b,l,e,f,last){
+ for(let k=1;k<=896;k++){
+  let a=32*(ia[k]+e*(ic[k]+e*(ie[k]+e*ih[k]))),r=64*(ib[k]+e*(id[k]+e*(ig[k]+e*ii[k])));
+  let z=Q[0]+k*L-a*V[0]-r*Y[0]+a*rv+r*ry+rq+1e-7;
+  for(let i=1;i<5;i++)z+=abs(Q[i]+(i===1?k*dL:0)-a*V[i]-r*Y[i]);
+  let h=max(-128,min(z,0))/128;
+  let v=1+h*(1+h*(1+h*(1+h/4)/3)/2);
+  for(let i=0;i<7;i++)v*=v;
+  let x=v/128+eps,w=max(x,last);last=x;
+  if((t+k)*(t+k)*(1-e)>=40425&&!(w<1/128))return 0;
+  w=min(w,1/128);
+  let F=256*w*(1-e)+f*max(2,U,B);
+  B=(B+U/32)*em+(1-(em-2*eps)*33/32)*F+1e-8;
+  U=U*em+(1-(em-2*eps))*F+1e-8;
+  let G=comp(w,e,f);
+  if(!(G<32&&max(U,B)<512&&min(U,B)>=0))return 0;
+  if(G<1/64)return 4;
+  if(excl(U,B,b,l,e,f))return 5;
+ }
+ return 0;
+}
+let worst=0,attempt=0,failed=0,cut=0;
+function solve(l,u,b,c,y,z,e,f,d){
+ if(b>=u||c*(u*u+2*u+1-e)+1e-7<2*(1-f)||z*(u+1)+1e-7<2*(1-f))return;
+ if(d%2===0){
+  let [a,w]=limits(l,u,b,c,e,f);
+  y=max(y,a);z=min(z,w);
+ }
+ if(y>z){cut++;return}
+ attempt++;
+ let r=pulse(l,u,b,c,y,z,e,f);
+ if(r){stats[r]++;worst=max(worst,d);return}
+ if(d>=18){
+  if(failed++<2) report([l,u,b,c,y,z,e,f]);
+  if(failed>5)throw Error();return;
+ }
+ let h=(u-l),v=c-b,rw=(z-y)*.85,a=(f-e)*2.5,m=max(h,v,rw,a);
+ if(m===v){
+  solve(l,u,b,(b+c)/2,y,z,e,f,d+1);
+  solve(l,u,(b+c)/2,c,y,z,e,f,d+1);
+ }else if(m===h){
+  solve(l,(l+u)/2,b,c,y,z,e,f,d+1);
+  solve((l+u)/2,u,b,c,y,z,e,f,d+1);
+ }else if(m===a){
+  solve(l,u,b,c,y,z,e,(e+f)/2,d+1);
+  solve(l,u,b,c,y,z,(e+f)/2,f,d+1);
+ }else{
+  solve(l,u,b,c,y,(y+z)/2,e,f,d+1);
+  solve(l,u,b,c,(y+z)/2,z,e,f,d+1);
+ }
+}
+function segment(i,j,o=46,p=72){
+ for(let n=i;n<j;n++){
+  for(let a=o;a<p;a+=4)
+   for(let b=0;b<=n;b++)
+    solve(n/8,(n+1)/8,b/8,(b+1)/8,0,2,a/128,min(p,a+4)/128,0);
+ }
+ report([i,j,o,p,stats,attempt,cut,worst,failed]);
+}
+function report(z){if(typeof text==="function")text(z);else console.log(z)}
+
+for(const seg of [[20,23],[23,29],[29,40],[40,56],[56,98]]) {
+  stats.fill(0);attempt=cut=failed=worst=0;
+  segment(...seg);assert(!failed);
 }
 ```
 
