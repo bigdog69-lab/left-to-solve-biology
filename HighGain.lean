@@ -17,8 +17,6 @@ namespace Bio.wilhelm_heinrich_oscillator_unique_limit_cycle.HighGain
 
 def mass (a d : ℝ) (l n p : ℝ → ℝ) (t : ℝ) := l t + n t / d + p t / (a*d)
 
-variable {a d : ℝ} {u l n p : ℝ → ℝ}
-
 structure Shifted (a d : ℝ) (u l n p : ℝ → ℝ) : Prop where
   ha : 0 < a
   hd : 0 < d
@@ -27,7 +25,7 @@ structure Shifted (a d : ℝ) (u l n p : ℝ → ℝ) : Prop where
   eqs : ∀ t, HasDerivAt l (n t) t ∧ HasDerivAt n (p t-d*n t) t ∧
       HasDerivAt p (u t*l t-a*p t) t
 
-theorem mass_deriv (h : Shifted a d u l n p) (t : ℝ) :
+theorem mass_deriv {a d : ℝ} {u l n p : ℝ → ℝ} (h : Shifted a d u l n p) (t : ℝ) :
     HasDerivAt (mass a d l n p) (u t*l t/(a*d)) t := by
   obtain ⟨dl, dn, dp⟩ := h.eqs t
   apply ((dl.add (dn.div_const d)).add (dp.div_const (a*d))).congr_deriv
@@ -36,7 +34,7 @@ theorem mass_deriv (h : Shifted a d u l n p) (t : ℝ) :
   field_simp
   ring
 
-theorem outside_growth (h : Shifted a d u l n p) {s t : ℝ} (hst : s ≤ t) :
+theorem outside_growth {a d : ℝ} {u l n p : ℝ → ℝ} (h : Shifted a d u l n p) {s t : ℝ} (hst : s ≤ t) :
     Real.log (mass a d l n p t) - Real.log (mass a d l n p s) ≤
       ∫ x in s..t, u x / (a*d) := by
   let M := mass a d l n p
@@ -87,7 +85,7 @@ theorem multiplier_bound {ρ b T G area A : ℝ}
 
 /-- O4 on a positive shifted trajectory. Its norm is one at s₀.
 The pulse data and integral tail bounds are separate assumptions. -/
-theorem full_traversal (h : Shifted a d u l n p)
+theorem full_traversal {a d : ℝ} {u l n p : ℝ → ℝ} (h : Shifted a d u l n p)
     {ρ b T s₀ s₁ G area A : ℝ}
     (hρ : 0 < ρ) (hA : 0 < A)
     (harea : 2*A < area) (hmass : area ≤ b*T*A)

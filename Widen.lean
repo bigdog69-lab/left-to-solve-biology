@@ -81,35 +81,33 @@ structure Orbit where
 
 namespace Orbit
 
-variable (o : Orbit)
+def dq (o : Orbit) (t : ℝ) := o.U t - o.p - o.q t - o.q t ^ 2
+def dU (o : Orbit) (t : ℝ) := o.x t - (1 + o.q t) * o.U t
+def ddq (o : Orbit) (t : ℝ) := o.dU t - (1 + 2 * o.q t) * o.dq t
+def ddU (o : Orbit) (t : ℝ) := o.x t * o.v t - (1 + o.q t) * o.dU t - o.U t * o.dq t
+def E (o : Orbit) (t : ℝ) := o.dU t * o.v t - o.dq t * o.a t
 
-def dq (t : ℝ) := o.U t - o.p - o.q t - o.q t ^ 2
-def dU (t : ℝ) := o.x t - (1 + o.q t) * o.U t
-def ddq (t : ℝ) := o.dU t - (1 + 2 * o.q t) * o.dq t
-def ddU (t : ℝ) := o.x t * o.v t - (1 + o.q t) * o.dU t - o.U t * o.dq t
-def E (t : ℝ) := o.dU t * o.v t - o.dq t * o.a t
-
-theorem hdq (t : ℝ) : HasDerivAt o.dq (o.ddq t) t := by
+theorem hdq (o : Orbit) (t : ℝ) : HasDerivAt o.dq (o.ddq t) t := by
   apply ((((o.hU t).sub_const o.p).sub (o.hq t)).sub ((o.hq t).pow 2)).congr_deriv
   simp only [ddq, dq, dU]
   ring
 
-theorem hdU (t : ℝ) : HasDerivAt o.dU (o.ddU t) t := by
+theorem hdU (o : Orbit) (t : ℝ) : HasDerivAt o.dU (o.ddU t) t := by
   apply ((o.hx t).sub (((o.hq t).const_add 1).mul (o.hU t))).congr_deriv
   simp only [ddU, dq, dU]
   ring
 
-theorem hE (t : ℝ) :
+theorem hE (o : Orbit) (t : ℝ) :
     HasDerivAt o.E (o.x t * o.v t ^ 2 - (1 + o.q t) * o.E t) t := by
   apply (((o.hdU t).mul (o.hv t)).sub ((o.hdq t).mul (o.ha t))).congr_deriv
   simp only [E, ddq, ddU]
   ring
 
-theorem perE : Periodic o.E o.T := by
+theorem perE (o : Orbit) : Periodic o.E o.T := by
   intro t
   simp only [E, dq, dU, o.perx t, o.perv t, o.pera t, o.perq t, o.perU t]
 
-theorem posE (t : ℝ) : 0 < o.E t := by
+theorem posE (o : Orbit) (t : ℝ) : 0 < o.E t := by
   let f := fun t => o.E t * o.W t
   let g := fun t => o.x t * o.v t ^ 2 * o.W t
   have hf : ∀ u, HasDerivAt f (g u - f u) u := by
@@ -126,10 +124,10 @@ theorem posE (t : ℝ) : 0 < o.E t := by
     simp only [f, o.perE u, o.perW u]
   exact (mul_pos_iff_of_pos_right (o.posW t)).mp (filter_pos o.posT pf hf hg ⟨u, gp⟩ t)
 
-theorem critical {t : ℝ} (h : o.dq t = 0) : 0 < o.ddq t * o.v t := by
+theorem critical (o : Orbit) {t : ℝ} (h : o.dq t = 0) : 0 < o.ddq t * o.v t := by
   simpa only [ddq, E, h, mul_zero, zero_mul, sub_zero] using o.posE t
 
-theorem moving_slope : ∃ t, o.dq t ≠ 0 := by
+theorem moving_slope (o : Orbit) : ∃ t, o.dq t ≠ 0 := by
   obtain ⟨t, ht⟩ := o.trough
   refine ⟨t, ?_⟩
   intro hz
@@ -164,33 +162,32 @@ structure Variation (o : Orbit) where
       rate t * (o.q t * o.a t - o.U t * o.v t)) t
 
 namespace Variation
-variable {o : Orbit} (z : Variation o)
 
-def D (t : ℝ) := o.dq t * z.UI t - o.dU t * z.qI t
-def R (t : ℝ) := o.dq t * z.yI t - o.v t * z.qI t
-def F (t : ℝ) := z.D t * o.W t ^ 2 / o.E t
+def D {o : Orbit} (z : Variation o) (t : ℝ) := o.dq t * z.UI t - o.dU t * z.qI t
+def R {o : Orbit} (z : Variation o) (t : ℝ) := o.dq t * z.yI t - o.v t * z.qI t
+def F {o : Orbit} (z : Variation o) (t : ℝ) := z.D t * o.W t ^ 2 / o.E t
 def forcing (o : Orbit) (t : ℝ) := o.x t * o.dq t ^ 2 * o.W t ^ 3 / o.E t ^ 2
 
-theorem lin (t : ℝ) :
+theorem lin {o : Orbit} (z : Variation o) (t : ℝ) :
     o.v t * z.UI t - o.a t * z.qI t + o.dq t * z.vI t - o.dU t * z.yI t = 0 := by
   have h := (z.orig t).unique (z.prod t)
   rw [z.fact t] at h
   unfold Orbit.dq Orbit.dU
   linear_combination h
 
-theorem cofactor (t : ℝ) :
+theorem cofactor {o : Orbit} (z : Variation o) (t : ℝ) :
     o.E t * z.R t = o.dq t ^ 2 * o.W t + o.v t ^ 2 * z.D t := by
   unfold Orbit.E R D
   rw [← z.orient t]
   linear_combination -(o.v t * o.dq t) * z.lin t
 
-theorem hD (t : ℝ) :
+theorem hD {o : Orbit} (z : Variation o) (t : ℝ) :
     HasDerivAt z.D (o.x t * z.R t - (2 + 3 * o.q t) * z.D t) t := by
   apply (((o.hdq t).mul (z.hUI t)).sub ((o.hdU t).mul (z.hqI t))).congr_deriv
   simp only [Orbit.ddq, Orbit.ddU, D, R]
   ring
 
-theorem hF (t : ℝ) :
+theorem hF {o : Orbit} (z : Variation o) (t : ℝ) :
     HasDerivAt z.F (forcing o t - z.F t) t := by
   have he := o.posE t
   apply (((z.hD t).mul ((o.hW t).pow 2)).div (o.hE t) he.ne').congr_deriv
@@ -198,12 +195,12 @@ theorem hF (t : ℝ) :
   field_simp
   linear_combination (o.x t * o.W t ^ 2) * z.cofactor t
 
-theorem perF : Periodic z.F o.T := by
+theorem perF {o : Orbit} (z : Variation o) : Periodic z.F o.T := by
   intro t
   simp only [F, D, Orbit.dq, Orbit.dU, o.perE t, o.perW t, o.perx t, o.perq t,
     o.perU t, z.perqI t, z.perUI t]
 
-theorem posD (t : ℝ) : 0 < z.D t := by
+theorem posD {o : Orbit} (z : Variation o) (t : ℝ) : 0 < z.D t := by
   have hn (u : ℝ) : 0 ≤ forcing o u := by
     unfold forcing
     have hx := o.posx u
@@ -223,7 +220,7 @@ theorem posD (t : ℝ) : 0 < z.D t := by
 /-- The determinant q' δ(q') − q'' δq is strictly positive. The rate
 of the time shift cancels, since δ(q') means variation of the physical
 derivative evaluated at the shifted time. -/
-theorem widening (t : ℝ) :
+theorem widening {o : Orbit} (z : Variation o) (t : ℝ) :
     0 < o.dq t * (z.UI t - (1 + 2 * o.q t) * z.qI t) - o.ddq t * z.qI t := by
   have h := z.posD t
   unfold D at h

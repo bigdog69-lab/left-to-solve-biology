@@ -103,7 +103,6 @@ theorem coefficient {b p m d k q v : ℝ} (hb : 0 < b) (hb' : b ≤ 1/8)
   field_simp
   linarith only [h]
 
-
 private theorem denom_deriv (d k q : ℝ) :
     HasDerivAt (fun x => denom d k (1+x)) (2*(1+q)+d) q := by
   have hs : HasDerivAt (fun x : ℝ => 1+x) 1 q := (hasDerivAt_id' q).const_add 1

@@ -31,20 +31,18 @@ noncomputable def RecoverY (k p : ℝ) (v : Path) : Path := fun t => (k-v t)/p
 noncomputable def RecoverZ (k p b q : ℝ) (v a : Path) : Path :=
   fun t => (b*(k-v t)-a t)/(p*q)
 
-variable {h p b d q : ℝ} {x y z v a : Path}
-
-private theorem undo (k b : ℝ) (hp : 0 < p) (hq : 0 < q) (y z : Path) :
+private theorem undo {p q : ℝ} (k b : ℝ) (hp : 0 < p) (hq : 0 < q) (y z : Path) :
     RecoverY k p (First k p y) = y ∧
     RecoverZ k p b q (First k p y) (Second k p b q y z) = z := by
   constructor <;> funext t <;> simp only [First, Second, RecoverY, RecoverZ] <;> field_simp <;> ring
 
-private theorem redo (k b : ℝ) (hp : 0 < p) (hq : 0 < q) (v a : Path) :
+private theorem redo {p q : ℝ} (k b : ℝ) (hp : 0 < p) (hq : 0 < q) (v a : Path) :
     First k p (RecoverY k p v) = v ∧
     Second k p b q (RecoverY k p v) (RecoverZ k p b q v a) = a := by
   constructor <;> funext t <;> simp only [First, Second, RecoverY, RecoverZ] <;>
     field_simp <;> ring
 
-theorem toScalar (hp : 0 < p) (hq : 0 < q) (hc : IsCycle h p b d q x y z) :
+theorem toScalar {h p b d q : ℝ} {x y z : Path} (hp : 0 < p) (hq : 0 < q) (hc : IsCycle h p b d q x y z) :
     ScalarCycle (h-d) p b d q x (First (h-d) p y) (Second (h-d) p b q y z) := by
   obtain ⟨pos, derivs, ⟨T, hT, per⟩, ⟨s, t, ne⟩⟩ := hc
   refine ⟨?_, ?_, ⟨T, hT, ?_⟩, ⟨s, t, ?_⟩⟩
@@ -77,7 +75,7 @@ theorem toScalar (hp : 0 < p) (hq : 0 < q) (hc : IsCycle h p b d q x y z) :
     have hz : z s = z t := by rw [← ez]; unfold RecoverZ; rw [hv, ha]
     exact ne.elim nx (fun e => e.elim (fun g => g hy) (fun g => g hz))
 
-theorem fromScalar (hp : 0 < p) (hq : 0 < q) (hc : ScalarCycle (h-d) p b d q x v a) :
+theorem fromScalar {h p b d q : ℝ} {x v a : Path} (hp : 0 < p) (hq : 0 < q) (hc : ScalarCycle (h-d) p b d q x v a) :
     IsCycle h p b d q x (RecoverY (h-d) p v) (RecoverZ (h-d) p b q v a) := by
   obtain ⟨pos, derivs, ⟨T, hT, per⟩, ⟨s, t, ne⟩⟩ := hc
   refine ⟨?_, ?_, ⟨T, hT, ?_⟩, ⟨s, t, ?_⟩⟩
@@ -112,7 +110,7 @@ theorem fromScalar (hp : 0 < p) (hq : 0 < q) (hc : ScalarCycle (h-d) p b d q x v
     have ha : a s = a t := by rw [← ea]; unfold Second First; rw [hy, hz]
     exact ne.elim nx (fun e => e.elim (fun g => g hv) (fun g => g ha))
 
-theorem cycle_iff_scalar (hp : 0 < p) (hq : 0 < q) :
+theorem cycle_iff_scalar {h p b d q : ℝ} {x y z : Path} (hp : 0 < p) (hq : 0 < q) :
     IsCycle h p b d q x y z ↔
     ScalarCycle (h-d) p b d q x (First (h-d) p y) (Second (h-d) p b q y z) := by
   refine ⟨toScalar hp hq, fun hc => ?_⟩
@@ -126,7 +124,7 @@ def OneOrbit (C : Path → Path → Path → Prop) : Prop :=
       u t = x (t+τ) ∧ v t = y (t+τ) ∧ w t = z (t+τ)
 
 /-- Equivalent uniqueness questions, with no change to the translation witness. -/
-theorem oneOrbit_iff_scalar (hp : 0 < p) (hq : 0 < q) :
+theorem oneOrbit_iff_scalar {h p b d q : ℝ} (hp : 0 < p) (hq : 0 < q) :
     OneOrbit (IsCycle h p b d q) ↔ OneOrbit (ScalarCycle (h-d) p b d q) := by
   constructor
   · rintro ⟨x, y, z, hc, hu⟩
@@ -148,12 +146,11 @@ theorem oneOrbit_iff_scalar (hp : 0 < p) (hq : 0 < q) :
     rw [← ey, ← ez]
     simp only [RecoverY, RecoverZ, hx, hv, ha, and_self]
 
-
 /-! ## Reduction to two dimensionless parameters -/
 
 noncomputable def change (S c : ℝ) (x : Path) : Path := fun t => c * x (t / S)
 
-private theorem change_scalar {k p b d q S c P D : ℝ}
+private theorem change_scalar {x v a : Path} {k p b d q S c P D : ℝ}
     (hs : 0 < S) (hc : 0 < c) (matchRate : p*d = c*S^2*(P*D))
     (hcy : ScalarCycle (S*k) p (S*b) d (S*q) x v a) :
     ScalarCycle k P b D q (change S c x) (change S (1/S) v) (change S (1/S^2) a) := by
@@ -215,7 +212,7 @@ private theorem one_change {k p b d q S c P D : ℝ}
 and r = the first filter rate divided by the same sum. -/
 def Reduced (m r : ℝ) : Prop := OneOrbit (ScalarCycle m r r 1 (1-r))
 
-theorem normalize (hp : 0 < p) (hb : 0 < b) (hd : 0 < d) (hq : 0 < q) :
+theorem normalize {h p b d q : ℝ} (hp : 0 < p) (hb : 0 < b) (hd : 0 < d) (hq : 0 < q) :
     OneOrbit (IsCycle h p b d q) ↔ Reduced ((h-d)/(b+q)) (b/(b+q)) := by
   rw [oneOrbit_iff_scalar hp hq]
   unfold Reduced

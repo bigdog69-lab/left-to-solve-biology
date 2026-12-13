@@ -10,21 +10,20 @@ No differentiated moment identity is assumed.
 noncomputable section
 namespace Bio.wilhelm_heinrich_oscillator_unique_limit_cycle.Period
 open Widen Coefficient Function MeasureTheory
-variable {o : Orbit} (z : Variation o)
 
-def A (t : ℝ) := (o.U t - o.p) * z.yI t - (1 + o.q t) * z.qI t -
+def A {o : Orbit} (z : Variation o) (t : ℝ) := (o.U t - o.p) * z.yI t - (1 + o.q t) * z.qI t -
   z.UI t - (1 + o.q t)*z.vI t
-def Rdot (t : ℝ) := 2*(o.dq t * z.vI t - o.a t * z.qI t) - (1+2*o.q t)*z.R t
+def Rdot {o : Orbit} (z : Variation o) (t : ℝ) := 2*(o.dq t * z.vI t - o.a t * z.qI t) - (1+2*o.q t)*z.R t
 def P (p q : ℝ) := (1+q)*(q^2+q+p)
 def P' (p q : ℝ) := 3*q^2+4*q+1+p
 
-theorem hR (hy : ∀ t, HasDerivAt z.yI (z.vI t + z.rate t * o.v t) t) (t : ℝ) :
+theorem hR {o : Orbit} (z : Variation o) (hy : ∀ t, HasDerivAt z.yI (z.vI t + z.rate t * o.v t) t) (t : ℝ) :
     HasDerivAt z.R (Rdot z t) t := by
   apply (((o.hdq t).mul (hy t)).sub ((o.hv t).mul (z.hqI t))).congr_deriv
   simp only [Orbit.ddq, Rdot, Variation.R]
   linear_combination -z.lin t
 
-theorem hA {m : ℝ}
+theorem hA {o : Orbit} (z : Variation o) {m : ℝ}
     (motion : ∀ t, o.q t * o.a t - o.U t * o.v t = -o.a t - o.p * o.v t - o.x t + o.p * m)
     (hy : ∀ t, HasDerivAt z.yI (z.vI t + z.rate t * o.v t) t)
     (hvI : ∀ t, HasDerivAt z.vI (z.aI t + z.rate t * o.a t) t) (t : ℝ) :
@@ -35,7 +34,7 @@ theorem hA {m : ℝ}
   simp only [Orbit.dq, Orbit.dU, P, P', z.fact t]
   linear_combination -z.rate t * motion t
 
-theorem split {m : ℝ}
+theorem split {o : Orbit} (z : Variation o) {m : ℝ}
     (motion : ∀ t, o.q t * o.a t - o.U t * o.v t = -o.a t - o.p * o.v t - o.x t + o.p * m)
     (t : ℝ) :
     (P o.p (o.q t)-o.p*m)*z.qI t - o.dq t*A z t =
@@ -53,10 +52,10 @@ private theorem weighted_algebra {p m d q Q e u A₀ R R' D w w' h h' : ℝ}
   rw [hh]
   linear_combination e*he + Q*hd - w'*hs
 
-def prim (d k t : ℝ) := psi d k (o.q t)*A z t +
+def prim {o : Orbit} (z : Variation o) (d k t : ℝ) := psi d k (o.q t)*A z t +
   (theta d k (o.q t)/2 - psi d k (o.q t))*z.R t
 
-private theorem prim_derivative {m d k : ℝ}
+private theorem prim_derivative {o : Orbit} (z : Variation o) {m d k : ℝ}
     (he : (1+d)*(d^2+d+o.p) = o.p*m) (hk : k = d^2+d+o.p)
     (motion : ∀ t, o.q t * o.a t - o.U t * o.v t = -o.a t - o.p * o.v t - o.x t + o.p * m)
     (hy : ∀ t, HasDerivAt z.yI (z.vI t + z.rate t * o.v t) t)
@@ -91,9 +90,10 @@ private theorem prim_derivative {m d k : ℝ}
   simp only [Function.comp_apply, Pi.sub_apply]
   exact weighted_algebra e2 e3 (theta_eq hden) (split z motion t)
 
-theorem estimate {b m d : ℝ} (hb : 0 < b) (hb' : b ≤ 1/8) (hp : o.p = b*(1-b))
-    (hm : m ≤ 3) (hd : 0 < d) (he : (1+d)*(d^2+d+o.p) = o.p*m)
-    (hq : ∀ t, -b < o.q t) (hv : ∀ t, o.dq t < (b+o.q t)*(m-b-o.q t))
+theorem estimate_of_weight {o : Orbit} (z : Variation o) {m d : ℝ} (hp0 : 0 < o.p) (hd : 0 < d) (he : (1+d)*(d^2+d+o.p) = o.p*m)
+    (hs0 : ∀ t, 0 < 1+o.q t)
+    (weight : ∀ t, 0 < -(1+o.q t)*deriv (psi d (d^2+d+o.p)) (o.q t) +
+      o.dq t*deriv (theta d (d^2+d+o.p)) (o.q t))
     (motion : ∀ t, o.q t * o.a t - o.U t * o.v t = -o.a t - o.p * o.v t - o.x t + o.p * m)
     (py : Periodic z.yI o.T) (pv : Periodic z.vI o.T)
     (hy : ∀ t, HasDerivAt z.yI (z.vI t + z.rate t * o.v t) t)
@@ -101,7 +101,6 @@ theorem estimate {b m d : ℝ} (hb : 0 < b) (hb' : b ≤ 1/8) (hp : o.p = b*(1-b
     (ce : Continuous z.rate) :
     (∫ t in (0:ℝ)..o.T, (z.qI t + o.q t * z.rate t)) < d*(∫ t in (0:ℝ)..o.T, z.rate t) := by
   let k := d^2+d+o.p
-  have hp0 : 0 < o.p := by rw [hp]; exact mul_pos hb (by linarith only [hb'])
   have per : Periodic (prim z d k) o.T := by
     intro t
     simp only [prim, A, Variation.R, Orbit.dq, o.perU t, o.perq t, o.perv t, z.perqI t,
@@ -119,12 +118,12 @@ theorem estimate {b m d : ℝ} (hb : 0 < b) (hb' : b ≤ 1/8) (hp : o.p = b*(1-b
   have inc : StrictMono (fun t => prim z d k t - F t) := by
     apply strictMono_of_deriv_pos
     intro t
-    have hs : 0 < 1+o.q t := by linarith only [hq t,hb']
+    have hs : 0 < 1+o.q t := hs0 t
     have den : 0 < denom d k (1+o.q t) := by unfold denom k; positivity
     have hw : 0 < -deriv (psi d k) (o.q t) := by
       rw [(psi_deriv den).deriv, neg_neg]
       positivity
-    have hw' := weight_positive hb hb' hp hm hd he (show k = d^2+d+o.p from rfl) (hq t) (hv t)
+    have hw' := weight t
     have hr : 0 ≤ z.R t := by
       have pos := z.posD t
       have pos' := o.posW t
@@ -146,6 +145,20 @@ theorem estimate {b m d : ℝ} (hb : 0 < b) (hb' : b ≤ 1/8) (hp : o.p = b*(1-b
   rw [intervalIntegral.integral_sub (cf.intervalIntegrable _ _) (cd.intervalIntegrable _ _),
     intervalIntegral.integral_const_mul] at hn
   exact sub_neg.mp hn
+
+theorem estimate {o : Orbit} (z : Variation o) {b m d : ℝ} (hb : 0 < b) (hb' : b ≤ 1/8) (hp : o.p = b*(1-b))
+    (hm : m ≤ 3) (hd : 0 < d) (he : (1+d)*(d^2+d+o.p) = o.p*m)
+    (hq : ∀ t, -b < o.q t) (hv : ∀ t, o.dq t < (b+o.q t)*(m-b-o.q t))
+    (motion : ∀ t, o.q t * o.a t - o.U t * o.v t = -o.a t - o.p * o.v t - o.x t + o.p * m)
+    (py : Periodic z.yI o.T) (pv : Periodic z.vI o.T)
+    (hy : ∀ t, HasDerivAt z.yI (z.vI t + z.rate t * o.v t) t)
+    (hvI : ∀ t, HasDerivAt z.vI (z.aI t + z.rate t * o.a t) t)
+    (ce : Continuous z.rate) :
+    (∫ t in (0:ℝ)..o.T, (z.qI t + o.q t * z.rate t)) < d*(∫ t in (0:ℝ)..o.T, z.rate t) := by
+  have hp0 : 0 < o.p := by rw [hp]; exact mul_pos hb (by linarith only [hb'])
+  exact estimate_of_weight z hp0 hd he (fun t => by linarith only [hq t,hb'])
+    (fun t => weight_positive hb hb' hp hm hd he rfl (hq t) (hv t))
+    motion py pv hy hvI ce
 
 #print axioms estimate
 end Bio.wilhelm_heinrich_oscillator_unique_limit_cycle.Period

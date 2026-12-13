@@ -128,9 +128,7 @@ structure Arcs (o : Orbit) (mid : ℝ) where
 
 namespace Arcs
 
-variable {o : Orbit} {mid : ℝ} (a : Arcs o mid)
-
-theorem local_turn (t : ℝ) (ht : t ∈ Icc a.l (a.l+o.T)) (hz : o.dq t = 0) :
+theorem local_turn {o : Orbit} {mid : ℝ} (a : Arcs o mid) (t : ℝ) (ht : t ∈ Icc a.l (a.l+o.T)) (hz : o.dq t = 0) :
     t = 0 ∨ t = mid := by
   have hn : o.v t ≠ 0 := right_ne_zero_of_mul (o.critical hz).ne'
   have left : a.l < t := ht.1.lt_of_ne (fun e => hn (e ▸ a.vl))
@@ -140,9 +138,7 @@ theorem local_turn (t : ℝ) (ht : t ∈ Icc a.l (a.l+o.T)) (hz : o.dq t = 0) :
   · exact False.elim (hn (by rw [h, a.vr]))
   · exact .inr (one_turn o a.second ⟨h,right⟩ a.descent hz a.peak)
 
-include a
-
-theorem all_turns (t : ℝ) (hz : o.dq t = 0) :
+theorem all_turns {o : Orbit} {mid : ℝ} (a : Arcs o mid) (t : ℝ) (hz : o.dq t = 0) :
     o.q t = o.q 0 ∨ o.q t = o.q mid := by
   have per : Periodic (fun x => (o.q x, o.dq x)) o.T := by
     intro x
@@ -154,7 +150,7 @@ theorem all_turns (t : ℝ) (hz : o.dq t = 0) :
   exact (a.local_turn x ⟨hx.1.le, hx.2⟩ (hq.symm.trans hz)).imp
     (congrArg o.q) (congrArg o.q)
 
-theorem regular (t : ℝ) (ht : t ∈ Ioo 0 o.T) (hne : t ≠ mid) :
+theorem regular {o : Orbit} {mid : ℝ} (a : Arcs o mid) (t : ℝ) (ht : t ∈ Ioo 0 o.T) (hne : t ≠ mid) :
     o.dq t ≠ 0 ∧ o.q 0 < o.q t ∧ o.q t < o.q mid := by
   have hz : o.dq t ≠ 0 := by
     intro eq
@@ -333,8 +329,8 @@ theorem gain_charts {b : ℝ} {C : ℝ → ℝ → Prop}
   refine ⟨data.unstable, ?_⟩
   intro m hm hc
   obtain ⟨M, R, θ, u, hM, hR, hd, ⟨n⟩, he⟩ := data.neutral m hm hc
-  exact ⟨M, R, θ, u, hM, hR, hd, inequalities (lt_min hb (sub_pos.mpr hb'))
-    ((min_le_left _ _).trans_lt hb') hm n, he⟩
+  exact ⟨M, R, θ, u, hM, hR, hd, multiplier_slope_negative (inequalities (lt_min hb (sub_pos.mpr hb'))
+    ((min_le_left _ _).trans_lt hb') hm n), he⟩
 
 /-- A conditional reduction to the exact proposed type. The oscillator's
 chart and orbit construction, the region bounds, the compactness of each

@@ -36,7 +36,7 @@ private lemma ratio_at_turn {f u : ℝ → ℝ} {x a : ℝ} (hf : HasDerivAt f 0
   simp only [slope_def_field, fz, uz, sub_zero]
   exact div_div_div_cancel_right₀ hn _ _
 
-private lemma arc {f g u a Q V e : ℝ → ℝ} {l r : ℝ}
+lemma arc {f g u a Q V e : ℝ → ℝ} {l r : ℝ}
     (hlr : l < r)
     (df : ∀ t, HasDerivAt f (g t * u t) t)
     (du : ∀ t, HasDerivAt u (a t) t)

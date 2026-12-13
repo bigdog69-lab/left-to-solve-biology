@@ -28,13 +28,11 @@ private theorem periodic_max {w d : ℝ → ℝ} {T : ℝ} (ht : 0 < T)
   have localmax : IsLocalMax w s := Filter.Eventually.of_forall maxi
   exact ⟨s, localmax.hasDerivAt_eq_zero (der s), maxi⟩
 
-variable (o : Orbit) {m b : ℝ}
+private def L (o : Orbit) (b t : ℝ) := b + o.q t
+private def z (o : Orbit) (b m t : ℝ) := b * (m - o.v t) - o.a t
+private def S (o : Orbit) (b m t : ℝ) := o.z b m t - o.U t - o.L b t ^ 2 / 2
 
-private def L (b t : ℝ) := b + o.q t
-private def z (b m t : ℝ) := b * (m - o.v t) - o.a t
-private def S (b m t : ℝ) := o.z b m t - o.U t - o.L b t ^ 2 / 2
-
-private theorem positive_S (hb' : b ≤ 1/8) (hp : o.p = b*(1-b))
+private theorem positive_S (o : Orbit) {m b : ℝ} (hb' : b ≤ 1/8) (hp : o.p = b*(1-b))
     (hq : ∀ t, -b < o.q t)
     (htan : ∀ t, o.q t * o.a t - o.U t * o.v t =
       -o.a t - o.p * o.v t - o.x t + o.p * m) (t : ℝ) :
@@ -73,7 +71,7 @@ private theorem peak_ratio {x U dx dU : ℝ → ℝ} {T : ℝ} (ht : 0 < T)
   obtain ⟨u, hu, hmax⟩ := periodic_max ht per der
   exact ⟨u, (div_eq_zero_iff.mp hu).resolve_right (pow_ne_zero _ (pos u).ne'), hmax⟩
 
-private theorem ratio_x (hb : 0 < b) (hb' : b ≤ 1/8) (hp : o.p = b*(1-b))
+private theorem ratio_x (o : Orbit) {m b : ℝ} (hb : 0 < b) (hb' : b ≤ 1/8) (hp : o.p = b*(1-b))
     (hU : ∀ t, 0 < o.U t) (hq : ∀ t, -b < o.q t)
     (htan : ∀ t, o.q t * o.a t - o.U t * o.v t =
       -o.a t - o.p * o.v t - o.x t + o.p * m) (t : ℝ) :
@@ -103,7 +101,7 @@ private theorem ratio_x (hb : 0 < b) (hb' : b ≤ 1/8) (hp : o.p = b*(1-b))
   linarith only [hv]
 
 /-- The growth bound on q in L9, stated for the remaining interval b ≤ 1/8. -/
-theorem barrier (hb : 0 < b) (hb' : b ≤ 1/8) (hp : o.p = b*(1-b))
+theorem barrier (o : Orbit) {m b : ℝ} (hb : 0 < b) (hb' : b ≤ 1/8) (hp : o.p = b*(1-b))
     (hU : ∀ t, 0 < o.U t) (hq : ∀ t, -b < o.q t)
     (htan : ∀ t, o.q t * o.a t - o.U t * o.v t =
       -o.a t - o.p * o.v t - o.x t + o.p * m) (t : ℝ) :

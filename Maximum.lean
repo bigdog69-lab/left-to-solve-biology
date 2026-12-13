@@ -6,8 +6,8 @@ import Mathlib.Topology.Order.Compact
 /-!
 The fixed-ratio maximum argument for the Wilhelm–Heinrich oscillator.
 
-The two differential inequalities and the existence of the local charts are
-inputs. The proofs below deduce the strict sign, the existence of a failing
+First deduce the strict sign from two differential inequalities. The charts
+need only that sign, also allowing the shifted chord. Derive a failing
 cycle at a higher gain from either kind of chart, and the contradiction with
 compactness. The last theorem relates these hypotheses to the proposed type.
 -/
@@ -33,7 +33,7 @@ structure GainCharts (C : ℝ → ℝ → Prop) : Prop where
     ∃ R : ℝ → ℝ, R m = r ∧ ContinuousAt R m ∧ ∀ᶠ x in 𝓝 m, C x (R x)
   neutral : ∀ m : ℝ, 1 < m → C m 1 →
     ∃ (M R θ : ℝ → ℝ) (u : ℝ), M 0 = m ∧ R 0 = 1 ∧
-      HasDerivAt R u 0 ∧ NeutralInequalities u ∧
+      HasDerivAt R u 0 ∧ u < 0 ∧
       ∀ᶠ t in 𝓝 (0 : ℝ), C (M t) (R t) ∧ 0 < θ t ∧
         HasDerivAt M (θ t * (1 - R t)) t
 
@@ -53,7 +53,7 @@ theorem higher_gain_of_neutral {C : ℝ → ℝ → Prop} (data : GainCharts C)
     {m : ℝ} (hm : 1 < m) (hc : C m 1) :
     ∃ x r : ℝ, m < x ∧ C x r ∧ 1 < r := by
   obtain ⟨M, R, θ, u, hm0, hr0, hd, hs, h⟩ := data.neutral m hm hc
-  have hleft := left_above_one hr0 hd (multiplier_slope_negative hs)
+  have hleft := left_above_one hr0 hd hs
   have he := hleft.and (h.filter_mono nhdsWithin_le_nhds)
   obtain ⟨a, ha, hsub⟩ := mem_nhdsLT_iff_exists_Ioo_subset.mp he
   change a < 0 at ha
