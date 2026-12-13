@@ -14,17 +14,44 @@ noncomputable def charMatrix (N : Fin 5 → Fin 5 → ℤ) (ε δ : ℝ) (z : �
 
 end Five
 
-open Five
+/-- Part (a). On a full support of size five, there is no outside
+target. This is the five-active-vertex case singled out by the question.
+The result holds for real legal parameters. -/
+def Five.cliqueRule : Prop :=
+  ∀ (N : Fin 5 → Fin 5 → ℤ) (ε δ θ : ℝ) (x : Fin 5 → ℝ),
+    (∀ i, N i i = 0) → (∀ i j, N i j = 0 ∨ N i j = 1) →
+    0 < ε → 0 < δ → ε < δ / (1 + δ) → 0 < θ →
+    (∀ i, 0 < x i) →
+    (∀ i, x i = max 0 (θ + ∑ j, Five.weight N ε δ i j * x j)) →
+    (∀ z : ℂ, (Five.charMatrix N ε δ z).det = 0 → z.re < 0) →
+    ∀ i j, N i j = 0
 
-/-- Part (a) only. A 1 in N i j represents a missing arc j → i.
-Every linearly stable full-support fixed point on five neurons is
-supported on a clique, automatically target-free on all five vertices.
-The weights may be real. The question for smaller supports is already
-known and the standard-parameter existence question is separate. -/
-theorem Bio.ctln_target_free_clique_smallest_counterexample.statement (N : Fin 5 → Fin 5 → ℤ) (ε δ θ : ℝ) (x : Fin 5 → ℝ)
-    (hdiag : ∀ i, N i i = 0) (hbits : ∀ i j, N i j = 0 ∨ N i j = 1)
-    (he : 0 < ε) (hd : 0 < δ) (hl : ε < δ / (1 + δ)) (_hθ : 0 < θ)
-    (hx : ∀ i, 0 < x i)
-    (hfix : ∀ i, x i = max 0 (θ + ∑ j, weight N ε δ i j * x j))
-    (hst : ∀ z : ℂ, (charMatrix N ε δ z).det = 0 → z.re < 0) :
-    ∀ i j, N i j = 0 := by sorry
+namespace Nine
+
+/-- Standard CTLN weights. N i j = 1 means j → i is missing. -/
+noncomputable def weight (N : Fin 9 → Fin 9 → ℤ) (i j : Fin 9) : ℝ :=
+  if i = j then 0 else if N i j = 1 then -1-(1/2) else -1+(1/4)
+
+/-- Characteristic matrix zI − J with J = −I + W. -/
+noncomputable def charMatrix (N : Fin 9 → Fin 9 → ℤ) (z : ℂ) :
+    Matrix (Fin 9) (Fin 9) ℂ :=
+  Matrix.of fun i j => (if i = j then z+1 else 0) - (weight N i j : ℂ)
+
+/-- A nine-vertex example at ε = 1/4, δ = 1/2 and θ = 1.
+All vertices are active, so there are no off-support inequalities.
+A missing arc between distinct vertices rules out a clique. -/
+def standardExample (N : Fin 9 → Fin 9 → ℤ) (x : Fin 9 → ℝ) : Prop :=
+  (∀ i, N i i = 0) ∧
+  (∀ i j, N i j = 0 ∨ N i j = 1) ∧
+  (∃ i j, i ≠ j ∧ N i j = 1) ∧
+  (∀ i, 0 < x i) ∧
+  (∀ i, x i = max 0 (1 + ∑ j, weight N i j * x j)) ∧
+  (∀ z : ℂ, (charMatrix N z).det = 0 → z.re < 0)
+
+end Nine
+
+/-- Five active neurons require a clique. At the standard weights a
+counterexample exists with nine active neurons. The latter is an
+existence claim and makes no minimality assertion at those weights. -/
+theorem Bio.ctln_target_free_clique_smallest_counterexample.statement :
+    Five.cliqueRule ∧ ∃ (N : Fin 9 → Fin 9 → ℤ) (x : Fin 9 → ℝ), Nine.standardExample N x := by sorry
