@@ -1,4 +1,4 @@
-import Mathlib
+import Mathlib.Analysis.Calculus.Deriv.Basic
 
 /-!
 # The Wilhelm–Heinrich oscillator
