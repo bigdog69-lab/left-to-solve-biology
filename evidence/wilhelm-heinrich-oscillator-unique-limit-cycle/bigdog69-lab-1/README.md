@@ -1,4 +1,4 @@
-# Uniqueness of the Wilhelm–Heinrich cycle for comparable rates, near onset and at high gain
+# Uniqueness of the Wilhelm–Heinrich cycle for rates within a factor of two, near onset and at high gain
 
 **Partial result for [the project question](https://lefttosolve.com/biology/p/wilhelm-heinrich-oscillator-unique-limit-cycle).** Assume all rates are positive. Set
 
@@ -8,15 +8,15 @@ k=\kappa_1-\kappa_4,\quad S=\kappa_3+\kappa_5,\quad
 \lambda=\frac{k}{\max(\kappa_3,\kappa_5)},\quad K=\frac{2k}{S}.
 $$
 
-**Main result of this revision.** If $k>S$ and the slower of the two filter rates is at least 90% of the faster, there is exactly one nonconstant positive periodic orbit up to a time shift. It is hyperbolic and attracting. This includes **every gain above onset** when $\kappa_3=\kappa_5$. The condition on the rates is equivalent to
+**Main result of Round 4.** If $k>S$ and neither filter rate is more than twice the other, there is exactly one nonconstant positive periodic orbit up to time translation. It is hyperbolic and attracting. This covers **every gain above onset**, including the endpoints of the following ratio interval.
 
 $$
-\frac9{10}\le\frac{\kappa_3}{\kappa_5}\le\frac{10}9,
-\qquad\text{or equivalently}\qquad
-\eta=\left(\frac{\kappa_3-\kappa_5}{S}\right)^2\le\frac1{361}.
+\frac{1}{2}\le\frac{\kappa_3}{\kappa_5}\le2
+\quad\Longleftrightarrow\quad
+\eta=\left(\frac{\kappa_3-\kappa_5}{S}\right)^2\le\frac{1}{9}.
 $$
 
-Parts D and E fill the intermediate range left by the [previous version](https://github.com/bigdog69-lab/left-to-solve-biology/tree/3feef13f7af5d9231e34fb17f9e173f180a989b2/evidence/wilhelm-heinrich-oscillator-unique-limit-cycle/bigdog69-lab-1). They use a common frequency estimate and a section that every cycle must cross, respectively. All parts prove stability for **any** possible cycle in their stated range, then use the global argument in A1 or C7 to deduce uniqueness.
+The [previous revision](https://github.com/bigdog69-lab/left-to-solve-biology/tree/dd8404fd9682c1b10794ffa2ecd6eea5152137ae/evidence/wilhelm-heinrich-oscillator-unique-limit-cycle/bigdog69-lab-1) reached $9/10\le\kappa_3/\kappa_5\le10/9$. The main changes concern intermediate gains. Part D normalizes the frequency. Fixing the phase of the first harmonic frees a test coefficient and sharpens the adjoint estimate. Part E subdivides the rate interval, tracks the coupling between the two filter errors, and keeps two additional terms of the homogeneous response to control the tail. Both parts prove strict transverse stability for **any** possible cycle. The global argument in C7 then gives uniqueness.
 
 The claimed interval $[1,1]$ counts nonconstant positive periodic orbits up to time translation **only in the union** of the following regions. In fact, the unique cycle in each case is hyperbolic and attracting.
 
@@ -25,14 +25,14 @@ The claimed interval $[1,1]$ counts nonconstant positive periodic orbits up to t
 | A | $0<\delta\le p/(5+32p)$ | Fourier bounds on the variational equation and a quartic identity |
 | B | $0<p\le 1/1600$, $0<\delta\le 1/10000$ | Period, energy and fourth-moment estimates uniform as one filter slows down |
 | C | $\lambda\ge7$ | A forced pulse and a uniform bound of $1/2$ on both transverse multiplier moduli |
-| D | $\eta\le 1/361$, $2+1/27\le K\le 107/40$ | An angular estimate, two harmonics and bounds on all remaining modes |
-| E | $\eta\le 1/361$, $85/32\le K\le 59/8$ | Validated enclosures of the dynamics and the system on minors |
+| D | $\eta\le 1/9$, $2+1/28\le K\le 11/4$ | An angular estimate, two harmonics and bounds on all remaining modes |
+| E | $\eta\le 1/9$, $11/4\le K\le 75/8$ | Validated enclosures of the dynamics and the system on minors |
 
 ### How the intervals meet
 
-For $\eta\le1/361$, set $c=1-\eta=4p$. In the common coordinate $K=2+2\delta$, A extends to $2+c/(10+16c)\ge2+1/27$. D ends at $107/40=2.675$, above the start of E at $85/32=2.65625$. Finally $\lambda=K/(1+\sqrt\eta)$, so C starts by $K=7(1+1/19)=140/19<59/8$. All shared endpoints are included. Thus A, D, E and C together establish the main result.
+For $\eta\le1/9$, set $c=1-\eta=4p\ge8/9$. In the common coordinate $K=2+2\delta$, A extends to $2+c/(10+16c)\ge2+4/109>2+1/28$. D ends at $11/4$, where E begins. Finally $\lambda=K/(1+\sqrt\eta)$, so C starts by $K=7(1+1/3)=28/3<75/8$. All shared endpoints are included. Thus A, D, E and C together establish the main result.
 
-In particular, **every positive filter-rate ratio** is covered for $0<\delta\le10^{-4}$. Indeed $p/(5+32p)$ increases with $p$ and at $p=1/1600$ equals $1/8032>10^{-4}$. Thus the combined near-onset condition can also be written as $0<\delta\le\max\{10^{-4},p/(5+32p)\}$. Part C also holds for every ratio. The original question remains open outside the union above. For example, the ratio $\kappa_3/\kappa_5=1/2$ with $k/S=2$ lies in none of these regions.
+In particular, **every positive filter-rate ratio** is covered for $0<\delta\le10^{-4}$. Indeed $p/(5+32p)$ increases with $p$ and at $p=1/1600$ equals $1/8032>10^{-4}$. Thus the combined near-onset condition can also be written as $0<\delta\le\max\{10^{-4},p/(5+32p)\}$. Part C also holds for every ratio. The original question remains open outside the union above. For example, the ratio $\kappa_3/\kappa_5=1/3$ with $k/S=2$ lies in none of these regions.
 
 ### Rational boxes and replay
 
@@ -43,8 +43,9 @@ In coordinates $(u_3,u_5)=(\kappa_3/k,\kappa_5/k)$, write $t=u_3+u_5$. Then $\de
 * C contains $[1/10,1/7]^2$.
 * D contains $[0.38,0.40]^2$.
 * E contains $[0.24,0.26]^2$, including equal rates at $k/S=2$.
+* E also contains $[1/6,1/5]\times[3/10,1/3]$. At the corner $(1/6,1/3)$ we have $\kappa_3/\kappa_5=1/2$ and $k/S=2$, a case left open by Round 3.
 
-Run **python3 -I run.py** under Python 3.12 with NumPy as in the project environment. NumPy is used only for integer and Boolean arrays in Part E. All numerical comparisons use integers or exact fractions. The script checks polynomial identities in Parts A and B, inequalities on whole parameter intervals, and the examples above. The analytic arguments below and [Smith's global convergence theorem](https://arxiv.org/pdf/1109.5204) are essential to the claim. This uses the verification contract's equivalent-argument option. We prove strict transverse stability of every possible cycle and use the connectedness of the complement of the equilibrium's stable manifold. No numerical search for individual cycles is needed. The analytic proof requires human review and has not been formalized in Lean.
+Run **python3 -I run.py** under Python 3.12 with NumPy as in the project environment. NumPy is used only for integer and Boolean arrays in Part E. All numerical comparisons use integers or exact fractions. The new checks include 4,104 phase inequalities, 1,200 frequency and rate rectangles, and 352,382 boxes on the common section. Each check bounds a whole interval or box, with explicit interpolation bounds between angular nodes. The script checks polynomial identities in Parts A and B, inequalities on whole parameter intervals, and the examples above. The analytic arguments below and [Smith's global convergence theorem](https://arxiv.org/pdf/1109.5204) are essential to the claim. This uses the verification contract's equivalent-argument option. We prove strict transverse stability of every possible cycle and use the connectedness of the complement of the equilibrium's stable manifold. No numerical search for individual cycles is needed. The analytic proof requires human review and has not been formalized in Lean.
 
 ### Related contributions
 
@@ -1022,16 +1023,15 @@ The second line decreases on $R\ge R_0\ge1$ and its value at $R_0$ is less than 
 
 [Smith's Theorem 1.1(c)](https://arxiv.org/pdf/1109.5204) applies since $\lambda>1+\mu$. In his notation the variables are $(x/\mu,V,y/\mu)$ with parameters $k_{\rm Smith}=\lambda$, $k_3=\mu$, $k_5=1$ (equivalently, his equations follow by substituting these variables directly). Every point of the open positive orthant outside the one-dimensional stable manifold of the equilibrium converges to a cycle. This complement is nonempty and path connected. Indeed for an endpoint outside the manifold, the possible other ends of segments meeting it lie on rays through the manifold. These have volume zero, being covered by countably many Lipschitz images of bounded rectangles, using compact smooth arcs of the manifold and bounded radial parameters. For two given endpoints choose a common intermediate point outside both null sets. The two segments remain in the convex orthant. By local Poincaré stability and continuity of the flow, every cycle has an open basin. These disjoint basins cover that connected complement, so exactly one cycle occurs. With $a$ denoting the larger original filter rate as in C1, periodic orbits correspond back to the original concentrations because $(D+\kappa_3/a)V$ solves a stable filter with positive input $x$, hence is positive on every such orbit.
 
-## D. Nearly equal rates through normalized gain 2.675
+## D. Rates within a factor of two through normalized gain 2.75
 
-Put $a_0=S/2$, $K=k/a_0$ and $c=\kappa_3\kappa_5/a_0^2$. In this section assume
+Put $a_0=S/2$, $K=k/a_0$, $c=\kappa_3\kappa_5/a_0^2$, $r=\sqrt c$. In this section assume
 
 $$
-1-\varepsilon=c_0\le c\le1,\quad \varepsilon=1/361,\qquad
-1/27\le d=K-2\le D=27/40.
+8/9\le c\le1,\qquad 1/28\le d=K-2\le D=3/4.
 $$
 
-This range overlaps Part A, which reaches $d=c/(10+16c)\ge1/27$ at these rate ratios. We prove uniqueness and strict transverse stability. The idea is to use the tangent solution twice. Its angle gives a lower bound on frequency for any cycle failing strict stability. Its energy then controls the higher Fourier modes in terms of the first. The resulting inequality on the first two harmonics contradicts the equation on minors.
+Part A reaches $d=c/(10+16c)\ge4/109>1/28$ here. To cover unequal rates we measure frequency and the logarithmic derivative of a positive solution of the system on minors in units of $r$. This keeps the energy identity and its cutoff between the first and second harmonics independent of the rates. A free imaginary coefficient on the first harmonic sharpens the resulting inequality.
 
 ### D1. Tangent and adjoint
 
@@ -1041,7 +1041,7 @@ $$
 x'=px,\qquad y'=cx-\alpha y,\qquad V'=y-\beta V.
 $$
 
-These are C1's coordinates up to constant factors. Indeed in time $\alpha t$ the variables $(cx/\alpha^3,y/\alpha^2,V/\alpha)$ have the C1 equations with $\lambda=K/\alpha$, $\mu=\beta/\alpha$. The single-crest argument there only requires a nonconstant positive cycle. Write $T$ for its least period, $w=2\pi/T$ and $\langle\cdot\rangle$ for period averages. In particular,
+In time $\alpha t$ the variables $(cx/\alpha^3,y/\alpha^2,V/\alpha)$ have the C1 equations with $\lambda=K/\alpha$, $\mu=\beta/\alpha$. Fix any nonconstant positive cycle of least period $T$ and write $\langle\cdot\rangle$ for period averages. By C1, $p$ has exactly two transverse zeros per period. Moreover,
 
 $$
 p''+2p'+cp=c(K-x),\quad p'''+2p''+cp'+cxp=0,\quad
@@ -1054,11 +1054,13 @@ $$
 G_1'=-\beta G_1+G_2,\quad G_2'=-\alpha G_2+G_3,\quad G_3'=-2G_3+cxG_1.
 $$
 
-Their system has a strictly positive solution of multiplier $\rho\ge1$. Its first coordinate $W$ satisfies $(\partial_t^2+2\partial_t+c)(\partial_t+2)W=cxW$. Thus $q=W'/W>-\beta\ge-1$ is periodic, $\langle q\rangle\ge0$ and
+Their system has a strictly positive solution of multiplier $\rho\ge1$. Its first coordinate $W$ satisfies $(\partial_t^2+2\partial_t+c)(\partial_t+2)W=cxW$. Thus $q=W'/W>-\beta$ is periodic with $\langle q\rangle\ge0$. Set $Q=q/r>-1$ and use dots for differentiation in $\tau=rt$. Expanding the equation for $W$ gives
 
 $$
-c(x-2)=q''+4q'+(4+c)q+\tfrac32(q^2)' +(4+q)q^2,\qquad
-(4+c)\langle q\rangle+\langle(4+q)q^2\rangle=cd.
+\begin{aligned}
+x-2&=r\ddot Q+4\dot Q+(r+4/r)Q+\tfrac32 r\,\tfrac{d}{d\tau}(Q^2)+(4+rQ)Q^2,\\
+d&=(r+4/r)\langle Q\rangle+\langle(4+rQ)Q^2\rangle .
+\end{aligned}
 \tag{D1}
 $$
 
@@ -1068,46 +1070,45 @@ $$
 p''-q p'+[c+2q+q^2+q']p=0.
 $$
 
-With $U=p'+qp$ we have $p'=U-qp$, $U'=2qU-(c+2q+3q^2)p$. Write $\theta$ for a continuous argument of $(p,-U)$. It increases by $2\pi$ per period since $p$ has exactly two transverse zeros and $\theta'=1$ there. Directly,
+With $U=\dot p+Qp$ we have $\dot p=U-Qp$, $\dot U=2QU-(1+2Q/r+3Q^2)p$. Write $\theta$ for a continuous argument of $(p,-U)$. It increases by $2\pi$ per period since $p$ has exactly two transverse zeros and $\dot\theta=1$ there. Directly,
 
 $$
-\theta'=F(2\theta,q)+(c-1)\cos^2\theta,\quad
-F(s,q)=1+(1+\cos s+1.5\sin s)q+1.5(1+\cos s)q^2.
+\dot\theta=F_r(2\theta,Q),\qquad
+F_r(s,Q)=1+((1+\cos s)/r+1.5\sin s)Q+1.5(1+\cos s)Q^2.
 $$
 
 ### D2. A frequency bound
 
-Define $J(s)=1+10^{-4}\sum_{j=1}^6(a_j\cos js+b_j\sin js)$ with coefficient pairs
-$(-1723,-847),(-389,2572),(-137,-1191),(-202,102),(359,-25),(-135,60)$. The function **phase** inside **check_harmonic** verifies
+Use $r_0=47/50\le r\le1$. Define $J(s)=1+10^{-5}\sum_{j=1}^6(a_j\cos js+b_j\sin js)$ with the six integer pairs in **phase** in **check_harmonic**. We verify
 
 $$
-J(s)F(s,q)+0.1766[(4+q)q^2-D]-0.9944q>0.62
+J(s)F_r(s,Q)+0.17446[(4+rQ)Q^2-D]-1.05586Q>0.6
 \tag{D2}
 $$
 
-for every $q\ge-1$ and every $s$. It tests the angles with $(\cos s,\sin s)=\pm(1-t^2,2t)/(1+t^2)$, $t=i/256$, $-256\le i\le256$, leaving a margin $0.006(1+q^2)$. Adjacent angles differ by at most $1/128$. Summing absolute coefficients shows $|J|<2$, $|J'|<2$, $|J''|<5$. Also $|F|\le6(1+q^2)$ and $|F'|,|F''|\le3(1+q^2)$ for angle derivatives since $2.5|q|+1.5q^2\le3(1+q^2)$. Hence $|(JF)''|\le48(1+q^2)$. Linear interpolation costs at most this bound times $(1/128)^2/8$, and replacing $F$ by $F+(c-1)\cos^2\theta$ at $s=2\theta$ costs at most $2\varepsilon$. The sum stays within the margin.
+for $Q\ge-1$ and every $s$. The expression is affine in $r$ and $1/r$ treated independently, so the four endpoint combinations suffice. At the nodes $(\cos s,\sin s)=\pm(1-t^2,2t)/(1+t^2)$, $t=i/256$, $-256\le i\le256$, the code checks the cubic inequality with an extra margin $0.0005(1+Q^2)$. Adjacent angles differ by at most $1/128$. Summing absolute coefficients gives $|J|<2$, $|J'|<2$, $|J''|<6$. Also $|F_r|\le6(1+Q^2)$ and $|F_r'|,|F_r''|\le3(1+Q^2)$ for angle derivatives. Hence $|(JF_r)''|\le54(1+Q^2)$. Linear interpolation costs at most this bound times $(1/128)^2/8$, within the margin.
 
-Average the resulting inequality along the orbit. The average of $J(2\theta)\theta'$ is $w$ by integration, and the remaining terms on the left average to a nonpositive number by (D1). Thus $w>0.62$. Also $w\le\sqrt c$ by the energy identity for $p$ and its zero mean.
+The average of $J(2\theta)\dot\theta$ is the normalized frequency $v=2\pi/(rT)$ by integration. The remaining terms on the left of (D2) average to a nonpositive number by (D1). Thus $v>0.6$. Also $v\le1$ by the energy identity for $p$ and its zero mean.
 
 ### D3. Eliminate the higher harmonics
 
-Let $x_j=\langle x e^{-ijwt}\rangle$ and define
+Let $x_j=\langle x e^{-ijv\tau}\rangle$ and define
 
 $$
-A_j(w)=\frac{c}{c-j^2w^2+2ijw},\qquad
-g_j=(j^2 w^2-c)|A_j|^2,\qquad G=-g_1.
+A_j=\frac1{r(1-j^2v^2)+2ijv},\qquad
+g_j=(j^2v^2-1)|A_j|^2,\qquad G=-g_1 .
 $$
 
-For $j\ne0$, the Fourier coefficient of $p$ is $-A_jx_j$. By Parseval,
+For $j\ne0$, the Fourier coefficient of $p/r$ is $-A_j x_j$. By Parseval,
 
 $$
-\sum_{j\ge2}g_j|x_j|^2=G |x_1|^2.
+\sum_{j\ge2}g_j|x_j|^2=G|x_1|^2 .
 $$
 
-Each $g_j$ on the left is positive. Hence $x_1\ne0$ by nonconstancy, and we shift time to make $x_1>0$ real. Put $B_j=A_{-j}+A_{j+1}$. The first harmonic of $x'=px$, with $x_0=K$, gives
+Each $g_j$ on the left is positive. Thus $x_1\ne0$ by nonconstancy, and we shift time to make $x_1>0$ real. Put $B_j=A_{-j}+A_{j+1}$. The first harmonic of $\dot x=(p/r)x$, with $x_0=K$, gives
 
 $$
-(iw+K A_1)x_1=-\sum_{j\ge1} B_j x_{j+1}\overline{x_j}.
+(iv+K A_1)x_1=-\sum_{j\ge1} B_j x_{j+1}\overline{x_j}.
 \tag{D3}
 $$
 
@@ -1115,97 +1116,90 @@ All series converge absolutely by smoothness. For $j\ge2$ set
 
 $$
 c_j=\frac{|B_j|^2}{g_jg_{j+1}}
-=\frac1{c^2}\left[4+\frac{(2j+1)^2 w^4+4w^2}{(j^2w^2-c)((j+1)^2w^2-c)}\right].
+=4r^2+\frac{(2j+1)^2v^4r^2+4v^2}{(j^2v^2-1)((j+1)^2v^2-1)}.
 $$
 
-These constants decrease with $w$ and with $j$. For the former divide numerator and denominator of the fraction by $w^4$, and for the latter divide by $j^2(j+1)^2$. Choose $R,T_j>0$ such that $T_j+c_j/(4T_{j+1})\le R$ for $j\ge2$, taking $T_j=T_8$ beyond index eight. With $u_j=\sqrt{g_j}|x_j|$, bound each $\sqrt{c_j}u_j u_{j+1}$ by $c_j u_j^2/(4T_{j+1})+T_{j+1}u_{j+1}^2$. The sum for $j\ge2$ is at most $RG x_1^2-T_2g_2|x_2|^2$.
+These constants increase with $r$ and decrease with $v$ and $j$, as seen by dividing the fraction by $v^4$ or by $j^2(j+1)^2$. Choose $R,T_j>0$ with $T_j+c_j/(4T_{j+1})\le R$ for $j\ge2$, taking $T_j=T_8$ beyond index eight. With $u_j=\sqrt{g_j}|x_j|$, bound each $\sqrt{c_j}u_j u_{j+1}$ by $c_j u_j^2/(4T_{j+1})+T_{j+1}u_{j+1}^2$. The sum for $j\ge2$ is at most $RG x_1^2-T_2 g_2|x_2|^2$.
 
-Multiply (D3) by $E=e+if$ with $|E|\le1$, $e,f\ge0$, take real parts and retain a fraction $0\le h\le1$ of the $j=1$ term. Complete the square in $|x_2|$ for the rest and divide by $x_1$. This proves
+Multiply (D3) by $E=e+if$ with $|E|\le1$, $e,f\ge0$, take real parts and retain a term $\operatorname{Re}(b_2 x_2)x_1$ from the first summand. Complete the square in $|x_2|$ for the remainder and divide by $x_1$. Since $x_1$ is real, this proves
 
 $$
-\operatorname{Re}[E(iw+K A_1)]\le a x_1+\operatorname{Re}[-hEB_1(w)x_2],
-\qquad
-a\ge RG+\frac{(1-h)^2|B_1|^2}{4T_2g_2}.
+\operatorname{Re}[E(iv+K A_1)]\le\operatorname{Re}(b_1 x_1+b_2 x_2),\qquad
+\operatorname{Re} b_1\ge RG+\frac{|E B_1+b_2|^2}{4 T_2 g_2}.
 \tag{D4}
 $$
 
-### D4. Bounds for a closed frequency interval
+Here the condition on $b_1$ suffices for the inequality and $\operatorname{Im}b_1$ is free.
 
-The program covers $[0.62,1]$ by 400 intervals $[l,r]$ (width $0.0005$ up to $0.64$, then $0.001$), with midpoint $m$ and half-width $\eta$. The choices $E,R,h$ in **check** are witnesses. For $c_j$ it takes $w=l$, replaces $1/c^2$ by $1/c_0^2$ and sets $c=1$ inside the brackets. With these upper estimates it checks $T_8(R-T_8)\ge c_8/4$, then uses $T_j=R-c_j/(4T_{j+1})$. For $G$ it uses $(1-l^2)/(1+l^2)^2$, since $c-w^2\ge0$ and $|A_1|\le1/(1+w^2)$. In choosing $a$ it uses
+### D4. Bounds on a closed rectangle
 
-$$
-\frac{|B_1|^2}{g_2}
-=\frac{(2c-5w^2)^2+4w^2}{((c-w^2)^2+4w^2)(4w^2-c)}
-$$
-
-with both numerator terms bounded above by endpoint maxima and denominator bounded below by $(\max(0,c_0-l^2)^2+4l^2)(4l^2-1)$. Indeed $(c-z)^2+4z$ increases with $z\ge0$ and $|c-l^2|\ge\max(0,c_0-l^2)$.
-
-Write $A_j^*,B_j^*$ for the symbols with $c=1$. We have $|A_j-A_j^*|\le\gamma:=3\varepsilon/(4c_0)$ by subtraction. In fact with $z=j^2w^2$, $(c-z)^2+4z\ge c^2(1+z)^2$ and the modulus of the difference numerator is $(1-c)\sqrt{z^2+4z}\le(3/4)\varepsilon(1+z)^2$. To check the latter, $9(1+z)^4-16(z^2+4z)\ge9-28z+38z^2>0$. Now $\operatorname{Re}[E(iw+K A_1^*)]$ decreases with $w$, since both $(1-w^2)/(1+w^2)^2$ and $2w/(1+w^2)^2$ decrease here. Its lower bound at $r$ is $2n-rf+nd\ge0$ where $n=\operatorname{Re}(EA_1^*(r))$.
-
-Multiply (D4) by $c$, use this lower bound with factor $c_0$ and replace $-hEB_1(w)$ by $v=-hEB_1^*(m)$. Thus
+The program covers $[0.6,1]\times[0.94,1]$ in $(v,r)$ by 1,200 rectangles $[l,u]\times[P,Q_*]$ of widths $0.002,0.01$. Denote the midpoints by $m,r_*$ and half-widths by $\delta_v,\delta_r$. Choices in **check** are witnesses. Evaluate $c_j$ at $(l,Q_*)$, check $T_8(R-T_8)\ge c_8/4$, then use $T_j=R-c_j/(4T_{j+1})$. For $G$ use its maximum at $(l,P)$ and for $g_2$ use the lower bound $(4l^2-1)/(Q_*^2(4u^2-1)^2+16u^2)$. Set $b_2=-hE B_1(m,r_*)$, $0\le h\le1$. Then $|E B_1+b_2|$ is bounded by
 
 $$
-c_0(2n-rf+nd)\le acx_1+\operatorname{Re}(v c x_2)+\varepsilon_1,
+(1-h)|B_1(m,r_*)|+\frac{3\delta_r}{16l^2}
++\delta_v\left(\frac{2\sqrt{1+u^2}}{P^2(1-l^2)^2+4l^2}
++\frac{4\sqrt{1+4u^2}}{P^2(1-4l^2)^2+16l^2}\right).
 $$
 
-where
+Indeed $|\partial_r A_j|\le |1-j^2v^2|/(4j^2v^2)$, and $|\partial_v A_j|=2|j|\sqrt{1+r^2j^2v^2}\,|A_j|^2$ with $|A_j|$ decreasing in $v$. Set $\operatorname{Re}b_1$ using these upper estimates in (D4).
+
+For a lower bound on the left of (D4) take $2n-uf+nd$ where
 
 $$
-\begin{aligned}
-\varepsilon_1={}&(2+D)\gamma\\
-&+h\left[2\gamma+\eta\left(\frac4{(1+4l^2)^{3/2}}+\frac2{(1+l^2)^{3/2}}\right)\right]
-\left[(\sqrt{25+24r^2+16r^4}+\varepsilon)\sqrt{D/6}+D\sqrt{1+r^2}\right].
-\end{aligned}
+n=e\operatorname{Re}A_1(u,P)-f\operatorname{Im}A_1(u,Q_*).
 $$
 
-The factor multiplying $\eta$ bounds $|(B_1^*)'|$. The final bracket bounds $|cx_2|$ by (D1), using $|q_2|\le\sqrt{D/6}$ from Parseval and $|4+q+3iw|\le(4+q)\sqrt{1+r^2}$.
+Indeed $\operatorname{Re}A_1$ increases with $r$ since $r(1-v^2)<2v$, while $-\operatorname{Im}A_1$ decreases with $r$. Both decrease with $v$, using $r^2(1-v^2)(1+3v^2)-4v^2\le(1-3v^2)(1+v^2)<0$ for the latter.
 
 ### D5. An upper bound from the adjoint
 
-Set $b_1=a,b_2=v$, $D_j(w)=5-j^2w^2+4ijw$. By (D1), $ac x_1+\operatorname{Re}(v c x_2)$ is the average of
+Write $D_j=r(1-j^2v^2)+4/r+4ijv$. By (D1), the right side of (D4) is the average of
 
 $$
-L(w,s,q)=\operatorname{Re}\sum_{j=1}^2 b_j e^{-ijs}
-\left[(D_j(w)+c-1)q+(4+q+1.5ijw)q^2\right],\qquad s=wt.
+L(v,r,s,Q)=\operatorname{Re}\sum_{j=1}^2 b_j e^{-ijs}
+\left[D_j Q+(4+rQ+1.5ijrv)Q^2\right],\qquad s=v\tau.
 $$
 
-Replacing $w$ by $m$ and $c$ by 1 in the coefficients, keeping $s=wt$, costs at most
+Choose $H>0$, $0\le m_1\le5H$ as in the code. The average of $m_1 Q+H(4+rQ)Q^2$ is at most $Hd$ by (D1) since $r+4/r\ge5$. At 128 equally spaced angles starting at zero we bound from above the cubic
 
 $$
-\varepsilon_2=\varepsilon(a+|v|)\sqrt{D/3}+\eta[(5a+12|v|)\sqrt{D/3}+(a/2+|v|)D]
+L(m,r_*,s,Q)-m_1 Q-H(4+r_*Q)Q^2\qquad (Q\ge-1).
 $$
 
-in the average by $|D_1'|\le5$, $|D_2'|\le12$ and $\langle q^2\rangle\le D/3$.
-
-Choose $H>0$, $0\le m_1\le(4+c_0)H$ as in the code. The average of $m_1q+H(4+q)q^2$ is at most $Hd$. At each of 128 equally spaced angles $s$ starting at zero, the code bounds from above the following cubic for all $q\ge-1$,
+Let $S_*$ be the mean of the node bounds. Use upper bounds $A,B$ for $|b_1|,|b_2|$, and $M=\sqrt{D/3}$. We have $\langle Q^2\rangle\le M^2$, $\langle |Q|\rangle\le M$ and $\langle |Q|^3\rangle\le D/r_0$ by (D1). Replacing $v,r$ by the midpoints in the cubic coefficients, keeping $s=v\tau$, costs at most
 
 $$
-L(m,s,q)\big|_{c=1}-m_1q-H(4+q)q^2.
+\begin{aligned}
+\varepsilon_1={}&\delta_v[(5A+12B)M+(A/2+B)D]\\
+&+\delta_r[(4.6A+7.6B)M+(A/2+B)D+(A+B+H)D/r_0].
+\end{aligned}
 $$
 
-Let $S$ be the mean of the node bounds. Linear interpolation of these bounds averages to $S$. The interpolation error for $e^{-ijs}$ is at most $j^2(2\pi/128)^2/8$. Including node rounding, use $0.00032j^2$. Since $|D_1|<6$, $|D_2|<9$ and $|4+q+1.5ijm|\le(1+j/2)(4+q)$, the average error is at most
+Indeed $|\partial_vD_j|\le5,12$ and $|\partial_rD_j|\le4.6,7.6$ respectively for $j=1,2$. Linear interpolation of the node bounds averages to $S_*$. For $e^{-ijs}$ the interpolation error is at most $j^2(2\pi/128)^2/8$. Including angular rounding use $0.00032j^2$. Since $|D_1|\le6.5$, $|D_2|\le10$ and $|4+r_*Q+1.5ijr_*m|\le(1+j/2)(4+r_*Q)$, the angular error can be bounded using the **actual** $r$ as follows. Interpolate the cubic at actual $v,r$ first using the same inequalities there and (D1), then apply the midpoint error above at both adjacent nodes for each $Q$. Including coefficient rounding, the additional average error is at most
 
 $$
-\varepsilon_3=0.00032[(6a+36|v|)\sqrt{D/3}+(1.5a+8|v|)D].
+\varepsilon_2=0.00032[(6.5A+40B)M+(1.5A+8B)D]+10^{-8}.
 $$
 
-On every interval the checker verifies
+On every rectangle the checker verifies
 
 $$
-c_0(2n-rf)+\min_{1/27\le d\le D}(c_0n-H)d>S+\varepsilon_1+\varepsilon_2+\varepsilon_3.
+2n-uf+\min_{1/28\le d\le D}(n-H)d>S_*+\varepsilon_1+\varepsilon_2.
 $$
 
 This contradicts (D4). Every cycle is therefore strictly transversely stable. Section C7 gives uniqueness.
 
 ### D6. Arithmetic details
 
-For a cubic $Aq-Bq^2-Cq^3$ with $C>0$ the routine **upper** checks the endpoint $q=-1$ and the larger derivative root when applicable. With $\Delta=B^2+3AC>0$ the value at this root is $(2\Delta\sqrt\Delta-3B\Delta+B^3)/(27C^2)$. The code uses an upper square root. An extra evaluation at a stationary point outside the domain can only increase the bound.
+For a cubic $Aq-Bq^2-Cq^3$ with $C>0$ the routine **upper** checks $q=-1$ and the larger derivative root when applicable. With $\Delta=B^2+3AC>0$ the value at this root is $(2\Delta\sqrt\Delta-3B\Delta+B^3)/(27C^2)$. An upper square root is used. An extra evaluation at a stationary point outside the domain can only increase the bound.
 
-All rounding uses grid spacing $10^{-12}$. In **grid**, five half-angle steps starting at $\cos(\pi/2)$ produce the cosine of $2\pi/128$ within five grid units, since the half-angle map has derivative below one. The sine from the positive square root is within 200 grid units, using the checked lower bound $0.04$. Successive complex multiplications with component rounding give errors below $10^{-7}$ for the first and second harmonics over the 128 nodes. Indeed each step multiplies the previous error by at most $1+10^{-9}$ and adds at most $3\cdot10^{-10}$. This justifies the rounding allowance above. The angular grid in D2 uses exact rational points.
+Use the scale $N=10^{12}$. The routine takes integer coefficients at scale $N^2$ and returns an upward-rounded bound at scale $N$. In D2, $A$ rounds up, $B,C$ down at scale $N$ before multiplication by $N$ again. This bounds the cubic from above for nonnegative arguments. On $[-1,0]$ add $2/N$ to cover possible losses from the linear and cubic terms.
 
-## E. Enclosing the intermediate interval for nearly equal rates
+In **grid**, five half-angle steps starting at $\cos(\pi/2)$ produce the cosine of $2\pi/128$ within $5/N$ since the half-angle map has derivative below one. The sine from the positive square root is within $200/N$ using the checked lower bound $0.04$. Successive complex multiplications with component rounding give errors below $10^{-7}$ for the first and second harmonics at all 128 nodes. Each step multiplies the previous error by at most $1+10^{-9}$ and adds at most $3\cdot10^{-10}$. This fits the angular allowance above. Each of the three cubic coefficients in D5 also uses at most five scalar coefficients individually rounded down at scale $N$, multiplying numbers of magnitude below two. Their total average error is at most $10(M+M^2+D/r_0)/N<10^{-8}$.
 
-**Theorem.** For $85/32\le K\le59/8$ and $0\le\eta\le1/361$, the positive cycle is unique and strictly transversely stable. We use the same gain $K$ and normalized time as in D, with $\gamma$ denoting the parameter called $c$ there. Here $y$ is defined using the unit rate to keep the estimates uniform.
+## E. Enclosing the intermediate interval for rates within a factor of two
+
+**Theorem.** For $11/4\le K\le75/8$ and $0\le\eta\le1/9$, the positive cycle is unique and strictly transversely stable. We use the same gain $K$ and normalized time as in D, with $\gamma$ denoting the parameter called $c$ there. Here $y$ is defined using the unit rate to keep the estimates uniform.
 
 Set $a=(\kappa_3+\kappa_5)/2$, $t=a\,t_{\rm original}$,
 
@@ -1215,7 +1209,7 @@ K=(\kappa_1-\kappa_4)/a,\qquad
 \eta=1-\gamma=\left(\frac{\kappa_3-\kappa_5}{\kappa_3+\kappa_5}\right)^2.
 $$
 
-We take $0\le\eta\le1/H$ with $H=361$ and use $2<K\le59/8$ in the estimates below. For original concentrations $(X,Y,Z)$ set $V=\kappa_2 Y/a$, $x=\kappa_2\kappa_4\kappa_5 X/(a^3\gamma)$ and $y=V'+V$. Thus
+We divide $[0,1/9]$ into $n$ equal intervals $[\eta_-,\eta_+]=[i_0/H,(i_0+1)/H]$ with $H=9n$, $0\le i_0<n$. We use $2<K\le75/8$ in the estimates below. For original concentrations $(X,Y,Z)$ set $V=\kappa_2 Y/a$, $x=\kappa_2\kappa_4\kappa_5 X/(a^3\gamma)$ and $y=V'+V$. Thus
 
 $$
 x'=(K-V)x,\quad y'=\gamma x+\eta V-y,\quad V'=y-V,\qquad
@@ -1224,7 +1218,7 @@ $$
 
 These coordinates are invertible and $y$ is positive on a positive cycle by its filter equation. Fix any such nonconstant cycle with period $T$ minimal. The means of $x,y,V$ are all $K$. The single crest and trough of $x$ follow by C1 since the reverse-time equation for $-\Delta y$ now has right side $\gamma\Delta x-\Delta y+\eta\Delta V$, preserving all the positive links. With $p=K-V$, multiplication of $p''+2p'+\gamma p=\gamma(K-x)$ by $p$ and integration gives $\int(p')^2=\gamma\int p^2$, so $T\ge 2\pi/\sqrt\gamma$ by Wirtinger.
 
-We also have $\min V<2$. Indeed for $u=V'/V$ and $h=\gamma x/V$ we have $h=u'+u^2+2u+\gamma$ and $h'=(K-V-u)h$. As in C2, integrating gives $\int u^3=(K-2)\int u^2$. Thus $\max u>K-2$. Since $V$ is a positive linear filter of $x$ by factorization with rates $1\pm\sqrt{\eta}$, we have $V'\le(\max p)V$. This proves the claim. The same filter gives $V\ge\gamma x/(K^2+2K+\gamma)$ by integrating $x(t-s)\ge x(t)e^{-K s}$ for $s\ge0$. Hence $x<640$ by evaluation at its crest, where $V=K$. The two filter outputs are bounded by the same constant.
+We also have $\min V<2$. Indeed for $u=V'/V$ and $h=\gamma x/V$ we have $h=u'+u^2+2u+\gamma$ and $h'=(K-V-u)h$. As in C2, integrating gives $\int u^3=(K-2)\int u^2$. Thus $\max u>K-2$. Since $V$ is a positive linear filter of $x$ by factorization with rates $1\pm\sqrt{\eta}$, we have $V'\le(\max p)V$. This proves the claim. The same filter gives $V\ge\gamma x/(K^2+2K+\gamma)$ by integrating $x(t-s)\ge x(t)e^{-K s}$ for $s\ge0$. Hence $x<1152$ by evaluation at its crest, where $V=K$. The two filter outputs are bounded by the same constant.
 
 ### E1. A common section and a stopping test
 
@@ -1246,19 +1240,22 @@ $$
 X=e^{-s}x(-s)/128,\qquad Y=e^{-s}y(-s)/64,\qquad Z=e^{-s}V(-s)/32 .
 $$
 
-Then $X'=(32e^s Z-K-1)X$, $Y'=-2\gamma X-\eta Z/2$, $Z'=-2Y$. All three are positive and $X<5$. Consider a proposed bound $R$. The function **back** tests the two hypotheses $y(0)\ge R$ and $y(0)\le R$ separately. Use steps $h=1/64$ up to $s=3$. In the following rules the variables on the right denote one-sided bounds.
+Then $X'=(32e^s Z-K-1)X$, $Y'=-2\gamma X-\eta Z/2$, $Z'=-2Y$. All three are positive and $X<9$. Consider a proposed bound $R$. The function **back** tests the two hypotheses $y(0)\ge R$ and $y(0)\le R$ separately. Use steps $h=1/64$ up to $s=3$. In the following rules the variables on the right denote one-sided bounds.
 
-* For $y(0)\ge R$, start with upper $X=2/128$, lower $Y=R/64$ and upper $Z=c/32$. Put $a=h(32 e^{s+h} Z-l-1)$. An upper bound $J$ for the new $X$ is $\min(5,X(1+a+a^2))$ if $a\le1$, and 5 otherwise. Indeed $Z$ decreases and $e^a\le 1+a+a^2$ for $-1\le a\le1$ by Taylor's formula or the positive series at 1. The whole-step upper bound is $\max(X,J)$. Use lower $Y_{\rm new}=\max(0,Y-2h\max(X,J)-hZ/(2H))$, then upper $Z_{\rm new}=Z-2hY_{\rm new}$. A negative upper bound excludes the hypothesis.
-* For $y(0)\le R$, start with lower $X=2/128$, upper $Y=R/64$ and lower $Z=b/32$. Now $a=h(32e^s\max(0,Z-2hY)-u-1)$ bounds the integrated growth rate from below. Use lower $J=\min(5,X(1+a))$ and whole-step lower $\min(X,J)$, upper $Y_{\rm new}=Y-2h(1-1/H)\min(X,J)$ and lower $Z_{\rm new}=\max(0,Z-2hY)$. A negative upper bound again excludes the hypothesis.
+* For $y(0)\ge R$, start with upper $X=2/128$, lower $Y=R/64$ and upper $Z=c/32$. Put $a=h(32 e^{s+h} Z-l-1)$. An upper bound $J$ for the new $X$ is $\min(9,X(1+a+a^2))$ if $a\le1$, and 9 otherwise. Indeed $Z$ decreases and $e^a\le 1+a+a^2$ for $-1\le a\le1$ by Taylor's formula or the positive series at 1. The whole-step upper bound is $\max(X,J)$. Use lower $Y_{\rm new}=\max(0,Y-2h(1-\eta_-)\max(X,J)-h\eta_+Z/2)$, then upper $Z_{\rm new}=Z-2hY_{\rm new}$. A negative upper bound excludes the hypothesis.
+* For $y(0)\le R$, start with lower $X=2/128$, upper $Y=R/64$ and lower $Z=b/32$. Now $a=h(32e^s\max(0,Z-2hY)-u-1)$ bounds the integrated growth rate from below. Use lower $J=\min(9,X(1+a))$ and whole-step lower $\min(X,J)$, upper $Y_{\rm new}=Y-2h(1-\eta_+)\min(X,J)-h\eta_-\max(0,Z-2hY)/2$ and lower $Z_{\rm new}=\max(0,Z-2hY)$. A negative upper bound again excludes the hypothesis.
 
 In both cases the growth-rate comparison is pointwise with the constant $a/h$, justifying the intermediate extrema. Bisection retains each certified exclusion. Failure to exclude carries no assumption of existence. Empty intersections and boxes with $y_-\ge2$ may be discarded.
 
-The function **check_sections** uses nine bisections in each direction. It divides the retained $y(0)$ interval into equal pieces. Each box includes the full range $0\le\eta\le1/361$. The table gives the mesh for both $K$ and $V(0)$ and the number of boxes that go on to forward integration.
+The function **boxes** uses nine bisections in each direction and clips the remaining upper endpoint to 2. It divides the retained $y(0)$ interval into equal pieces. Each resulting box covers the entire corresponding $\eta$ interval. The table gives the common mesh for $K,V(0)$ and the number of boxes that go on to forward integration, summed over the $n$ rate intervals. All intervals are closed.
 
-| Gain $K$ | Mesh | Pieces in $y(0)$ | Boxes | Completion |
-|---|---|---|---|---|
-| $[85/32,27/8]$ | $1/64$ | 4 | 29,400 | E5 |
-| $[27/8,59/8]$ | $1/16$ | 2 | 7,496 | E6 |
+| Gain $K$ | Mesh | Pieces in $y(0)$ | $n$ | Boxes | Completion |
+|---|---|---|---|---|---|
+| $[11/4,3]$ | $1/64$ | 4 | 12 | 118,664 | E5 |
+| $[3,7/2]$ | $1/64$ | 4 | 8 | 170,716 | E5 |
+| $[7/2,4]$ | $1/32$ | 4 | 8 | 46,856 | E6 |
+| $[4,6]$ | $1/16$ | 2 | 4 | 14,178 | E6 |
+| $[6,75/8]$ | $1/8$ | 1 | 2 | 1,968 | E6 |
 
 ### E3. Enclosing the forward trajectory
 
@@ -1269,18 +1266,18 @@ $$
 \dot V_s=(2Y-V_s)/32,\quad \dot Q=W .
 $$
 
-Use four independent parameters in $[-1,1]$ to describe the initial box by midpoints and half widths, including $\eta=(1+\xi)/(2H)$ with $\xi$ the fourth parameter. Represent each state by an affine form in these parameters plus an error of known absolute radius. Let $|A|$ be the sum of the absolute values of all five coefficients, $r(A)$ the sum omitting the constant, and $A^+$ its constant plus $r(A)$. All initial forms are exact.
+Use four independent parameters in $[-1,1]$ to describe the initial box by midpoints and half widths, including $\eta=(2i_0+1+\xi)/(2H)$ with $\xi$ the fourth parameter. Represent each state by an affine form in these parameters plus an error of known absolute radius. Let $|A|$ be the sum of the absolute values of all five coefficients, $r(A)$ the sum omitting the constant, and $A^+$ its constant plus $r(A)$. All initial forms are exact.
 
 On each step build polynomials of degree five in $\tau$ with affine coefficients. Start from the current forms. For each $i=0,\ldots,4$ take the coefficient of degree $i$ of the right side, keep its constant and linear terms in the parameters, and divide by $i+1$. This gives the coefficient of degree $i+1$. Write $X_j,W_j,\ldots$ for the resulting coefficients and $\widehat X,\widehat W,\ldots$ for their sums at the new endpoint. The approximation is centered at these new forms on the next step.
 
-Here and below the grid denominator is $D=2^{29}$. Each newly computed coefficient of an affine form is rounded down within $1/D$. The resulting loss in the integrated absolute differential defect is at most $25/D$ per component, since there are five nonconstant time coefficients with five entries each and $\int_0^1 j\tau^{j-1}d\tau=1$. The integrated defects have bounds
+Here and below the grid denominator is $D=2^{28}$. Each newly computed coefficient of an affine form is rounded to nearest within $1/(2D)$. The resulting loss in the integrated absolute differential defect is at most $13/D$ per component, since there are five nonconstant time coefficients with five entries each and $\int_0^1 j\tau^{j-1}d\tau=1$. The integrated defects have bounds
 
 $$
 \begin{aligned}
-S_x&=25/D+\tfrac16\sum_{j+k\ge5}|X_j||W_k|
+S_x&=13/D+\tfrac16\sum_{j+k\ge5}|X_j||W_k|
                   +\left(\sum_j r(X_j)\right)\left(\sum_j r(W_j)\right),\\
-S_{y,0}&=25/D+|2X_5-Y_5|/192,\qquad S_v=25/D+|2Y_5-(V_s)_5|/192,\\
-S_q&=25/D+|W_5|/6 .
+S_{y,0}&=13/D+|2X_5-Y_5|/192,\qquad S_v=13/D+|2Y_5-(V_s)_5|/192,\\
+S_q&=13/D+|W_5|/6 .
 \end{aligned}
 $$
 
@@ -1288,88 +1285,111 @@ Indeed omitted terms of degree at least five in time integrate with factor at mo
 
 For the approximate $X$ use the whole-step absolute bound $M=\max(|X_0|,|\widehat X|)+\sum_{j\ge2}|X_j|$. For the approximate $W$ use the upper bound $w$ given by the larger endpoint constant plus $\sum_j r(W_j)+\sum_{j\ge2}|W_j|$. Both follow by subtracting the linear interpolation of the endpoints and using $|\tau^j-\tau|\le1$.
 
-Let $r_x,r_y,r_v,r_q$ be the incoming absolute error bounds. For the perturbation term, put $K_j=(V_s)_j-4X_j$. The extra term in $\dot Y$ is $(1+\xi)(V_s-4X)/(128H)$. The coefficient of the fourth parameter in the polynomial recurrence therefore includes the constant of $K_j$ as well as the fourth parameter coefficient of $K_j$.
-
-First allow trial absolute errors $t_x^*=r_x+\varepsilon$ and $t_y^*=r_y+1/16$ throughout the step, with $\varepsilon=1/256$ for E5 and $1/32$ for E6. Then $t_v^*=r_v+S_v+t_y^*/16$ bounds the error in $V_s$. Up to first contact with a trial limit, use
+Let $r_x,r_y,r_v,r_q$ be the incoming absolute error bounds. For the perturbation term put $K_j=(V_s)_j-4X_j$. The extra term in $\dot Y$ is $(2i_0+1+\xi)(V_s-4X)/(128H)$. Thus the polynomial recurrence takes the affine part by multiplying $K_j$ by $2i_0+1$ and adding its constant term to the coefficient of the fourth parameter. We use
 
 $$
-S_y=S_{y,0}+\frac{1}{128H}\left(\sum_{j=0}^4 r(K_j)+2|K_5|+2t_v^*+8t_x^*\right).
+S_y=S_{y,0}+\frac{1}{128H}\left(\sum_{j=0}^4 r(K_j)+(2i_0+2)|K_5|\right).
 $$
 
-The sum bounds the discarded quadratic terms $\xi(K_j-\mathrm{const}(K_j))$. The next term bounds the full unretained degree-five contribution. The last two terms absorb the difference between the perturbations at the true and approximating trajectories using $|1+\xi|\le 2$. The check $S_y+t_x^*/16<1/16$ prevents the $Y$ error reaching its trial limit. For whole-step bounds $t_x,t_y,t_v$ the filter equations give
-$t_y=r_y+S_y+t_x/16$, $t_v=r_v+S_v+t_y/16$. For the first equation the upper right derivative of the absolute error is at most $(w+t_v)$ times that error plus $M t_v$ and the absolute differential defect. To close these estimates, use
-$v_1=r_v+S_v+(r_y+S_y)/16$, $v^*=v_1+t_x^*/256$. Up to the first possible contact with $t_x^*$, taking suprema after integration gives
+The sum bounds the discarded quadratic terms $\xi(K_j-\mathrm{const}(K_j))$. The last term bounds the unretained degree-five contribution.
+
+On any initial subinterval of the step, let $t_x,t_y,t_v$ denote the suprema of absolute errors. In the $Y$ equation the coefficients of $X,V_s$ are $(1-\eta)/16,\eta/64$, bounded above by $1/16,1/512$. By variation of constants in the filter equations,
 
 $$
-t_x=\frac{r_x+S_x+M v_1}{1-\max(0,w+v^*)-M/256}.
+t_y\le r_y+S_y+t_x/16+t_v/512,\qquad t_v\le r_v+S_v+t_y/16 .
 $$
 
-The denominator is checked positive and the result strictly below $t_x^*$, excluding contact. Now use the filter bounds above with this $t_x$. At the endpoint put $d=1-w-t_v>0$. Variation of constants, using $e^z\le1/(1-z)$ for $z<1$, gives the new radii
+Solving these inequalities gives $t_y\le y_1+16t_x/255$, $t_v\le v_1+t_x/255$, where
+
+$$
+y_1=\frac{8192}{8191}\left(r_y+S_y+(r_v+S_v)/512\right),\qquad
+v_1=r_v+S_v+y_1/16 .
+$$
+
+Indeed $512/8191<16/255$. For the first equation the upper right derivative of the absolute error is at most $(w+t_v)$ times that error plus $M t_v$ and the absolute differential defect. Put $t_x^*=r_x+1/4$ and $v^*=v_1+t_x^*/255$. Up to first contact with $t_x^*$, integrate the inequality, taking suprema and using $t_v\le v^*$ in the coefficient of the first error. This gives
+
+$$
+t_x\le\frac{r_x+S_x+M v_1}{1-\max(0,w+v^*)-M/255}.
+$$
+
+The denominator is checked positive and the result strictly below $t_x^*$, excluding contact. Now use the filter bounds above with this upper bound for $t_x$. At the endpoint put $d=1-w-t_v>0$ using the upper estimate for $t_v$. Variation of constants, using $e^z\le1/(1-z)$ for $z<1$, gives the new radii
 
 $$
 \frac{r_x}{d}+\frac{S_x+M t_v}{\min(1,d)},\qquad
-\frac{32r_y}{33}+S_y+t_x/16,\qquad
+\frac{32r_y}{33}+S_y+t_x/16+t_v/512,\qquad
 \frac{32r_v}{33}+S_v+t_y/16,\qquad r_q+S_q+t_v .
 $$
 
 ### E4. Enclosing the positive system
 
-Use scaled components $(m,n,p)=(G_1/64,G_2/64,G_3/256)$. For an upper bound $a\le4$ on $X$ throughout the step, in particular $a=M+t_x$ in E3, positivity permits the constant comparison operator
+Use scaled components $(m,n,p)=(G_1/64,G_2/64,G_3/256)$. For an upper bound $a\le6$ on $X$ throughout the step, in particular $a=M+t_x$ in E3, positivity permits the constant comparison operator
 
 $$
 (m,n,p)\longmapsto -\tfrac1{16}(m,n,p)+A(m,n,p),\qquad
-A(m,n,p)=((m+n)/32,(n+4p+m/H)/32,a m).
+A(m,n,p)=((m+n)/32,(n+4(1-\eta)p+\eta m)/32,a m).
 $$
 
-The function **comp** uses $e^{-1/16}\sum_{j\ge0} A^j/j!$. In the norm $\max(|m|,|n|/8,|p|/16)$ the operator $A$ has norm at most $10/32$. Evaluate terms through degree five with upward rounding. The remainder in that norm is at most the norm of the fifth term times $(10/192)/(1-10/224)$. Add the corresponding componentwise bounds before multiplying by the exponential.
+The function **comp** uses $e^{-1/16}\sum_{j\ge0} A^j/j!$. For each term it applies $A$ to the preceding componentwise upper bound, maximizing the second component over the two endpoints of the $\eta$ interval before dividing by the term index. This works by positivity for each fixed $\eta$. In the norm $\max(|m|,|n|/8,|p|/16)$ the operator $A$ has norm at most $12/32$. Evaluate terms through degree five with upward rounding. The remainder in that norm is at most the norm of the fifth term times $(12/192)/(1-12/224)$. Add the corresponding componentwise bounds before multiplying by the exponential.
 
 ### E5. Direct completion
 
-For the lower part of the interval the affine integration continues for at most 256 steps, to time 8. Initially $T>6.25$ is known. At every step starting at or after 6.25 test whether $T$ could occur anywhere on the closed step. Necessary conditions are simultaneous attainment of $x=2$, $V\ge b$ and $y\ge y_-$. A whole-step upper bound $a$ on $X$ is already available. Dropping losses in the filter equations gives whole-step bounds $Y\le Y_{\rm start}^+ +r_y +a/16+3/(32H)$ and $V_s\le(V_s)_{\rm start}^+ +r_v+Y_{\rm upper}/16$ with $Y_{\rm upper}$ any such whole-step bound, rounded up. The added term bounds the perturbation's positive input $\eta V_s/64$ since $V_s\le L+\sum_j|W_j|+t_v^*<6$. The test may use the larger whole-step radii in place of the incoming radii.
+For the lower part of the interval the affine integration continues for at most 256 steps, to time 8. Initially $T>6.25$ is known. At every step starting at or after 6.25 test whether $T$ could occur anywhere on the closed step. Necessary conditions are simultaneous attainment of $x=2$, $V\ge b$ and $y\ge y_-$. A whole-step upper bound $a$ on $X$ is already available. Dropping losses in the filter equations gives whole-step bounds $Y\le Y_{\rm start}^+ +r_y +a/16+4\eta_+/32$ and $V_s\le(V_s)_{\rm start}^+ +r_v+Y_{\rm upper}/16$ with $Y_{\rm upper}$ any such whole-step bound, rounded up. The added term bounds the perturbation's positive input $\eta V_s/64$ since $V_s\le L+\sum_j|W_j|+v^*<8$. The test may use the larger whole-step radii in place of the incoming radii.
 
-Whenever a necessary condition fails, the certified lower bound on $T$ extends past the step. At any such endpoint we can apply E1. We can also exclude a cycle if a point with $x<2$ was followed, still before $T$, by a point with $x>2$. This would contradict the unique rising crossing. Entries for which the computation has already terminated can be masked in the subsequent array operations.
+Whenever a necessary condition fails, the certified lower bound on $T$ extends past the step. At any such endpoint we can apply E1. We can also exclude a cycle if a point with $x<2$ was followed, still before $T$, by a point with $x>2$. This would contradict the unique rising crossing. Once $x<2$ has been verified at a previous or current endpoint, the two filter tests at the end of E6 also apply because $x\le2$ up to $T$. Entries for which the computation has already terminated can be masked in the subsequent array operations.
 
 ### E6. Completion by bounding the tail
 
-For the upper part use the affine construction until $t_0=4<T$, then take at most 224 further steps of length $1/32$. In this paragraph subscripts 0 denote values at $t_0$ in the unscaled coordinates of E1. We verify $x_0<2$ and $V_0\ge y_0$. For any $s\ge0$ the zero-input response $(V_0+s y_0)e^{-s}$ is a lower bound on $V(t_0+s)$, so
+For the upper part use the affine construction until $t_0=4<T$, then take at most 224 further steps of length $1/32$. In this paragraph subscripts 0 denote values at $t_0$ in the unscaled coordinates of E1. We verify $x_0<2$ and $V_0\ge y_0$. For $s\ge0$ the filter system without the nonnegative $\gamma x$ input gives a lower bound on $V(t_0+s)$. Multiplying its homogeneous solution by $e^s$ leaves a power series with nonnegative coefficients from the matrix with rows $(0,1),(\eta,0)$ in the order $V,y$. Truncating yields
+
+$$
+V(t_0+s)\ge h(s)=e^{-s}[(1+\eta_-s^2/2)V_0+(s+\eta_-s^3/6)y_0].
+$$
+
+This lower bound decreases since
+
+$$
+e^s h'(s)=(-1+\eta_-s-\eta_-s^2/2)(V_0-y_0)
+-[(1-\eta_-)s+\eta_-s^3/6]y_0\le0 .
+$$
+
+Write $I_j(s)=1-e^{-s}\sum_{i=0}^j s^i/i!$. Integration gives
 
 $$
 \log(x(t_0+s)/2)\le
-Q_0+sK-(1-e^{-s})V_0-(1-(1+s)e^{-s})y_0 .
+Q_0+sK-(I_0+\eta_- I_2)V_0-(I_1+\eta_- I_3)y_0 .
 $$
 
-The right side is convex in $s$ since the zero-input response decreases. Thus successive endpoint upper bounds on $x$ also give a whole-step upper bound by taking their maximum.
+The right side is convex in $s$ because its derivative is $K-h(s)$. Thus we can use the larger of the two endpoint bounds from this formula over the entire step. At the first left endpoint we use the direct bound on $x_0$, valid because the right side there is exactly $Q_0$.
 
-For this calculation evaluate the displayed right side as an affine form, retaining the shared parameters and adding the corresponding weighted error radii. Use an upper bound for $e^{-s}$ in the nonnegative filter response terms, retaining nonnegative weights on $-V_0,-y_0$. The fixed-point products for the five coefficients of each of the two filter terms are rounded before restoring their factors 32 and 64. The allowance $500/D$ exceeds the total error $5(32+64)/D$. Exponentiation is needed only for a negative upper bound. For $t_0+s\le6.25$ we already have $x\le2$ from E1. On each later step an upper bound strictly below 2 certifies $T$ still lies beyond that step by continuity, since $x(T)=2$. If the test fails we do not use further steps to certify that box.
+For this calculation evaluate the displayed right side as an affine form, retaining the shared parameters and adding the corresponding weighted error radii. Use an upper bound for $e^{-s}$ to bound each $I_j$ from below, clipping at zero when necessary. The resulting weights on $-V_0,-y_0$ are nonnegative lower bounds, sufficient since $V_0,y_0$ are positive. The fixed-point products for the five coefficients of each of the two filter terms are rounded before restoring their factors 32 and 64. The allowance $500/D$ exceeds the total error $5(32+64)/D$. Exponentiation is needed only for a negative upper bound. For $t_0+s\le6.25$ we already have $x\le2$ from E1. On each later step an upper bound strictly below 2 certifies $T$ still lies beyond that step by continuity, since $x(T)=2$. A box still active when this test fails would cause the checker to reject the calculation.
 
-Use the resulting whole-step bound $x\le A$ in E4 and propagate upper bounds on the two filters by comparison with constant input. Here the input to the first filter is $\gamma x+\eta V$. If $x\le A\le2$ and the current upper bounds are $y,V$, use $F=A+\max(y,V,2)/H$. Indeed both outputs stay below that maximum throughout the step by the constant supersolution. For $h=1/32$ the formulas in physical units are
+Use the resulting whole-step bound $x\le A$ in E4 and propagate upper bounds on the two filters by comparison with constant input. Here the input to the first filter is $\gamma x+\eta V$. If $x\le A\le2$ and the current upper bounds are $y,V$, use $F=A+\eta_+\max(y,V,2)$. Indeed both outputs stay below that maximum throughout the step by the constant supersolution. For $h=1/32$ the formulas in physical units are
 
 $$
 y_{\rm new}=e^{-h}y+(1-e^{-h})F,\qquad
 V_{\rm new}=e^{-h}(V+h y)+(1-(1+h)e^{-h})F.
 $$
 
-In addition to E1 the following tests exclude return to the initial section. If at a verified time between $t_0$ and $T$ both filter outputs are below $b\ge2$, they stay below $b$ up to $T$ because $x\le2$. More generally write $d=\max(0,l-b)$. If
+In addition to E1 the following tests exclude return to the initial section. If at a verified time between $t_0$ and $T$ both filter outputs are below $b\ge2$, they stay below $b$ up to $T$ because $x\le2$. More generally write $d=\max(0,l-b)=l-b$ by the grid restriction in E2. If
 
 $$
-\max(y(t),V(t))+2/(1+d)^2+b/H<b ,
+\max(y(t),V(t))+2/(1+d)^2+\eta_+ b<b ,
 $$
 
-let $t+s\le T$ be the first subsequent attainment of $V=b$. On this interval $(\log x)'\ge d$ and $x(t+s)\le2$. The contribution of the input $\gamma x+\eta V$ to $V(t+s)$ is at most $2\int_0^s r e^{-(1+d)r}dr+b/H\le2/(1+d)^2+b/H$. The homogeneous contribution is bounded by $\max(y(t),V(t))$, a contradiction.
+let $t+s\le T$ be the first subsequent attainment of $V=b$. On this interval $(\log x)'\ge d$ and $x(t+s)\le2$. The contribution of the input $\gamma x+\eta V$ to $V(t+s)$ is at most $2\int_0^s r e^{-(1+d)r}dr+\eta_+ b\le2/(1+d)^2+\eta_+ b$. The homogeneous contribution is bounded by $\max(y(t),V(t))$, a contradiction.
 
 ### E7. Arithmetic details
 
 Array comparisons use integers. Floors and ceilings in the code always round the bounds outward, except for the polynomial coefficients whose rounding errors are included in E3 and E6. Array entries are signed 64-bit integers representing multiples of $1/D$. The initial grid and bisection coordinates scale exactly. The positive exponential constants $e^{k/64}$ for $-4\le k\le192$ are enclosed using exact fractions. For the degree-31 Taylor polynomial add and subtract the absolute value of the last term, sufficient by the geometric tail ratio $3/32$. Check that both bounds lie in a single closed grid interval of width $1/D$. For a variable nonpositive argument, **expo** raises it if necessary to $-128$, divides by 128 rounding up, and uses the degree-four Taylor polynomial on $[-1,0]$ from above. Horner steps round in alternating directions because the argument is nonpositive. Seven upward-rounded squarings finish the upper bound.
 
-For clarity, here is a range check for the fixed-point operations. In addition to the following estimates the program checks bounds during the computation. A raw product of magnitudes less than $32D^2=2^{63}$ is safe.
+For clarity, here is a range check for the fixed-point operations. In addition to the following estimates the program checks bounds during the computation. A raw product of magnitudes less than $128D^2=2^{63}$ is safe.
 
-* In E2, $0\le X\le5$, $0\le Y\le8/64$, $0\le Z\le8/32$ for the clipped comparison variables. Exponential constants are below 21. The product for the growth factor uses at most $21(8/32)D^2$, and the update of $X$ at most $5(1+3)D^2$. Negative upper bounds exclude the hypothesis before clipping.
-* In E3 the running sums $\sum|X_j|$ and $\sum|W_j|$ are checked at most 3 before each convolution and after the last one. The raw sum including both copies of the constant term before correction is bounded by $18D^2$, and each absolute convolution or product of radii by $9D^2$. The $Y$ form starts each step with norm at most 4. Its higher coefficients use only linear arithmetic and have norm at most 1 by the recurrence. Additions for $Q$ involve at most 256 steps, each of norm at most $3+25/D$.
-* In the error calculation $r_x,r_y,r_v,S_x<1$, $S_y,S_v<1/32$ and $M\le4$. Hence $v_1,v^*,t_v<1.2$ using $t_x<r_x+1/32$. Products with $M$ are below $5D^2$, and the numerators of the divisions after rescaling are below $8D^2$. Both denominators for the first component exceed $1/5$.
-* The inputs to E4 lie between 0 and 3 with $a\le4$. For the three components, the degree-one bounds are $(0.188,0.47,12)$, degree two at most $(0.011,0.76,0.381)$ and each of degrees three through five below $0.04$ componentwise by the recurrence, rounding outward. The first component never exceeds 3 in an individual term, so products with $a$ are at most $12D^2$. The complete sums including the remainder are below 17, hence multiplying by the decay factor is safe.
-* In E6 the incoming filter forms have norm at most 4 and their radii at most 2. Filter weights lie in $[0,1]$. Products for the affine estimate therefore fit below $4D^2$, with the constants 32 and 64 applied after division. The filter updates start with scaled values in $[0,4]$, and the scaled input is below $1/32$. Products lie below $5D^2$. The test involving $(1+d)^{-2}$ uses two successive upward-rounded divisions with rescaled numerators at most $2D^2$.
-
+* In E2, $0\le X\le9$, $0\le Y\le10/64$, $0\le Z\le10/32$ for the clipped comparison variables. Exponential constants are below 21. The growth-factor product uses at most $21(10/32)D^2$. The update of $X$ uses at most $9(1+3.3)D^2$ in the lower estimate and $27D^2$ in the upper one with the argument clipped to 1. Negative upper bounds exclude the hypothesis before clipping.
+* In E3 the running sums $\sum|X_j|$ and $\sum|W_j|$ are checked at most 6 before each convolution and after the last one. The raw sum including both copies of the constant term before correction is bounded by $72D^2$, and each absolute convolution or product of radii by $36D^2$. The $Y$ form starts each step with norm at most 4. Its higher coefficients use linear arithmetic and have norm at most 1 by the recurrence, with $H\le108$ and $|(V_s)_j|<7$. Additions for $Q$ involve at most 256 steps, each of norm at most $6+13/D$.
+* In the error calculation $r_x,r_y,r_v,S_x<1$, $S_y,S_v<1/32$, $y_1<1.04$ and $v_1,v^*,t_v<1.2$ using $t_x<r_x+1/4$. We have $M\le12$ before the check $M\le6$. Products with $M$ are below $15D^2$ and the numerators of divisions after rescaling are below $18D^2$. Both denominators for the first component exceed $1/5$.
+* The inputs to E4 lie between 0 and 3 with $a\le6$. For the three components, the degree-one bounds are $(0.188,0.47,18)$, degree two at most $(0.011,1.133,0.565)$ and each of degrees three through five below $0.04$ componentwise by the recurrence, rounding outward. The first component never exceeds 3 in an individual term, so products with $a$ are at most $18D^2$. The complete sums including the remainder are below 23, hence multiplying by the decay factor is safe.
+* In E6 the incoming filter forms have norm at most 4 and their radii at most 2. Filter weights lie in $[0,10/9]$. Products for the affine estimate therefore fit below $5D^2$, with the constants 32 and 64 applied after division. The filter updates start with scaled values in $[0,4]$, and the scaled input is at most $1/64+8/36+1/D<1/4$ including rounding. Products lie below $5D^2$. In E5 and E6 the test involving $(1+d)^{-2}$ uses two successive upward-rounded divisions with rescaled numerators at most $2D^2$.
 
 ### E8. Conclusion
 
-All 36,896 boxes pass. Each either excludes a periodic orbit with the prescribed crossing or gives the strict stability bound of E1 for every such orbit. In the latter case the upper bounds on the three components of $G$ at the stopping time are on grids of spacings $64/2^{29}$, $64/2^{29}$ and $256/2^{29}$. Thus both transverse multiplier moduli are at most $1-2^{-23}$ throughout Part E. This is a spectral bound at each cycle. The global basin argument gives the claimed count.
+All 352,382 boxes pass. Each either excludes a periodic orbit with the prescribed crossing or gives the strict stability bound of E1 for every such orbit. In the latter case the upper bounds on the three components of $G$ at the stopping time are on grids of spacings $64/2^{28}$, $64/2^{28}$ and $256/2^{28}$. Thus both transverse multiplier moduli are at most $1-2^{-22}$ throughout Part E. This is a spectral bound at each cycle. The global basin argument gives the claimed count.
