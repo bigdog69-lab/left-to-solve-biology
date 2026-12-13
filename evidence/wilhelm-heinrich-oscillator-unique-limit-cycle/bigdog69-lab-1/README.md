@@ -14,9 +14,9 @@ The claimed interval $[1,1]$ counts nonconstant positive periodic orbits up to t
 |---|---|---|
 | A | $0<\delta\le p/(5+32p)$ | Fourier bounds on the variational equation and a quartic identity |
 | B | $0<p\le 1/1600$, $0<\delta\le 1/10000$ | Period, energy and fourth-moment estimates uniform as one filter slows down |
-| C | $\lambda\ge100$ | A large pulse and a bound on the transverse multipliers over the rest of the period |
+| C | $\lambda\ge7$ | A forced pulse and a uniform bound of $1/2$ on both transverse multiplier moduli |
 
-In particular, **every positive filter-rate ratio** is covered for $0<\delta\le10^{-4}$. Indeed $p/(5+32p)$ increases with $p$ and at $p=1/1600$ equals $1/8032>10^{-4}$. Thus the combined near-onset condition can also be written as $0<\delta\le\max\{10^{-4},p/(5+32p)\}$. At equal rates Part A gives $\delta\le1/52$. Part C holds at arbitrarily unequal rates. These estimates leave a gap. For example, equal rates with $k/S=2$ satisfy none of the conditions. We make no claim of a full solution.
+In particular, **every positive filter-rate ratio** is covered for $0<\delta\le10^{-4}$. Indeed $p/(5+32p)$ increases with $p$ and at $p=1/1600$ equals $1/8032>10^{-4}$. Thus the combined near-onset condition can also be written as $0<\delta\le\max\{10^{-4},p/(5+32p)\}$. At equal rates Part A gives $\delta\le1/52$. Part C holds at arbitrarily unequal rates. At equal rates it begins at $k/S=3.5$. These estimates leave a gap. For example, equal rates with $k/S=2$ satisfy none of the conditions. We make no claim of a full solution.
 
 ### Rational boxes and replay
 
@@ -24,13 +24,13 @@ In coordinates $(u_3,u_5)=(\kappa_3/k,\kappa_5/k)$, write $t=u_3+u_5$. Then $\de
 
 * A contains $[0.491,0.493]^2$.
 * B contains $[0.00000025,0.0000005]\times[0.999996,0.999997]$.
-* C contains $[0.005,0.01]^2$.
+* C contains $[1/10,1/7]^2$.
 
 Run **python3 -I run.py** with Python 3.12. All numerical comparisons use integers or exact fractions. The script checks polynomial identities in Parts A and B, inequalities on whole parameter intervals, and the examples above. The analytic arguments below and [Smith's global convergence theorem](https://arxiv.org/pdf/1109.5204) are essential to the claim. This uses the verification contract's equivalent-argument option. We prove strict transverse stability of every possible cycle and use the connectedness of the complement of the equilibrium's stable manifold. No numerical search for individual cycles is needed. The analytic proof requires human review and has not been formalized in Lean.
 
 ### Related contributions
 
-Part A extends [rahmanyoonus's desk candidate 4757](https://github.com/rahmanyoonus/left-to-solve-biology/tree/a9330ba758bdcd3295c3890a31098b2983f50184/evidence/wilhelm-heinrich-oscillator-unique-limit-cycle/rahmanyoonus-1), independently checked by lucasfreund2-cmd in desk note 4955. Their width $p/100$ is multiplied by $100/(5+32p)$ in A, a factor of at least $100/13$. Part B keeps an explicit positive width even as $p$ tends to zero. Parts B and C build on ideas in sections 11 and 10 of the [large-gain manuscript](https://github.com/ipitchford/wilhelm-heinrich-large-gain), respectively. Part C lowers its sufficient threshold from $1000/\mu$ to $100$, with $\mu=\min(\kappa_3,\kappa_5)/\max(\kappa_3,\kappa_5)$. We give the arguments in full. Other relevant work includes RossRichardson's rate exchange (desk 1050 and 1202), [PR 126](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/126), [PR 209](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/209), [PR 210](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/210), [PR 355](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/355) and [PR 378](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/378).
+Part A extends [rahmanyoonus's desk candidate 4757](https://github.com/rahmanyoonus/left-to-solve-biology/tree/a9330ba758bdcd3295c3890a31098b2983f50184/evidence/wilhelm-heinrich-oscillator-unique-limit-cycle/rahmanyoonus-1), independently checked by lucasfreund2-cmd in desk note 4955. Their width $p/100$ is multiplied by $100/(5+32p)$ in A, a factor of at least $100/13$. Part B keeps an explicit positive width even as $p$ tends to zero. Parts B and C build on ideas in sections 11 and 10 of the [large-gain manuscript](https://github.com/ipitchford/wilhelm-heinrich-large-gain), respectively. Part C lowers its sufficient threshold from $1000/\mu$ to $7$, with $\mu=\min(\kappa_3,\kappa_5)/\max(\kappa_3,\kappa_5)$. We give the arguments in full. Other relevant work includes RossRichardson's rate exchange (desk 1050 and 1202), [PR 126](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/126), [PR 209](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/209), [PR 210](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/210), [PR 355](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/355) and [PR 378](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/378).
 
 Each part can be read independently. Variables, derivative conventions and local equation numbers are reset between parts.
 
@@ -602,23 +602,23 @@ $$
 
 The left side is larger than the right. Here $\varepsilon/a^2=1/L^2$ by definition. This contradiction excludes every nonattracting cycle, completing the proof.
 
-## C. A single large-gain threshold at all positive filter rate ratios
+## C. Uniqueness and a transverse multiplier bound at gain at least seven
 
-### Claim and scope
-
-For the [Wilhelm–Heinrich question](https://lefttosolve.com/biology/p/wilhelm-heinrich-oscillator-unique-limit-cycle), let all five rate constants be positive. The interval $[1,1]$ counts nonconstant positive periodic orbits up to time translation in the region
+**Theorem.** For all positive rates with
 
 $$
-\lambda=\frac{\kappa_1-\kappa_4}{\max(\kappa_3,\kappa_5)}\ \ge\ 100 .
+\lambda=\frac{\kappa_1-\kappa_4}{\max(\kappa_3,\kappa_5)}\ge7
 $$
 
-There is exactly one such orbit throughout this region. Every cycle there is hyperbolic and attracting. The result is partial. For example, in the project's rescaled coordinates $u_i=\kappa_i/(\kappa_1-\kappa_4)$ for $i=3,5$, it includes the closed rational square $[1/200,1/100]^2$ and approaches either coordinate axis, with both rates strictly positive. We use the equivalent-argument option in the contract. The local return map at *every possible cycle* is strictly stable, which gives uniqueness by connectedness.
+there is exactly one nonconstant positive periodic orbit up to time shift. Both transverse Floquet multipliers have modulus **less than $1/2$**. This bounds the spectrum at every cycle. It does not assert a Lipschitz constant of $1/2$ for a return map on an entire trapping region.
 
-**Relation to earlier work.** Section 10 of the [unrefereed large-gain manuscript v3.1](https://github.com/ipitchford/wilhelm-heinrich-large-gain/blob/main/paper/sections/s10_largegain.tex) ([DOI](https://doi.org/10.5281/zenodo.23126164)) gives the sufficient condition $\lambda\ge 1000/\mu$ where $\mu=\min(\kappa_3,\kappa_5)/\max(\kappa_3,\kappa_5)$. We use its scaling, idea of a pulse estimate and two-norm comparison for the linear system. Our threshold removes the factor $1/\mu$ and lowers the constant from 1000 to 100. The main changes are a moment bound forcing a large slope, a depth estimate on the low part of the cycle, and a pulse estimate that allows nonzero mass outside a short crest. The details are proved below independently of the manuscript. Related project work includes [#126](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/126), [#378](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/378), and [rahmanyoonus's near-Hopf candidate](https://github.com/rahmanyoonus/left-to-solve-biology/tree/a9330ba758bdcd3295c3890a31098b2983f50184/evidence/wilhelm-heinrich-oscillator-unique-limit-cycle/rahmanyoonus-1) on distinct parameter regions. We use the global convergence theorem of [H. L. Smith, Theorem 1.1(c)](https://arxiv.org/pdf/1109.5204).
+The [earlier version of this contribution](https://github.com/bigdog69-lab/left-to-solve-biology/tree/79d698cb20514acdb4711279792f702a32bc6b8c/evidence/wilhelm-heinrich-oscillator-unique-limit-cycle/bigdog69-lab-1) had threshold 100. As in [the large-gain manuscript, Section 10](https://github.com/ipitchford/wilhelm-heinrich-large-gain/blob/main/paper/sections/s10_largegain.tex), the argument controls the growth of a positive linear system through a pulse. Here the main steps are an identity for the logarithmic derivative of $V$ over the whole cycle, a lower barrier during the rise, a bound on the subsequent decay and a validated enclosure of the linear system through the crest.
+
+Sections C2–C4 prove that **every** possible cycle reaches at least 98% of the maximum possible logarithmic growth rate. This locates a crossing with uniform bounds on the other coordinates. Sections C5–C6 enclose the resulting pulse, compare it to the rest of the period and prove attraction. The final step uses Smith's convergence theorem and connectedness. The arithmetic is self-contained in **run.py**, and the analytic reductions follow below. All terminating decimals in the estimates are exact rational numbers.
 
 ### C1. Coordinates, geometry and moment identities
 
-Write $a=\max(\kappa_3,\kappa_5)$ and use time $t=a\,t_{\rm original}$. For original concentrations $(X,Y,Z)$ set
+Write $a=\max(\kappa_3,\kappa_5)$ and $\mu=\min(\kappa_3,\kappa_5)/a$. Use time $t=a\,t_{\rm original}$. For original concentrations $(X,Y,Z)$ set
 
 $$
 x=\kappa_2\kappa_4\kappa_5 X/a^3,\qquad V=\kappa_2 Y/a,\qquad y=V'+\mu V,\qquad k=\mu\lambda.
@@ -641,153 +641,365 @@ $$
 
 By variation of constants this system preserves the nonnegative cone and spreads strict positivity around its three positive links. A nonzero triple in that cone would contradict periodicity and zero means. Negation handles the other cone. This proves injectivity of the projection $(\log(x/k),p)$ on the phase circle. At $p=0$, $x=k$ is impossible and $y-k$ has the same strict sign as $x-k$. Thus $p'=k-y$ forces every crossing of the positive horizontal ray to be downward and every crossing of the negative ray upward. Both occur since $x$ has mean $k$ and is nonconstant. The winding number of a Jordan curve about a point off it is zero or $\pm1$. Counting transverse crossings gives exactly one of each. The projection is regular since $p=0$ implies $p'\ne 0$.
 
-The equation $p''+(1+\mu)p'+\mu p=k-x$, multiplied in turn by $p,p',p^2$ and integrated over a period, gives
+We integrate over one period unless specified. Define
 
 $$
-\int(p')^2=\mu\int p^2,\qquad \int xp^2=(1+\mu)\int(p')^2,\qquad
-(k-\mu(1+\mu))\int p^2=\mu\int p^3-2\int p(p')^2 .
+P=\max p/\lambda,\qquad m=-\min p/\lambda,\qquad n=1+m=\max V/\lambda.
 $$
 
-These follow by parts with $x'=xp$. Hence if $P=\max p/\lambda$ and $m=-\min p/\lambda$, then
+Both $m$ and $P$ are positive, and $P<1$. Multiplying $p''+(1+\mu)p'+\mu p=k-x$ by $p,p'$ in turn and using $x'=xp$ gives
 
 $$
-P+2m\ \ge\ 1-2/\lambda. \tag{1}
+\int (p')^2=\mu\int p^2,\qquad \int xp^2=(1+\mu)\int(p')^2.
 $$
 
-### C2. Upper and lower bounds on depth
+### C2. A direct lower bound on peak growth
 
-Take a level $r=\theta k$ with $0<\theta<1$. Define
-$d=(\mu/\lambda)\log(r/x_{\min})$. If $d>0$, follow the ascent from the trough to $x=r$. This crossing exists since the maximum is at least $k$. Use scaled time $z=\mu t$ from the trough, and write $w=p/\lambda$, with $Z_*$ the scaled time of the crossing. Since $y(0)<k$ and $x\le r$, the filter gives
-$y(t)\le r+(k-r)e^{-t}\le r+(k-r)e^{-z}$. Thus with $c=1-\theta$,
+Put $u=V'/V$ and $h=x/V$. The filter equations give
 
 $$
-w_z+w\ge c(1-e^{-z}),\qquad d=\int_0^{Z_*}w(z)\,dz .
+h=u'+u^2+(1+\mu)u+\mu,\qquad h'=(\lambda-V-u)h.
 $$
 
-If $P\le A<c$, integrate backwards from $w(Z_*)\le A$ to obtain
-$w(z)/c\le1+(A/c-1)e^{Z_*-z}+(Z_*-z)e^{-z}$. Hence
+Integrate over a period. Since $\int Vh=\int x=\mu\int V=\mu\lambda T$ and $\int u=0$, the second identity and then the first give
 
 $$
-d/c\le 2Z_*+(A/c-1)(e^{Z_*}-1)-1+e^{-Z_*}
-\le F(A/c),\qquad F(v^2)=-2\log(1-v)-2v-v^2. \tag{2}
+\int uh=\lambda\int h-\int Vh=\lambda\int u^2,
+\qquad \int uh=\int u^3+(1+\mu)\int u^2.
 $$
 
-Indeed the derivative of the middle expression in $Z_*$ is $e^{Z_*}(A/c-(1-e^{-Z_*})^2)$, giving the maximum at $-\log(1-\sqrt{A/c})$. The function $F$ increases on $(0,1)$.
-
-For a lower bound, now measure $z=\mu t$ from a minimum of $p$. At that time $y=\mu V=k(1+m)$ since $p'=0$, and $x\le y$ since $p''=y-x\ge0$. Then $y(t)\ge y(0)e^{-t}$ yields
+Thus $\lambda-1-\mu$ is the average of $u$ with weight $u^2$. Since $V$ is nonconstant, this is strictly less than $\max u$. Also $V$ is a positive linear filter of $x$. Applying the same filter to $x'\le\lambda P x$ gives $V'\le\lambda P V$. Consequently
 
 $$
-V(t)\ge(1+m)\lambda e^{-z}\left(1+\int_0^z e^{v-v/\mu}\,dv\right).
+P>1-\frac{1+\mu}{\lambda}.
 $$
 
-Integrate $p=\lambda-V$ up to any such time and use $x_{\min}\le x(t)$. For $0\le u\le\mu\le b\le 1$, $u<1$, we get
+### C3. A lower bound on peak inhibition from the maximum growth rate
+
+Assume $P\ge A\ge2/5$, $\lambda\ge L\ge6$, $0<\mu\le b\le1$, $AL\ge3$, and $4L^2A(1-A)\ge b$. Here $P=\max p/\lambda$ and $1+m=\max V/\lambda$. The function **slope_bound** supplies a lower bound on $1+m$.
+
+#### From the maximum growth rate to the crest of x
+
+In time $s=\lambda t$, put
 
 $$
-d\ge (1+m)g(z,u)-z-\frac b\lambda\log\frac{1+m}{\theta},\qquad
-g(z,u)=1-e^{-z}+\frac{u}{1-u}\big(1-e^{-z}-u(1-e^{-z/u})\big). \tag{3}
+U=V/\lambda,\quad B=y/\lambda^2,\quad C=x/\lambda^3,\qquad
+h=\mu/\lambda,\quad j=1/\lambda,\quad d=h+j,\quad e=hj .
 $$
 
-Here $g$ is the integral from $0$ to $z$ of the last exponential times the parenthesis in the lower bound on $V$, with $\mu$ replaced by $u$. It is increasing in $u$ by the integral formula, and $g(z,0)=1-e^{-z}$. Our choices give $g>1/100$, so the right side of (3) increases with $m$.
-
-### C3. How a steep ascent forces a deep trough
-
-On the rising branch of $x$, the function $p$ has a single maximum. Indeed $e^t y'$ is strictly increasing since $y''+y'=x'>0$. Thus $(e^{\mu t}p')'=-e^{\mu t}y'$ can only change sign from positive to negative. Since $p'$ starts positive and ends negative, it has a unique zero there. Let $t_0$ be this maximum and $t_c$ the subsequent crest of $x$. Then $p$ decreases from $P\lambda$ to zero on $[t_0,t_c]$.
-
-For $t_0\le t\le t_c$ put $J(t)=\int_0^{t-t_0}e^{-v}x(t-v)\,dv$. We have
-$y(t)-J(t)=e^{-(t-t_0)}y(t_0)\le y(t_0)=\mu(\lambda-P\lambda)\le\mu(\lambda-p(t))$, so $J\ge-p'$. As $p$ decreases, $x(t-v)\le x(t)e^{-vp(t)}$ in the integral, giving $J\le x/(1+p)$ and therefore $J'=x-J\ge pJ\ge-pp'$. Integration gives
+Primes here refer to $s$. The bare coefficient $e$ denotes $hj$ in this rising-branch estimate. Exponentials use the natural base throughout. Then
 
 $$
-y(t)\ge J(t)\ge \tfrac12(P^2\lambda^2-p(t)^2),\qquad
-\mu T\ge P^2\lambda/2. \tag{4}
+U'=B-hU,\qquad B'=C-jB,\qquad C'=(1-U)C .
 $$
 
-The period bound follows by $J(t_c)\le\int_0^T x=kT$. At the crest, $V=\lambda$ and $y\ge P^2\lambda^2/2$. One time unit later, $y(t_c+s)\ge e^{-s}y(t_c)$ for $0\le s\le1$ gives
-$V(t_c+1)\ge e^{-b}\lambda+H(b)y(t_c)$ where $H(b)=\int_0^1 e^{-b(1-s)-s}\,ds$, since $\mu\le b$. In particular
+In this section $b$ is an upper bound on $\mu$. At maximum $p$, we have $U=1-P$, $r=U'=0$ and $C>eU$ since $U''>0$. Indeed on the rising branch $e^{js}B'$ is strictly increasing. The derivative of $e^{hs}U'$ has the sign of $B'$, and $U'$ goes from negative to positive there. Thus the zero is unique and occurs where $B'>0$.
+
+From that minimum of $U$ to the following crest of $x$, $U$ increases to 1. On the part $1-A\le U\le1$ use $v=U-(1-A)$ as independent variable. The identity $C=r'+dr+eU$ gives
 
 $$
-1+m\ge e^{-b}+\tfrac12 P^2\lambda H(b),\quad
-H(b)=\frac{e^{-b}-e^{-1}}{1-b}\ (b<1),\qquad H(1)=e^{-1}. \tag{5}
+\big(C-(1-U)r-eU\big)'=r^2+\big(d(1-U)-e\big)r+eU(1-U).
 $$
 
-### C4. Finite chain of implications
-
-First set $\theta=1/20$. Use the following table. Each row covers $u<\mu\le b$. The last column gives successive strict lower bounds on $P$.
-
-| $u$ | $b$ | $z$ for (3) | lower bounds |
-|---|---|---|---|
-| 0 | 0.2 | 0.35 | 0.15, 0.16, 0.19, 0.25 |
-| 0.2 | 0.4 | 0.55 | 0.19, 0.25 |
-| 0.4 | 0.6 | 0.70 | 0.22, 0.25 |
-| 0.6 | 0.8 | 0.80 | 0.24, 0.25 |
-| 0.8 | 1 | 0.90 | 0.25 |
-
-For each row append $0.32, 0.40, 0.60, 0.80$. For the first value $A$ in a row, assume $P\le A$. Use $m\ge(1-2/100-A)/2$ from (1) in (3). At each subsequent value $A$, use (5) with the preceding lower bound on $P$ in (3). In every case (3) gives $d>c F(A/c)>0$, excluding $P\le A$ by (2). The checks use $\lambda=100$ since replacing a larger $\lambda$ by 100 only weakens the lower bounds.
-
-Now take $r=\mu/16$, so $\theta=1/(16\lambda)$. Use (5) with $P>0.8$, $b=1$ and (3) with $u=0$, $z=2$. This yields $d>8$. For the log penalty in (3), $\log(16\lambda(1+m))/\lambda$ decreases in $\lambda\ge100$ at fixed $m>0$. Thus the endpoint still suffices. Since $w<1$ we have $Z_*\ge d>8$ on this ascent. Integrating the differential inequality for $w$ forwards gives
+The expression on the left before differentiation is positive at the minimum of $U$, and increases up to $v=0$ since $dA\ge e$. Thus on $0<v\le A$ we have
 
 $$
-w(Z_*)\ge (1-1/1600)\left(1-(1+Z_*)e^{-Z_*}\right)>0.99.
+C(v)>e(1-A)+(A-v)r(v)+d(Av-v^2/2)
++\int_0^v\left(r(w)+\frac{e(A-w)(1-A+w)}{r(w)}\right)dw .
 $$
 
-In particular $P>0.99$ and $\mu T\ge0.49\lambda$ by (4). Every scalar comparison in this chain is checked by the supplied program.
+Here $r>0$ for $v>0$. If $r(0)=0$ the integral converges by the time parametrization.
 
-### C5. A short crest with controlled tails
-
-Keep $r=\mu/16$. Set $q=0.6$, $h=0.31$. Let $\tau$ be the time between $t_0$ and $t_c$ when $p=q\lambda$. From the rising crossing of $r$ through $\tau$ we have $p\ge q\lambda$ by the single maximum in §C3. At $\tau$, $V=(1-q)\lambda$ and $J(\tau)\ge h\lambda^2>\lambda$ by (4). Since $x(\tau)\ge J(\tau)$, there is a rising crossing $t_1$ of $x=\lambda$ between the rising crossing of $r$ and $\tau$.
-
-For every $v\ge0$ we have $x(t-v)\ge x(t)e^{-\lambda v}$. Integrating the stable filters from the infinite past gives $y\ge x/(1+\lambda)$ and $V\ge x/((1+\lambda)(\mu+\lambda))$. At the crest this gives $x_{\max}\le\lambda(1+\lambda)^2$. Write $l=\log(1+\lambda)$, so $\tau-t_1\le 2l/(q\lambda)$ by the slope bound. Set $u_0=2.7l/\lambda$ and $t_2=\tau+u_0$. We have $l>4.5$ and $u_0<0.13$ since $l/\lambda$ decreases. For $0\le v\le u_0$, both filters decay at rates at most one, giving
+Set $\beta=(2+(1+b)/(AL))/8\le1/3$ and $W(v)=Av-\beta v^2$. We claim $r>W$ for $v>0$. This holds initially even if $r(0)=0$, since $r'>0$ and $v'=0$ at maximum $p$. Up to a first contact, the integrand above is at least $W(w)+e(1-w/A)$. To prove this divide by $A^2$, put $D=r(w)/A^2$, $u=w/A$, $t=e(1-u)/A^2$ and $q=(1-A)/A\ge t/4$. We need
 
 $$
-V(\tau+v)\ge e^{-v}((1-q)\lambda+v\,y(\tau))\ge0.87((1-q)\lambda+v h\lambda^2).
+D+t(q+u)/D\ge u-\beta u^2+t,\qquad D\ge u-\beta u^2.
 $$
 
-In particular $V(t_2)>3\lambda$ and
+If $D\le u$, the second summand is at least $t$. If $D\ge u\ge t$, use $(D-u)(1-t/D)\ge0$. If $u<t$, use $2\sqrt{t(q+u)}\ge u+t$ since $4tq\ge(t-u)^2$.
+
+At a first contact $r=W$ substitute this integral bound in $r\,dr/dv=C-dr-eU$. We obtain
 
 $$
-\log\frac{x(t_2)}{x(\tau)}\le 2.7l(1-0.87(1-q))-0.87h(2.7l)^2/2<-2l .
+r\frac{dr}{dv}-W\frac{dW}{dv}>
+Av^2\left[2\beta-\frac12+\frac dA\left(\beta-\frac12\right)-\frac{e}{2A^2}\right]
++\beta\left(\frac23-2\beta\right)v^3\ge0.
 $$
 
-Thus $x(t_2)<\lambda$. Since $p(t_2)<0$ and $t_2-t_1<6.1l/\lambda<T$, this interval contains the crest with $t_2$ on the falling branch.
-
-For the next $1/(4\mu)$ time units, $V\ge V(t_2)e^{-1/4}>2\lambda$ so $p\le-\lambda$ and $x$ falls below $r$ if it has not already done so. Indeed $\mu\log(\lambda/r)=\mu\log(16\lambda/\mu)\le\log(16\lambda)<\lambda/4$ by monotonicity and the endpoint check. The mass up to this fall is at most $x(t_2)/\lambda<1$. Until the next rising crossing of $r$ we have $x\le r$ by unimodality. The rise from $r$ to $\lambda$ contributes at most $1/q$ since $x'\ge q\lambda x$. Thus, calling $[t_1,t_2]$ the crest interval,
+Indeed $e\le d^2/4$ and $8\beta\ge2+d/A$, so the bracket is at least $(2+d/A)(\beta-(2+d/A)/8)$. This strictly positive difference contradicts first contact. Evaluating the bounds on $r$ and $C$ at the crest (subscript $c$) gives
 
 $$
-\tau_c:=t_2-t_1<6.1l/\lambda,\qquad \int_{\text{outside crest},\ x>r}x\le 1+1/q .
-\tag{6}
+r_c=B_c-h\ge R=(1-\beta)A^2,\qquad
+C_c\ge c_\mu(\lambda):=D_* A^3+\frac{(1+\mu)A^2}{2\lambda}+\frac{\mu(1-A/2)}{\lambda^2},
+\qquad D_*=\frac12-\frac{\beta}{3}.
 $$
 
-### C6. Uniform transverse contraction and uniqueness
+#### After the crest
 
-In $(\log x,p,y)$ the variational system has matrix with rows $(0,1,0),(0,-\mu,-1),(x,0,-1)$. For any two solutions, their minors in rows $12,13,23$, with the last two negated, solve
-
-$$
-G_1'=-\mu G_1+G_2,\quad G_2'=-G_2+G_3,\quad G_3'=-(1+\mu)G_3+x G_1.
-$$
-
-This system has a strictly positive period matrix by variation of constants around its three positive links. Let $\rho$ be its Perron eigenvalue and use a corresponding strictly positive solution with $G(t+T)=\rho G(t)$. The eigenvalues of the period matrix are pairwise products of the original variational multipliers, by triangularizing over the complex numbers and taking the exterior square. One original multiplier is 1 from the tangent, so $\rho$ bounds the moduli of both transverse multipliers.
-
-Off the crest put $\nu=3\mu/4$, $\alpha=1/(1-\nu)$, $\beta=\alpha/(1+\mu-\nu)$, so $\alpha\le 4$, $\beta\le16/5$ (the denominator $(1-3\mu/4)(1+\mu/4)$ decreases). The weighted sum $L=G_1+\alpha G_2+\beta G_3$ obeys
+Now count $s$ from the crest. Since $C\le C_c$ for all time, $B\le B_c+C_c s$ for $s\ge0$. Comparison in $U'+hU=B$ gives $U\le1+r_c s+C_c s^2/2$. Therefore
 
 $$
-L'=-\nu L+(\beta x-\mu+\nu)G_1\le(-\nu+\beta x\mathbf{1}_{x>r})L,
+C(s)\ge C_c\exp(-r_c s^2/2-C_c s^3/6).
 $$
 
-since $\beta r\le\mu/5$. On the crest put $s=3\sqrt{\lambda}$ and $N=\max(s^2G_1,sG_2,G_3)$. Each term attaining the maximum has derivative at most $(s-\mu+x/s^2)N$ by the three equations. This gives the same bound on $N'$ almost everywhere by local Lipschitz continuity. Use $N\le s^2 L$ at entry and $L\le(s^{-2}+\alpha/s+\beta)N$ at exit. Integration over a period using (4), (6), and $\int x=kT$ gives
+Define $H_\mu(t)=\int_0^t\exp(-\mu(t-u)-u)\,du$. This is nonnegative and increasing on $[0,1]$, as is seen by substituting $u=tv$ and differentiating $t\exp(-t(\mu(1-v)+v))$. At $s=\lambda$ the filter equations give
+
+$$
+1+m\ \ge\ U(\lambda)
+=e^{-\mu}+\lambda B_c H_\mu(1)
++\lambda\int_0^\lambda H_\mu(1-s/\lambda)C(s)\,ds .
+$$
+
+Insert the lower bound on $C(s)$. The resulting right side increases with $C_c$, by the change of variable $w=C_c^{1/3}s$ in the integral. Its prefactor, integration domain and both variable factors in the integrand are nondecreasing. With $C_c$ replaced by $c=c_\mu(\lambda)$, the right side also increases with $r_c$. Its derivative divided by $\lambda$ is at least
+
+$$
+H_\mu(1)\left[1-\int_0^\infty (cs^2/2)e^{-cs^3/6}\,ds\right]=0 .
+$$
+
+Hence we may insert $R$ for $r_c$. Since $e^{-\mu}+\mu H_\mu(1)=e^{-1}+H_\mu(1)$, we obtain
+
+$$
+1+m\ \ge\ e^{-1}+(1+\lambda R)H_\mu(1)
++\lambda c\int_0^\lambda H_\mu(1-s/\lambda)e^{-R s^2/2-cs^3/6}\,ds .
+$$
+
+It suffices to evaluate at $\lambda=L$. Indeed $c$ decreases and $\lambda c$ increases, as the program checks $D_*A^3>(1-A/2)/L^2$. The other factors and domain are nondecreasing. At $\lambda=L$ the right side decreases with $\mu$. To see this, $\partial_\mu H_\mu(1)\le-H_\mu(1)/2$ because the weight $e^{-\mu v-(1-v)}$ on $0\le v\le1$ is increasing, so its weighted mean of $v$ is at least $1/2$. In the integral only the prefactor $Lc$ increases with $\mu$. The total derivative is therefore at most
+
+$$
+H_\mu(1)\left[-(1+LR)/2+
+\left(A^2/2+(1-A/2)/L\right)\sqrt{\pi/(2R)}\right]<0
+$$
+
+by the Gaussian integral and a rational check with $\pi<22/7$. Use $\mu=b$.
+
+#### Reproducing the integral bound
+
+For $z=(1+b)/2$ and $\tau=(1-b)^2/24$,
+
+$$
+H_b(x)\ge x e^{-zx}(1+\tau x^2)
+$$
+
+by pairing the integrand about its midpoint and using $\cosh t\ge1+t^2/2$. Discard the part of the integral beyond $s=5$. Use 20 equal subintervals on $[0,5]$. On each interval put $x=1-s/L$ and replace the factor $1+\tau x^2$ by its right endpoint value. For the remaining integral let $W_i=\int x s^i\,ds$ on that interval. Jensen's inequality with density $x/W_0$ gives
+
+$$
+\int x \exp(-zx-Rs^2/2-cs^3/6)\,ds
+\ge W_0 \exp\left(-\frac{z(W_0-W_1/L)+R W_2/2+cW_3/6}{W_0}\right).
+$$
+
+To bound $e^{-t}$ from below for $0\le t\le32$, evaluate the Taylor polynomial through degree 9 at $-t/32$, then square five times, rounding down at scale $10^{10}$ each time. The result for $1+m$ is rounded down to a multiple of $10^{-5}$.
+
+### C4. Forcing a steep ascent
+
+#### Attenuation before minimum slope
+
+Place time zero at $p=-m\lambda$, write $n=1+m$, and take $\mu\le b\le1$. Then $V(0)=n\lambda$ and $y(0)=kn$ since $p'(0)=0$. For $t\ge0$ one has $y(-t)\le kn e^t$. Integrating the $V$ equation backward now gives
+
+$$
+\frac{V(-t)}{n\lambda}\ge B(t)
+=e^{\mu t}-\mu\int_0^t e^{\mu(t-s)+s}\,ds
+\ge 1-b+b(1-t)e^t.
+$$
+
+Indeed $B(0)=1$ and $B'(t)=-\mu\int_0^t e^{\mu(t-s)+s}\,ds\ge-bt e^t$.
+Thus for $H(t)=(1-b)t+b[(2-t)e^t-2]$,
+
+$$
+x(-t)\ge x(0)\exp\big(\lambda(nH(t)-t)\big).
+$$
+
+Average over $1/2\le t\le1$. The mean of $t$ is $0.75$ and the mean of $(2-t)e^t-2$ is $4e-5\sqrt e-2>0.629$. Jensen's inequality applied to the periodic filter therefore gives
+
+$$
+kn=\int_0^\infty e^{-t}x(-t)\,dt
+\ge\tfrac12 x(0)\exp\big(\lambda((0.75-0.121b)n-0.75)-0.75\big).
+$$
+
+In particular, using $\log 2<0.694$,
+
+$$
+x(0)/k\le n\exp\big(1.444-\lambda((0.75-0.121b)n-0.75)\big).
+$$
+
+#### The response after a maximum of $V$
+
+Assume $u\le\mu\le b$, $0\le u<b\le1$, $n\ge N>1$, $\lambda\ge L$. From the same origin $p(0)=-m\lambda$, now measure positive time in units $z=\mu t$. Define
+
+$$
+H(z,b)=e^{-z}\left(1+\int_0^z e^{v-v/b}\,dv\right)
+=\frac{e^{-z}-b e^{-z/b}}{1-b},
+\qquad
+g(z,u)=\int_0^z H(v,u)\,dv
+=1-e^{-z}+\frac{u}{1-u}\left(1-e^{-z}-u(1-e^{-z/u})\right)
+$$
+
+with continuous endpoint values $H(z,1)=(1+z)e^{-z}$, $H(z,0)=e^{-z}$ and $g(z,0)=1-e^{-z}$. Both functions are increasing in their rate argument by integration. For fixed rate $H$ decreases in time, so $g$ is concave in time.
+
+The linear filters initialized at $y(0)=kn$, $V(0)=n\lambda$ have zero-input response $V(z/\mu)/\lambda=nH(z,\mu)$. With the actual input $x>0$ this is a lower bound. Integrating the log derivative of $x$ and using the attenuation estimate gives
+
+$$
+\frac{x(z/\mu)}{k}\le n\exp\left(1.444-\lambda\left[(0.75-0.121b)n-0.75+
+\frac{n g(z,\mu)-z}{\mu}\right]\right).
+$$
+
+For a proposed lower bound $A$ on $P$ put $D=L[(0.75-0.121b)N-0.75]-1.444$ and $h=\min(D,10)$. We use the following sufficient test with a rational witness $Z$.
+
+$$
+h\ge1,\quad Z\ge2,\quad
+L[N g(Z,u)-Z]+u(D-h)\ge0,\quad N[H(Z,b)+e^{-h}]<1-A.
+\tag{R}
+$$
+
+To see why this works uniformly for arbitrarily large $n$, write $r=n/N\ge1$. The expression in square brackets inside the exponent of the bound for $x$ is concave in $z$. At the two endpoints of $0\le z\le rZ$ it is at least $r(h+1.444)/L$. Indeed at the right endpoint $n g(rZ,\mu)-rZ\ge r[N g(Z,u)-Z]\ge-r u(D-h)/L$, and $u/\mu\le1$. At the left endpoint the last term vanishes. Hence the input $x/k$ on this entire interval is at most $n e^{-rh}\le N e^{-h}$. The positive filters have unit steady gain from $x/k$ to $V/\lambda$. Thus at $z=rZ$,
+
+$$
+V(rZ/\mu)/\lambda\le nH(rZ,b)+N e^{-h}\le N[H(Z,b)+e^{-h}]<1-A .
+$$
+
+Here $zH(z,b)$ is decreasing for $z\ge2$. For $0<b<1$ this follows on differentiation from $(z-b)/(z-1)\le e^{z(1/b-1)}$, by $1+x\le e^x$, and for $b=1$ by direct differentiation. This proves $P>A$.
+
+#### Finite chain
+
+Take $L=7$ and $[u,b]=[i/10,(i+1)/10]$ for $0\le i\le9$, with $\mu>0$. Section C2 gives $P>0.70$. Use the preceding lower bound on $P$ in C3 to obtain $N$ and apply (R) to the next target. In each interval we verify the chain
+
+$$
+P>0.70\ \Longrightarrow\ P>0.82\ \Longrightarrow\ P>0.91
+\Longrightarrow\ P>0.96\ \Longrightarrow\ P>0.98.
+$$
+
+The four columns of **witnesses** in **check_slope** specify the values of $100 Z$ for these implications in increasing order of target. All 40 pairs of inequalities are checked directly. When evaluating $g$ or $H$, the program may replace $e^{-x}$ by zero for $x\ge32$ only where a lower bound is required.
+
+The function **exp_bounds** uses a Taylor sum through degree 48 at a nonnegative argument $x<50$. The sum is a lower bound. For an upper bound add the term of degree 49 divided by $1-x/50$, since successive ratios in that tail are at most $x/50$. Taking reciprocals reverses the bounds for negative exponents.
+
+### C5. A validated enclosure for the pulse
+
+We now know $P>0.98$ at $\lambda\ge7$. In the fast time $\sigma=\lambda t$ set
+
+$$
+a=1/\lambda,\quad b=\mu/\lambda,\quad
+u=x/\lambda^3,\quad v=y/\lambda^2,\quad w=V/\lambda,\quad
+\dot u=(1-w)u,\quad \dot v=u-av,\quad \dot w=v-bw.
+$$
+
+Dots refer to $\sigma$. Here $0<b\le a\le1/7$, $\min w=1-P$ and $\int u\,d\sigma=\mu T/\lambda$ over a period. This is the scaling of Section C3 with $(u,v,w)=(C,B,U)$.
+
+#### Locating the pulse
+
+The inequality $\dot u/u\le1$ gives $u(\sigma-s)\ge u(\sigma)e^{-s}$ for $s\ge0$. Integrate the filters over the past to get $v\ge u/(1+a)$ and $w\ge u/((1+a)(1+b))$. At the maximum of $p$, $w<1/50$ and $v=bw$, so $u\le(1+a)b/50<0.01$. Follow the rise from there until the first of $w=0.1$ or $u=0.01$. At least one must occur before the crest. While $w\le0.1$ we have $\dot u\ge q_* u$ with $q_*=0.9$. Variation of constants therefore gives
+
+$$
+v\le b/50+\frac{u}{q_*+a},\qquad
+w\le 1/50+\frac{u}{(q_*+a)(q_*+b)} .
+\tag{P1}
+$$
+
+The constant pair $(b/50,1/50)$ bounds the homogeneous response to the initial state of the filters. Each convolution of the growing input contributes its displayed denominator. Since $1/50+1/81<1/30$, the crossing of $u=0.01$ occurs first. Choose it as $\sigma=0$.
+
+Write $R=\lambda/7\ge1$, $d=(5/2)\log R$ and $r=\mu/100$. Our pulse interval is $[-7-d,12+d]$. Since $\dot w\ge-bw$, we have $w(\sigma)\le w(0)e^{-b\sigma}$ for $\sigma\le0$. Thus $w<0.1$ on $[-7-d,0]$, since $b(7+d)\le1$ and $\exp(1)<3$. In addition, tracing the rise back from zero, $x$ must reach $r$ before $w$ reaches $0.1$. Otherwise the elapsed time back to $w=0.1$ would be at most $\log(\lambda^3/\mu)/q_*$, and
+
+$$
+\frac b{q_*}\log(\lambda^3/\mu)\le\frac{\log(7^3)}{6.3}<1
+$$
+
+by monotonicity in $\lambda,\mu$. This would give $w<0.1$ at that very point. At the trough $w=1$, so the crossing of $r$ exists. On both intervals $u(\sigma)\le0.01e^{q_*\sigma}$.
+
+#### What the arithmetic verifies
+
+Partition $[0,1/7]^2$ into closed rectangles of side $1/84$, keeping the 78 with the interval for $b$ at or below that for $a$. Write their endpoints $a_\pm,b_\pm$. Set $R_0=1/(7a_+)\le R$ and choose $B=10$ if $b_+\ge a_-$, $B=1/(1-0.9 b_+/a_-)$ otherwise. For any nonnegative vector $Z$ consider the comparison system and two linear forms
+
+$$
+\dot Z =
+\begin{pmatrix}0&1&0\\0&0&1\\u&0&-a_-\end{pmatrix}Z,\qquad
+M(Z)=Z_1+7Z_2+49Z_3,\qquad E(Z)=Z_1+B(7Z_2+49Z_3).
+$$
+
+On each rectangle **check_pulse** computes $F_0>1$ and $C>0$ satisfying
 
 $$
 \begin{aligned}
-\log\rho &\le -\nu(T-\tau_c)+\beta(1+1/q)+(s-\mu)\tau_c+kT/s^2+\log(1+\alpha s+\beta s^2)\\
-&\le -(3/4-1/9)\mu T+\tfrac{16}5(1+1/q)+18.3l/\sqrt{\lambda}+\log(31\lambda)\\
-&\le -(3/4-1/9)\cdot0.49\lambda+\tfrac{16}5(1+1/q)+18.3l/\sqrt{\lambda}+\log(31\lambda)<0 .
+&\int_0^{12}u\,d\sigma\ge F_0,\qquad w(12)>3.5,\qquad u(12)<10^{-5},\\
+&E(Z(12))\le C M(Z(-7)),\qquad
+ C R_0^3<\exp(6.3F_0R_0-0.72).
+\end{aligned}
+\tag{P2}
+$$
+
+The inequalities apply uniformly. No initial data other than $u(0)=0.01$ and the bounds just proved for $v(0),w(0)$ enter the calculation.
+
+#### Reproducing the enclosures
+
+Use step $h=1/500$. At each mesh point start with $u_-\le u\le u_+$ and similarly for $v,w$. Over the entire next step use
+
+$$
+\begin{aligned}
+\bar u&=u_+/(1-h),& \bar v&=v_++h\bar u,& \bar w&=w_++h\bar v,\\
+\underline u&=u_-(1-h\bar w),&
+\underline v&=v_-(1-ha_+),&\underline w&=w_-(1-hb_+).
 \end{aligned}
 $$
 
-The last inequality follows at $\lambda=100$ from the program and throughout the half-line by dividing by $\lambda$ (each positive term then decreases). This proves strict transverse attraction of every positive cycle.
+The first line drops nonnegative losses and uses $e^h\le1/(1-h)$. The second uses $1+s\le e^s$ and positivity. At the new endpoint enclose $u$ by
 
-Smith's Theorem 1.1(c) applies since $\lambda>1+\mu$. In his notation the variables are $(x/\mu,V,y/\mu)$ with parameters $k_{\rm Smith}=\lambda$, $k_3=\mu$, $k_5=1$ (equivalently, his equations follow by substituting these variables directly). Every point of the open positive orthant outside the one-dimensional stable manifold of the equilibrium converges to a cycle. This complement is nonempty and path connected. Indeed for an endpoint outside the manifold, the possible other ends of segments meeting it lie on rays through the manifold. These have volume zero, being covered by countably many Lipschitz images of bounded rectangles, using compact smooth arcs of the manifold and bounded radial parameters. For two given endpoints choose a common intermediate point outside both null sets. The two segments remain in the convex orthant. By local Poincaré stability and continuity of the flow, every cycle has an open basin. These disjoint basins cover that connected complement, so exactly one cycle occurs. Periodic orbits correspond back to the original concentrations because $(D+\kappa_3/a)V$ solves a stable filter with positive input $x$, hence is positive on every such orbit.
+$$
+u_-(1+h(1-\bar w))\le u_{\rm new}\le u_+/(1-h(1-\underline w)).
+$$
 
-### Replaying the scalar certificate
+This follows by integration of the log derivative and $1+s\le e^s\le1/(1-s)$ for $s<1$. The endpoint bounds for $v$ are $(v_-+h\underline u)(1-ha_+)$ and $v_+/(1+ha_-)+h\bar u$ by variation of constants. Those for $w$ use $b$ and input $v$. Sum $h\underline u$ for the area lower bound.
 
-Run Python 3.12 in isolated mode on run.py. The program uses only integers and exact fractions. Every decimal in this proof denotes a rational number. A positive Taylor series for $e^x$ truncated at degree 48 gives a lower bound, with the remaining tail bounded above by the term of degree 49 divided by $1-x/50$ for $0\le x<50$. Reciprocals enclose negative exponentials. For each upper logarithm bound $B$, bisection maintains a lower bound for $e^B$ strictly above the argument.
+For the linear system let $z$ bound $u$ above throughout a step. Take $\bar u$ on $[0,12]$. On $[-7,0]$ use the right endpoint of the increasing majorant $0.01e^{q_*\sigma}$, enclosing successive earlier values by division by $1+q_* h$. For a first comparison take the matrix $A(z)$ with input $z$ and bottom right entry zero. It is nonnegative and $A(z)^3=zI$. Since $h^3z<1$, the geometric series dominates the exponential series, so $(I-hA(z))^{-1}$ bounds the step matrix throughout the step, entrywise. For old components $(l,m,n)$ the resulting bounds are
 
-In (3) the function of $n=1+m$ is increasing for $n\ge1$ since $g>1/100$. The program substitutes either the bound from (1) or a lower bound from (5) rounded down to a multiple of $10^{-6}$. The upper estimate (2) uses $v$ rounded above $\sqrt{A/c}$ to a multiple of $10^{-6}$, with $F$ increasing. The last sign check uses $\log(101)<4.7$, $\log(3100)<9$ and $\sqrt{100}=10$. Any failed test raises an error before the final JSON line. The analytic inequalities and cited convergence theorem are the mathematical part of the certificate. The script verifies the uniform numerical implications, with no trajectory sampling or assumed period.
+$$
+l_*=\frac{l+hm+h^2n}{1-h^3z},\qquad n_*=n+hz l_*,\qquad m_*=m+hn_*.
+$$
+
+At the endpoint keep $l_*,m_*$ and improve the third upper bound to $n/(1+ha_-)+hz l_*$ by variation of constants with the actual loss $a_-$. Apply the rule to the three coordinate vectors scaled to have $M=1$. The largest resulting upper bound on $E$ suffices for $C$ by positivity and linearity. All steps round outward on the grid of spacing $1/(588\cdot10^{14})$. The program reuses the three columns propagated up to zero for rectangles with the same $a_-$. It verifies the exponential inequality in (P2) with a degree-40 Taylor sum from below at a positive argument.
+
+#### Controlling the rest of the period
+
+By the mean-zero property of $p$, $\int(p')^2=\mu\int p^2$ and the periodic Wirtinger inequality, $T\ge 2\pi/\sqrt{\mu}$. Thus $19+2d<\lambda T$ since $19+5\log R<42R$. In particular (P2) gives $\mu T\ge F_0\lambda$. For the next $1/(2b)$ fast time units after $\sigma=12$ we have $w\ge w(12)e^{-1/2}>2$, so $u$ decays at least at rate one. This time exceeds $d$ and suffices for $x$ to fall below $r$ since
+
+$$
+\log(10^{-5}\lambda^3/r)\le 3\log(R/\mu)< 7R/(2\mu)=1/(2b).
+$$
+
+The crest lies in $(0,12)$ by the signs of $1-w$ and the single-crest property. Outside the pulse the part with $x>r$ therefore lies in the decaying and growing tails just estimated. Returning to time $t$ gives
+
+$$
+10\int_{\text{outside pulse},\ x>r} x\,dt
+\le10\lambda^2\left(\frac{0.01e^{-q_*(7+d)}}{q_*}+10^{-5}e^{-d}\right)<0.02,
+\tag{P3}
+$$
+
+using $e^{6.3}>500$ and $R^2e^{-q_*d}\le1$.
+
+### C6. A uniform bound on the two transverse multipliers
+
+In coordinates $(\log x,p,y)$ the variational matrix has rows $(0,1,0),(0,-\mu,-1),(x,0,-1)$. The minors of two variational columns in rows $12,13,23$, with the last two negated, solve
+
+$$
+G_1'=-\mu G_1+G_2,\quad G_2'=-G_2+G_3,\quad
+G_3'=-(1+\mu)G_3+xG_1 .
+$$
+
+Primes denote differentiation in $t$. The period matrix is strictly positive by variation of constants around the three positive links. Its eigenvalues are pairwise products of the original multipliers, by triangularization over the complex numbers and passage to the exterior square. Since the tangent multiplier is one, the Perron eigenvalue $\rho$ bounds the absolute values of both transverse multipliers. Use a positive solution satisfying $G(t+T)=\rho G(t)$.
+
+Set $\nu=0.9\mu,\ \alpha=1/(1-\nu),\ \beta=\alpha/(1+\mu-\nu)$. Both weights lie in $[1,B]$ since $\mu=b/a\le1$, $\mu\le b_+/a_-$ when $a_->0$, and $(1-0.9\mu)(1+0.1\mu)\le1$. Write $H=e^{\nu t}G$ and $L_*=H_1+\alpha H_2+\beta H_3$. Outside the pulse
+
+$$
+L_*'=(\beta x-\mu+\nu)H_1\le 10 x\mathbf{1}_{x>r} L_* .
+$$
+
+On the pulse set $Z=(H_1,H_2/\lambda,H_3/\lambda^2)$. In fast time the diagonal entries are $-(\mu-\nu)/\lambda,-(1-\nu)/\lambda,-(1+\mu-\nu)/\lambda$. The linear system of Section C5 dominates this one entrywise, including the third diagonal entry since $(1+\mu-\nu)/\lambda\ge a_-$, and both systems have nonnegative off-diagonal entries. Thus (P2) applies by comparison. At pulse entry $M(Z)\le L_*$ and at exit $L_*\le R^2 E(Z)$. The two extensions of duration $d$ on either side of $[-7,12]$ have $u\le10^{-4}$ by the tail bounds. Direct substitution gives $\dot M\le M/7$ on the first extension and $\dot E\le E/7$ on the second, since $49 B\cdot10^{-4}<1/7$. Combining (P2) and (P3) over one period gives
+
+$$
+\begin{aligned}
+\log\rho &\le -\nu T+\log C+2\log R+2d/7+0.02\\
+&\le -6.3 F_0 R+\log C+3\log R+0.02<-0.7.
+\end{aligned}
+$$
+
+The second line decreases on $R\ge R_0\ge1$ and its value at $R_0$ is less than $-0.7$ by (P2). Hence $\rho<e^{-0.7}<1/2$.
+
+### C7. From stability to uniqueness
+
+[Smith's Theorem 1.1(c)](https://arxiv.org/pdf/1109.5204) applies since $\lambda>1+\mu$. In his notation the variables are $(x/\mu,V,y/\mu)$ with parameters $k_{\rm Smith}=\lambda$, $k_3=\mu$, $k_5=1$ (equivalently, his equations follow by substituting these variables directly). Every point of the open positive orthant outside the one-dimensional stable manifold of the equilibrium converges to a cycle. This complement is nonempty and path connected. Indeed for an endpoint outside the manifold, the possible other ends of segments meeting it lie on rays through the manifold. These have volume zero, being covered by countably many Lipschitz images of bounded rectangles, using compact smooth arcs of the manifold and bounded radial parameters. For two given endpoints choose a common intermediate point outside both null sets. The two segments remain in the convex orthant. By local Poincaré stability and continuity of the flow, every cycle has an open basin. These disjoint basins cover that connected complement, so exactly one cycle occurs. With $a$ denoting the larger original filter rate as in C1, periodic orbits correspond back to the original concentrations because $(D+\kappa_3/a)V$ solves a stable filter with positive input $x$, hence is positive on every such orbit.

@@ -285,101 +285,198 @@ def check_wedge():
     return lower, upper
 
 
-def check_gain():
-    def exp_bounds(x):
-        # Truncate at 48, bound terms from degree 49 by a geometric series.
-        require(0 <= x < 50)
-        term = total = F(1)
-        for j in range(1, 49):
-            term = term * x / j
-            total += term
-        return total, total + (term*x/49) / (1 - x/F(50))
+# Part C. A bound for every cycle at gain at least seven.
+def exp_bounds(x):
+    # Truncate at 48, bound terms from degree 49 by a geometric series.
+    require(0 <= x < 50)
+    term = total = F(1)
+    for j in range(1, 49):
+        term = term * x / j
+        total += term
+    return total, total + (term*x/49) / (1 - x/F(50))
 
-    def neg_exp(x):
-        lower, upper = exp_bounds(x)
-        return 1/upper, 1/lower
 
-    def log_upper(x):
-        require(1 <= x < exp_bounds(20)[0])
-        lo, hi = 0, 200000
-        while hi-lo > 1:
-            mid = (hi+lo)//2
-            if exp_bounds(F(mid, 10000))[0] > x:
-                hi = mid
-            else:
-                lo = mid
-        return F(hi, 10000)
+def neg_exp(x):
+    lower, upper = exp_bounds(x)
+    return 1/upper, 1/lower
 
-    L = F(100)
-    theta = F(1, 20)
-    c = 1-theta
 
-    def mass_lower(a, b):
-        # Lower bound on 1+m from (5) at the upper rate b.
-        eb = neg_exp(b)[0]
-        kernel = eb if b == 1 else (eb-neg_exp(1)[1])/(1-b)
-        require(kernel > 0)
-        val = eb + a*a*L*kernel/2
-        return F(int(10**6 * val), 10**6)
+def _decay(t):
+    # Degree 9 is a lower Taylor bound at t/32, then square 5 times.
+    require(0 <= t <= 32)
+    x = F(1)
+    for k in range(9,0,-1):
+        x = 1 - x*t/(32*k)
+    require(x>0)
+    for _ in range(5):
+        x = F((x*x*10**10)//1,10**10)
+    return x
 
-    def g_lower(z, u):
+
+def slope_bound(A,L,b):
+    """If P >= A, gain >= L and mu <= b, lower bound 1+m."""
+    A,L,b=map(F,(A,L,b))
+    require(L>=6 and F(2,5)<=A<1 and 0<b<=1)
+    require(A*L>=3 and 4*L*L*A*(1-A)>=b)
+    r = (2+(1+b)/(A*L))/8
+    R = (1-r)*A*A
+    require((F(1,2)-r/3)*A**3 > (1-A/2)/(L*L))
+    c = (F(1,2)-r/3)*A**3 + (1+b)*A*A/(2*L) + b*(1-A/2)/(L*L)
+    require((1+L*R)**2*2*R > F(22,7)*(A*A+2*(1-A/2)/L)**2)
+    z = (1+b)/2
+    tau = (1-b)**2/24
+    total = _decay(F(1)) + (1+L*R)*_decay(z)*(1+tau)
+    for i in range(20):
+        low, high = F(i,4), F(i+1,4)
+        # Moments of s^k and (1-s/L)*s^k on [low, high].
+        I = [(high**k-low**k)/k for k in range(1,6)]
+        W = [I[k]-I[k+1]/L for k in range(4)]
+        exponent = (z*(W[0]-W[1]/L) + R*W[2]/2 + c*W[3]/6)/W[0]
+        total += L*c*W[0]*(1+tau*(1-high/L)**2)*_decay(exponent)
+    return F((total*10**5)//1,10**5)
+
+
+def force_slope(N, L, u, b, A, Z):
+    # Given n >= N, lambda >= L, u <= mu <= b, force P > A.
+    require(N > 1 and L >= 7 and 0 <= u < b <= 1 and 0 < A < 1)
+    D = L*((F('0.75') - F('0.121')*b)*N-F('0.75')) - F('1.444')
+    h = min(D, F(10))
+    require(h >= 1)
+
+    def decay_lower(z):
+        return neg_exp(z)[0] if z < 32 else F(0)
+
+    def g_lower(z):
         first = 1-neg_exp(z)[1]
         if u == 0:
             return first
-        require(0 < u < 1)
-        return first + u/(1-u)*(first-u*(1-neg_exp(z/u)[0]))
+        return first + u/(1-u)*(first-u*(1-decay_lower(z/u)))
 
-    def depth_lower(n, z, u, b, scale):
-        # n is a lower bound on 1+m. For scale=16*L use the second radius.
-        g = g_lower(z, u)
-        require(n > 1 and g > 1/L)
-        return n*g-z-b*log_upper(n*scale)/L
+    def H_upper(z):
+        e = neg_exp(z)[1]
+        return (1+z)*e if b == 1 else (e-b*decay_lower(z/b))/(1-b)
 
-    def ascent_upper(a):
-        d = 10**6
-        v = F(isqrt(int((a/c)*d**2)) + 1, d)
-        require(0 < v < 1 and v*v > a/c)
-        return c*(2*log_upper(1/(1-v))-2*v-v*v)
+    require(Z >= 2 and N*(H_upper(Z) + neg_exp(h)[1]) < 1-A)
+    require(L*(N*g_lower(Z)-Z)+u*(D-h) >= 0)
 
-    # Each row first uses (1), then (5) at the preceding slope.
-    rows = ((35, [15, 16, 19, 25]), (55, [19, 25]), (70, [22, 25]),
-            (80, [24, 25]), (90, [25]))
-    for i, (zt, steps) in enumerate(rows):
-        u, b, z = F(i, 5), F(i+1, 5), F(zt, 100)
-        previous = F(0)
-        for target in steps + [32, 40, 60, 80]:
-            a = F(target, 100)
-            n = (mass_lower(previous, b) if previous
-                 else 1+(1-2/L-a)/2)
-            require(depth_lower(n, z, u, b, 1/theta) > ascent_upper(a))
-            previous = a
-        require(previous == F(4, 5))
 
-    # A deeper trough at r=mu/16, forcing high slope on the rise.
-    n = mass_lower(F(4, 5), F(1))
-    require(depth_lower(n, F(2), F(0), F(1), 16*L) > 8)
-    P0 = F(99, 100)
-    require((1-1/(16*L))*(1-9*neg_exp(8)[1]) > P0)
+def check_slope(L):
+    require(L == 7 and 1-2/L > F(70, 100))
+    require(4*exp_bounds(F(1))[0]-5*exp_bounds(F(1, 2))[1]-2 > F('0.629'))
+    require(exp_bounds(F('0.694'))[0] > 2)
+    # Rows in increasing mu, columns for the four successive slopes.
+    # Each integer is 100 times the time witness Z in (R).
+    witnesses = [
+        (334, 433, 526, 591),
+        (350, 454, 551, 619),
+        (363, 472, 573, 643),
+        (377, 488, 592, 665),
+        (392, 503, 610, 684),
+        (406, 517, 627, 703),
+        (421, 529, 643, 720),
+        (435, 545, 658, 737),
+        (451, 561, 672, 753),
+        (467, 578, 686, 770),
+    ]
+    targets = [82, 91, 96, 98]
+    require(len(witnesses) == 10)
+    for i, row in enumerate(witnesses):
+        u, b = F(i, 10), F(i+1, 10)
+        A = F(70, 100)
+        for target, z in zip(targets, row, strict=True):
+            N = slope_bound(A, L, b)
+            A = F(target, 100)
+            force_slope(N, L, u, b, A, F(z, 100))
+        require(A == F(98, 100))
 
-    # Bounds at the crest and the earlier q-crossing.
-    q, h, h0 = F(3, 5), F(31, 100), F(49, 100)
-    require((P0**2-q**2)/2 > h and P0**2/2 > h0 and h*L > 1)
-    lmin, lmax = F(9, 2), F(47, 10)
-    require(exp_bounds(lmin)[1] < L+1 < exp_bounds(lmax)[0])
-    w, decay = F(27, 10), F(87, 100)
-    require(1-w*lmax/L > decay)
-    require(decay*(1-q+h*w*lmin) > 3)
-    require(w*(1-decay*(1-q))-decay*h*w*w*lmin/2 < -2)
-    duration = F(61, 10)
-    require(2/q+w < duration and duration*lmax/L < h0*L)
-    require(exp_bounds(L/4)[0] > 16*L and 3*(1-F(1, 4)) > 2)
 
-    # Off-crest absorption, norm changes and final sign.
-    beta = F(16, 5)
-    require(beta/16 < F(1, 4))
-    require(1/L + F(12, 10) + 9*beta < 31 and exp_bounds(9)[0] > 31*L)
-    loss = F(3, 4)-F(1, 9)
-    require(loss*h0*L > beta*(1+1/q)+3*duration*lmax/10+9)
+def check_pulse():
+    def exp_lower(x):
+        require(x > 0)
+        term = total = F(1)
+        for k in range(1, 41):
+            term = term*x/k
+            total += term
+        return total
+
+    # Entry and tail constants
+    require(F(1, 50) + F(1, 81) < F(1, 30))
+    require(F(8, 7)*F(1, 7)*F(1, 50) < F(1, 100))
+    require(exp_bounds(F(1))[1] < 3)
+    require(exp_bounds(F(1, 2))[1] < F(7, 4))
+    require(exp_lower(F(63, 10)) > 500 > 7**3)
+    require(10*49*(F(1, 45000) + F(1, 10**5)) < F(1, 50))
+    require(2 + F(5, 7) < 3 < F(63, 10))
+
+    require(exp_lower(F(7, 10)) > 2)
+
+    # Integer enclosures on a grid of spacing 1/D. Endpoints of
+    # the 78 parameter rectangles and all initial vectors are exact.
+    D, n = 588*10**14, 500
+    require(D % (84*50) == 0 and D % 49 == 0)
+
+    def up(x, y):
+        require(y > 0)
+        return -((-x)//y)
+
+    def push(vec, z, a0):
+        # Ignore diagonal losses first. The resolvent bounds
+        # components throughout the step, then restore one loss.
+        r, s, t = vec
+        require(0 <= z < n**3*D)
+        r = up((n*n*r+n*s+t)*n*D, n**3*D-z)
+        t_top = t+up(z*r, n*D)
+        s += up(t_top, n)
+        t = up(t*n*D, n*D+a0)+up(z*r, n*D)
+        return r, s, t
+
+    # Upper bound for u at successive earlier mesh points
+    rise = [D//100]
+    for _ in range(7*n):
+        rise.append(up(rise[-1]*10*n, 10*n+9))
+    for i in range(12):
+        a0, a = i*D//84, (i+1)*D//84
+        start = [(D, 0, 0), (0, D//7, 0), (0, 0, D//49)]
+        for z in rise[-2::-1]:
+            start = [push(vec, z, a0) for vec in start]
+        for j in range(i+1):
+            b0, b = j*D//84, (j+1)*D//84
+            # Lowercase and uppercase give lower and upper endpoints.
+            u = U = D//100
+            v = D*u//(D+a)
+            w = D*v//(D+b)
+            V = b//50 + up(U*D, 9*D//10+a0)
+            W = D//50 + up(U*D**2, (9*D//10+a0)*(9*D//10+b0))
+            vectors = start
+            area = 0
+            for _ in range(12*n):
+                require(0 <= u <= U and 0 <= v <= V and 0 <= w <= W)
+                # Bounds over the whole next step
+                Umax = up(U*n, n-1)
+                Vmax = V+up(Umax, n)
+                Wmax = W+up(Vmax, n)
+                umin = u-up(u*Wmax, n*D)
+                vmin = v-up(a*v, n*D)
+                wmin = w-up(b*w, n*D)
+                require(umin >= 0 and Wmax < n*D)
+                area += umin
+                vectors = [push(vec, Umax, a0) for vec in vectors]
+                # Endpoint enclosures by variation of constants
+                u = u + u*(D-Wmax)//(n*D)
+                U = up(U*n*D, n*D-D+wmin)
+                v = (n*v+umin)*(n*D-a)//(n*n*D)
+                V = up(V*n*D, n*D+a0)+up(Umax, n)
+                w = (n*w+vmin)*(n*D-b)//(n*n*D)
+                W = up(W*n*D, n*D+b0)+up(Vmax, n)
+            require(area > D*n and 2*w > 7*D and U < D//10**5)
+            B = F(10) if b >= a0 else F(10*a0, 10*a0-9*b)
+            F0 = F(area, D*n)
+            R0 = F(D, 7*a)
+            budget = F(63, 10)*F0*R0-F(1, 50)-F(7, 10)
+            exp_min = exp_lower(budget)
+            for r, s, t in vectors:
+                cost = F(r+B*(7*s+49*t), D)
+                require(cost*R0**3 < exp_min)
 
 
 def check_boxes():
@@ -394,14 +491,15 @@ def check_boxes():
     a, b, c, d = map(F, ('0.00000025', '0.0000005', '0.999996', '0.999997'))
     require(0 < a <= b and 0 < c <= d and b+d < 1)
     require(b*d/(a+c)**2 <= F(1, 1600) and 1/(a+c)-1 <= F(1, 10000))
-    a, b = F('0.005'), F('0.01')
-    require(0 < a <= b and 1/b >= 100)
+    a, b = F(1, 10), F(1, 7)
+    require(0 < a <= b and 1/b >= 7)
 
 
 if __name__ == "__main__":
     check_identity()
     check_strip()
     check_wedge()
-    check_gain()
+    check_slope(F(7))
+    check_pulse()
     check_boxes()
     print(json.dumps({"interval": ["1", "1"]}))
