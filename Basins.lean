@@ -277,7 +277,10 @@ theorem equal_image {m b : ℝ} {c d : Cycle m b} (h : (basin c ∩ basin d).Non
   · rintro ⟨s,rfl⟩
     exact ⟨s-τ,by rw [hτ,sub_add_cancel]⟩
 
-theorem open_basin {m b : ℝ} {C : ℝ → ℝ → Prop} (h : Data m b C) (c : Cycle m b) (ha : Attracts c) :
+theorem open_basin_of_cover {m b : ℝ}
+    (cover : ∀ p ∈ plane m b, ∃ (w : ℝ → State) (c : Cycle m b),
+      Forward m b w ∧ w 0 = start p ∧ Tends w c)
+    (c : Cycle m b) (ha : Attracts c) :
     IsOpen (basin c) := by
   obtain ⟨U,hU,hc,hat⟩ := ha
   rw [isOpen_iff_mem_nhds]
@@ -291,7 +294,7 @@ theorem open_basin {m b : ℝ} {C : ℝ → ℝ → Prop} (h : Data m b C) (c : 
   have hsmall : ∀ᶠ q in 𝓝 p, start q ∈ ball (f 0) δ :=
     hstart.continuousAt (by rw [hf0]; exact ball_mem_nhds _ hδ)
   filter_upwards [hplane.mem_nhds hp,hsmall] with q hq hnear
-  obtain ⟨g,_,hg,hg0,_⟩ := h.smith q hq
+  obtain ⟨g,_,hg,hg0,_⟩ := cover q hq
   have hgT : g T ∈ U := hin (hclose g hg (by rw [hg0]; exact mem_ball.mp hnear))
   have htends := hat _ (hg.shift hT) (by simpa using hgT)
   refine ⟨hq,g,hg,hg0,?_⟩
@@ -301,12 +304,16 @@ theorem open_basin {m b : ℝ} {C : ℝ → ℝ → Prop} (h : Data m b C) (c : 
   refine ⟨s+T, fun t ht => ?_⟩
   simpa only [sub_add_cancel] using hs (t-T) (le_sub_iff_add_le.mpr ht)
 
-theorem reduced {m b : ℝ} {C : ℝ → ℝ → Prop} (hb : 0 < b) (hb' : b < 1) (h : Data m b C)
-    (strict : ∀ s, C m s → s < 1) : Reduced m b := by
-  have op (c : Cycle m b) : IsOpen (basin c) := by
-    obtain ⟨s,hs,ha⟩ := h.stability c
-    exact open_basin h c (ha (strict s hs))
-  obtain ⟨_,c,_⟩ := h.smith (m+1,b*m-1) ⟨lt_add_one m, sub_lt_self (b*m) one_pos⟩
+theorem open_basin {m b : ℝ} {C : ℝ → ℝ → Prop} (h : Data m b C) (c : Cycle m b) (ha : Attracts c) :
+    IsOpen (basin c) :=
+  open_basin_of_cover h.smith c ha
+
+theorem reduced_of_cover {m b : ℝ} (hb : 0 < b) (hb' : b < 1)
+    (cover : ∀ p ∈ plane m b, ∃ (w : ℝ → State) (c : Cycle m b),
+      Forward m b w ∧ w 0 = start p ∧ Tends w c)
+    (attracts : ∀ c : Cycle m b, Attracts c) : Reduced m b := by
+  have op (c : Cycle m b) : IsOpen (basin c) := open_basin_of_cover cover c (attracts c)
+  obtain ⟨_,c,_⟩ := cover (m+1,b*m-1) ⟨lt_add_one m, sub_lt_self (b*m) one_pos⟩
   let V := ⋃ d : Cycle m b, ⋃ (_ : range c.state ≠ range d.state), basin d
   have hV : IsOpen V := isOpen_iUnion fun d => isOpen_iUnion fun _ => op d
   have hdis : Disjoint (basin c) V := by
@@ -317,7 +324,7 @@ theorem reduced {m b : ℝ} {C : ℝ → ℝ → Prop} (hb : 0 < b) (hb' : b < 1
     exact hne (equal_image ⟨p,hp,hd'⟩)
   have cover : plane m b ⊆ basin c ∪ V := by
     intro p hp
-    obtain ⟨w,d,hw,hw0,hd⟩ := h.smith p hp
+    obtain ⟨w,d,hw,hw0,hd⟩ := cover p hp
     by_cases eq : range c.state = range d.state
     · exact Or.inl ⟨hp,w,hw,hw0,fun U hU hu => hd U hU (eq ▸ hu)⟩
     · exact Or.inr (mem_iUnion.mpr ⟨d,mem_iUnion.mpr ⟨eq,hp,w,hw,hw0,hd⟩⟩)
@@ -329,6 +336,13 @@ theorem reduced {m b : ℝ} {C : ℝ → ℝ → Prop} (hb : 0 < b) (hb' : b < 1
   obtain ⟨p,hp,hp'⟩ := represented d hb hb'
   obtain ⟨τ,hτ⟩ := d.shift_of_meet c (intersection ⟨p,hp',hall hp⟩)
   exact ⟨τ,fun t => by simpa only [Cycle.state,d, Prod.mk.injEq] using hτ t⟩
+
+theorem reduced {m b : ℝ} {C : ℝ → ℝ → Prop} (hb : 0 < b) (hb' : b < 1) (h : Data m b C)
+    (strict : ∀ s, C m s → s < 1) : Reduced m b := by
+  apply reduced_of_cover hb hb' h.smith
+  intro c
+  obtain ⟨s,hs,ha⟩ := h.stability c
+  exact ha (strict s hs)
 
 theorem failure {m b : ℝ} {C : ℝ → ℝ → Prop} (_hm : 1 < m) (hb : 0 < b) (hb' : b < 1) (h : Data m b C)
     (hbad : ¬Reduced m b) : ∃ s : ℝ, C m s ∧ 1 ≤ s := by

@@ -9,7 +9,7 @@ noncomputable section
 namespace Bio.wilhelm_heinrich_oscillator_unique_limit_cycle.Cone
 open Set Function Filter Topology
 
-private def lowerLevels (X v : Path) (A B : Set ℝ) : Set ℝ :=
+def lowerLevels (X v : Path) (A B : Set ℝ) : Set ℝ :=
   {x | ∃ s ∈ A, ∃ t ∈ B, X s = x ∧ X t = x ∧ v s ≤ v t}
 
 private theorem closed_lower {X v : Path} {A B : Set ℝ} (cx : Continuous X) (cv : Continuous v)
@@ -28,7 +28,7 @@ private theorem closed_lower {X v : Path} {A B : Set ℝ} (cx : Continuous X) (c
   rw [he]
   exact (((ha.prod hb).inter_right hr).image (cx.comp continuous_fst)).isClosed
 
-private theorem crossing {X v : Path} {A B : Set ℝ} {l h : ℝ}
+theorem crossing {X v : Path} {A B : Set ℝ} {l h : ℝ}
     (cx : Continuous X) (cv : Continuous v) (ha : IsCompact A) (hb : IsCompact B)
     (ia : InjOn X A) (ib : InjOn X B) (le : l ≤ h)
     (sa : Icc l h ⊆ X '' A) (sb : Icc l h ⊆ X '' B)

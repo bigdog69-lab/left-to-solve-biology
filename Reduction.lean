@@ -150,7 +150,7 @@ theorem oneOrbit_iff_scalar {h p b d q : ℝ} (hp : 0 < p) (hq : 0 < q) :
 
 noncomputable def change (S c : ℝ) (x : Path) : Path := fun t => c * x (t / S)
 
-private theorem change_scalar {x v a : Path} {k p b d q S c P D : ℝ}
+theorem change_scalar {x v a : Path} {k p b d q S c P D : ℝ}
     (hs : 0 < S) (hc : 0 < c) (matchRate : p*d = c*S^2*(P*D))
     (hcy : ScalarCycle (S*k) p (S*b) d (S*q) x v a) :
     ScalarCycle k P b D q (change S c x) (change S (1/S) v) (change S (1/S^2) a) := by

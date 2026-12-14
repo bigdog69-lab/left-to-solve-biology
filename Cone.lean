@@ -51,25 +51,16 @@ private theorem lower {T : ℝ} {K : ℝ} {f g A B : Path} {t s : ℝ}
   exact (mul_lt_mul_of_neg_right (hK t ht) hn).not_ge
     (he.trans (sub_nonneg.mp nn))
 
-private theorem nonneg_of_min {T : ℝ} {K t : ℝ} {f : Path} (hT : 0 < T)
-    (p : Periodic f T) (hmin : IsMinOn (weight K f) (Icc 0 T) t)
-    (h : 0 ≤ weight K f t) (x : ℝ) : 0 ≤ f x := by
-  obtain ⟨y,hy,he⟩ := p.exists_mem_Ioc hT x 0
-  rw [he]
-  exact nonneg_of_mul_nonneg_right (h.trans (isMinOn_iff.mp hmin y
-    ⟨hy.1.le, by simpa using hy.2⟩)) (Real.exp_pos _)
-
 /-- Forward derivatives have negative cross-terms. Preserving order is
 therefore a comparison from the final time to earlier times. -/
-private theorem preserve {T b : ℝ} {P Q R A B : Path}
+theorem interval {T b : ℝ} {P Q R A B : Path}
     (hT : 0 < T) (hb : 0 < b) (hb' : b < 1)
-    (pP : Periodic P T) (pQ : Periodic Q T) (pR : Periodic R T)
-    (hP : 0 ≤ P 0) (hQ : 0 ≤ Q 0) (hR : 0 ≤ R 0)
+    (hP : 0 ≤ P T) (hQ : 0 ≤ Q T) (hR : 0 ≤ R T)
     (cA : Continuous A) (cB : Continuous B) (posB : ∀ t, 0 ≤ B t)
     (dP : ∀ t, HasDerivAt P (A t*P t - B t*R t) t)
     (dQ : ∀ t, HasDerivAt Q ((b-1)*Q t - (1-b)*P t) t)
     (dR : ∀ t, HasDerivAt R (-b*R t - b*Q t) t) :
-    (∀ t, 0 ≤ P t) ∧ (∀ t, 0 ≤ Q t) ∧ (∀ t, 0 ≤ R t) := by
+    ∀ t ∈ Icc 0 T, 0 ≤ P t ∧ 0 ≤ Q t ∧ 0 ≤ R t := by
   obtain ⟨t,_,hm⟩ := isCompact_Icc.exists_isMaxOn
     (Set.nonempty_Icc.mpr hT.le) (cB.sub cA).continuousOn
   let K := max 3 (B t - A t + 1)
@@ -85,16 +76,13 @@ private theorem preserve {T b : ℝ} {P Q R A B : Path}
   obtain ⟨x,hx,mx⟩ := minimum cP hT K
   obtain ⟨y,hy,my⟩ := minimum cQ hT K
   obtain ⟨z,hz,mz⟩ := minimum cR hT K
-  have atT {f : Path} (p : Periodic f T) (h : 0 ≤ f 0) : 0 ≤ f T := by
-    have e : f T = f 0 := by simpa using p 0
-    exact h.trans_eq e.symm
-  have lp := lower dP posB hK (atT pP hP) hx mx mz
+  have lp := lower dP posB hK hP hx mx mz
   have lq := lower (A := fun _ => b-1) (B := fun _ => 1-b) dQ
     (fun _ => (sub_pos.mpr hb').le) (fun _ _ => by linarith only [hb,hk])
-    (atT pQ hQ) hy my mx
+    hQ hy my mx
   have lr := lower (A := fun _ => -b) (B := fun _ => b) dR
     (fun _ => hb.le) (fun _ _ => by linarith only [hb',hk])
-    (atT pR hR) hz mz my
+    hR hz mz my
   have nx : 0 ≤ weight K P x := by
     by_contra! hn
     have zlt := lp hn
@@ -103,7 +91,31 @@ private theorem preserve {T b : ℝ} {P Q R A B : Path}
     exact (xlt.trans ylt).not_ge zlt.le
   have ny : 0 ≤ weight K Q y := le_of_not_gt (fun h => nx.not_gt ((lq h).trans h))
   have nz : 0 ≤ weight K R z := le_of_not_gt (fun h => ny.not_gt ((lr h).trans h))
-  exact ⟨nonneg_of_min hT pP mx nx,nonneg_of_min hT pQ my ny,nonneg_of_min hT pR mz nz⟩
+  intro t ht
+  have nn {f : Path} {u : ℝ} (hu : 0 ≤ weight K f u)
+      (h : IsMinOn (weight K f) (Icc 0 T) u) : 0 ≤ f t :=
+    nonneg_of_mul_nonneg_right (hu.trans (isMinOn_iff.mp h t ht)) (Real.exp_pos _)
+  exact ⟨nn nx mx,nn ny my,nn nz mz⟩
+
+private theorem preserve {T b : ℝ} {P Q R A B : Path}
+    (hT : 0 < T) (hb : 0 < b) (hb' : b < 1)
+    (pP : Periodic P T) (pQ : Periodic Q T) (pR : Periodic R T)
+    (hP : 0 ≤ P 0) (hQ : 0 ≤ Q 0) (hR : 0 ≤ R 0)
+    (cA : Continuous A) (cB : Continuous B) (posB : ∀ t, 0 ≤ B t)
+    (dP : ∀ t, HasDerivAt P (A t*P t - B t*R t) t)
+    (dQ : ∀ t, HasDerivAt Q ((b-1)*Q t - (1-b)*P t) t)
+    (dR : ∀ t, HasDerivAt R (-b*R t - b*Q t) t) :
+    (∀ t, 0 ≤ P t) ∧ (∀ t, 0 ≤ Q t) ∧ (∀ t, 0 ≤ R t) := by
+  have atT {f : Path} (p : Periodic f T) (h : 0 ≤ f 0) : 0 ≤ f T := by
+    have e : f T = f 0 := by simpa using p 0
+    exact h.trans_eq e.symm
+  have h := interval hT hb hb' (atT pP hP) (atT pQ hQ) (atT pR hR) cA cB posB dP dQ dR
+  have nn {f : Path} (p : Periodic f T) (hf : ∀ t ∈ Icc 0 T, 0 ≤ f t) (x : ℝ) : 0 ≤ f x := by
+    obtain ⟨y,hy,he⟩ := p.exists_mem_Ioc hT x 0
+    rw [he]
+    exact hf y ⟨hy.1.le,by simpa using hy.2⟩
+  exact ⟨nn pP (fun t ht => (h t ht).1), nn pQ (fun t ht => (h t ht).2.1),
+    nn pR (fun t ht => (h t ht).2.2)⟩
 
 private theorem vanishes {T : ℝ} {f g : Path} (hT : 0 < T) (pf : Periodic f T)
     (df : ∀ t, HasDerivAt f (g t) t) (hg : ∀ t, g t ≤ 0) (t : ℝ) : g t = 0 := by

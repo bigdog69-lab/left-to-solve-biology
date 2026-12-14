@@ -801,11 +801,11 @@ private theorem positive_return {b m : ℝ} {T : ℝ} {x v a : Path} (hb : 0 < b
     rw [mul_comm]
     exact (div_lt_iff₀ hb).mp (sub_pos.mp (hz t))⟩
 
-/-- A forward solution that returns and changes its first coordinate
+/-- A forward solution that returns and visits a second point
 extends uniquely to a nonconstant, two-sided periodic solution. -/
-private theorem extend_return {b m : ℝ} {f : ℝ → State} {T s : ℝ}
+theorem extend_different {b m : ℝ} {f : ℝ → State} {T s : ℝ}
     (hb : 0 < b) (hb' : b < 1) (hf : Forward m b f) (pos : 0 < (f 0).1)
-    (hT : 0 < T) (hs : 0 < s) (he : f T = f 0) (ne : (f s).1 < (f 0).1) :
+    (hT : 0 < T) (hs : 0 < s) (he : f T = f 0) (ne : f s ≠ f 0) :
     ∃ c : Cycle m b, c.state 0 = f 0 ∧
       ∀ t, c.x (t+T) = c.x t ∧ c.v (t+T) = c.v t ∧ c.a (t+T) = c.a t := by
   have per : ∀ t, 0 ≤ t → f (t+T) = f t :=
@@ -857,13 +857,21 @@ private theorem extend_return {b m : ℝ} {f : ℝ → State} {T s : ℝ}
         apply d.snd.snd.hasDerivAt.congr_deriv
         simp [field,x,v,a]
       exact ⟨dx,dv,da.congr_deriv (by ring)⟩
-    refine ⟨positive_return hb hb' pos₀ hT hp der,der,⟨T,hT,hp⟩,s,0,Or.inl ?_⟩
-    unfold x
-    rw [hw' _ hs.le,hw' _ le_rfl]
-    exact ne.ne
+    refine ⟨positive_return hb hb' pos₀ hT hp der,der,⟨T,hT,hp⟩,s,0,?_⟩
+    by_contra! heq
+    apply ne
+    rw [← hw' _ hs.le,← hw' _ le_rfl]
+    exact Prod.ext heq.1 (Prod.ext heq.2.1 heq.2.2)
   exact ⟨⟨x,v,a,eqs⟩,hw' _ le_rfl,hp⟩
 
-private theorem to_crest {b m : ℝ} (hm : 1 < m) (hb : 0 < b) (hb' : b < 1)
+theorem extend_return {b m : ℝ} {f : ℝ → State} {T s : ℝ}
+    (hb : 0 < b) (hb' : b < 1) (hf : Forward m b f) (pos : 0 < (f 0).1)
+    (hT : 0 < T) (hs : 0 < s) (he : f T = f 0) (ne : (f s).1 < (f 0).1) :
+    ∃ c : Cycle m b, c.state 0 = f 0 ∧
+      ∀ t, c.x (t+T) = c.x t ∧ c.v (t+T) = c.v t ∧ c.a (t+T) = c.a t :=
+  extend_different hb hb' hf pos hT hs he (fun e => ne.ne (congrArg Prod.fst e))
+
+theorem to_crest {b m : ℝ} (hm : 1 < m) (hb : 0 < b) (hb' : b < 1)
     (c : Cycle m b) {T : ℝ} (hT : fundamental c T) :
     ∃ (o : Crest b m) (h : ℝ), o.Least ∧ o.T = T ∧
       (∀ t, o.X t = c.x (t+h)) ∧ initialState b m (o.X 0) (o.Z 0) = c.state h := by
@@ -936,10 +944,12 @@ one autonomous equation. -/
 private def dyn (b : ℝ) (p : ℝ × State) : ℝ × State :=
   (0, field p.1 b p.2)
 
-private def Runs (b : ℝ) (f : ℝ → ℝ × State) : Prop :=
-  ∀ t : ℝ, 0 ≤ t → HasDerivAt f (dyn b (f t)) t
+/-- Solutions of an autonomous equation on the forward half line. -/
+def Runs {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (D : E → E) (f : ℝ → E) : Prop :=
+  ∀ t : ℝ, 0 ≤ t → HasDerivAt f (D (f t)) t
 
-private theorem Runs.cont {b : ℝ} {f : ℝ → ℝ × State} (hf : Runs b f) {T : ℝ} :
+private theorem Runs.cont {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {D : E → E} {f : ℝ → E} (hf : Runs D f) {T : ℝ} :
     ContinuousOn f (Icc 0 T) :=
   fun t ht => (hf t ht.1).continuousAt.continuousWithinAt
 
@@ -949,14 +959,16 @@ private theorem local_dyn (b : ℝ) : LocallyLipschitz (dyn b) := by
 
 /-- Finite-time continuity in initial conditions for any two forward solutions.
 The first hitting time keeps the comparison in a compact ball. -/
-private theorem uniform {b : ℝ} {f : ℝ → ℝ × State} (hf : Runs b f) {T ε : ℝ} (_hT : 0 ≤ T) (hε : 0 < ε) :
-    ∃ δ : ℝ, 0 < δ ∧ ∀ g : ℝ → ℝ × State, Runs b g →
+private theorem uniform {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [ProperSpace E]
+    {D : E → E} (hd : LocallyLipschitz D) {f : ℝ → E} (hf : Runs D f)
+    {T ε : ℝ} (_hT : 0 ≤ T) (hε : 0 < ε) :
+    ∃ δ : ℝ, 0 < δ ∧ ∀ g : ℝ → E, Runs D g →
       dist (g 0) (f 0) < δ → ∀ t ∈ Icc 0 T, dist (g t) (f t) < ε := by
   obtain ⟨M, hM⟩ := isCompact_Icc.exists_bound_of_continuousOn (hf.cont (T := T))
-  let S : Set (ℝ × State) := closedBall 0 (M+ε)
+  let S : Set E := closedBall 0 (M+ε)
   have hS : IsCompact S := isCompact_closedBall _ _
   obtain ⟨K, hK⟩ := LocallyLipschitzOn.exists_lipschitzOnWith_of_compact hS
-    (local_dyn b).locallyLipschitzOn
+    hd.locallyLipschitzOn
   refine ⟨ε / Real.exp (K*T), div_pos hε (Real.exp_pos _), ?_⟩
   intro g hg hδ t ht
   by_contra! hbad
@@ -981,7 +993,7 @@ private theorem uniform {b : ℝ} {f : ℝ → ℝ × State} (hf : Runs b f) {T 
     rw [dist_zero_right, add_comm M]
     exact add_le_add hsmall.le (hM t ⟨ht.1, ht.2.le.trans hs.2⟩)
   have hbound := dist_le_of_trajectories_ODE_of_mem
-    (v := fun _ => dyn b) (s := fun _ => S) (fun _ _ => hK)
+    (v := fun _ => D) (s := fun _ => S) (fun _ _ => hK)
     hg.cont (fun u hu => (hg u hu.1).hasDerivWithinAt) hgin
     hf.cont (fun u hu => (hf u hu.1).hasDerivWithinAt) hfin
     le_rfl s ⟨hs.1, le_rfl⟩
@@ -991,26 +1003,31 @@ private theorem uniform {b : ℝ} {f : ℝ → ℝ × State} (hf : Runs b f) {T 
   exact ((lt_div_iff₀ (Real.exp_pos _)).mp hδ).not_ge
     (hs'.trans (hbound.trans (mul_le_mul_of_nonneg_left cmp dist_nonneg)))
 
+theorem Runs.eq_on {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [ProperSpace E]
+    {D : E → E} (hd : LocallyLipschitz D) {f g : ℝ → E} (hf : Runs D f) (hg : Runs D g)
+    (he : f 0 = g 0) : ∀ t, 0 ≤ t → f t = g t := by
+  intro t ht
+  by_contra ne
+  obtain ⟨δ,hδ,h⟩ := uniform hd hg ht (dist_pos.mpr ne)
+  exact (lt_irrefl _) (h f hf (by simpa only [he, dist_self] using hδ) t ⟨ht,le_rfl⟩)
+
 /-- Joint continuity in the gain, the initial data, and time. -/
-private theorem joint {b : ℝ} {A : Type} [TopologicalSpace A] {r : Set A} {T : ℝ}
-    {f : A → ℝ → State} {m τ : A → ℝ} (hf : ∀ x ∈ r, Forward (m x) b (f x))
-    (hm : Continuous m) (h₀ : ContinuousOn (fun x => f x 0) r)
+theorem joint {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [ProperSpace E]
+    {D : E → E} (hd : LocallyLipschitz D) {A : Type} [TopologicalSpace A] {r : Set A} {T : ℝ}
+    {f : A → ℝ → E} {τ : A → ℝ} (hf : ∀ x ∈ r, Runs D (f x))
+    (h₀ : ContinuousOn (fun x => f x 0) r)
     (ht : Continuous τ) (hT : ∀ x ∈ r, τ x ∈ Icc 0 T) :
     ContinuousOn (fun x => f x (τ x)) r := by
-  let g (x : A) (t : ℝ) := (m x,f x t)
-  have hg (x : A) (hx : x ∈ r) : Runs b (g x) :=
-    fun t h => (hasDerivAt_const t (m x)).prodMk (hf x hx t h)
-  have hg₀ : ContinuousOn (fun x => g x 0) r := hm.continuousOn.prodMk h₀
   intro x hx
   have hc : ContinuousAt (fun y => f x (τ y)) x :=
     ((hf x hx _ (hT x hx).1).continuousAt).comp ht.continuousAt
   apply Metric.tendsto_nhds.mpr
   intro ε he
-  obtain ⟨δ,hδ,h⟩ := uniform (hg x hx) ((hT x hx).1.trans (hT x hx).2) (half_pos he)
-  filter_upwards [self_mem_nhdsWithin, Metric.tendsto_nhds.mp (hg₀ x hx) δ hδ,
+  obtain ⟨δ,hδ,h⟩ := uniform hd (hf x hx) ((hT x hx).1.trans (hT x hx).2) (half_pos he)
+  filter_upwards [self_mem_nhdsWithin, Metric.tendsto_nhds.mp (h₀ x hx) δ hδ,
     Metric.tendsto_nhds.mp hc.continuousWithinAt (ε/2) (half_pos he)] with y hy ha hb
   have e : dist (f y (τ y)) (f x (τ y)) < ε / 2 :=
-    (le_max_right _ _).trans_lt (h _ (hg y hy) ha _ (hT y hy))
+    h _ (hf y hy) ha _ (hT y hy)
   exact lt_of_le_of_lt (dist_triangle _ (f x (τ y)) _) ((add_lt_add e hb).trans_eq (add_halves ε))
 
 end Augmented
@@ -1047,10 +1064,13 @@ theorem continuous_flow {C : ℝ → ℝ → Prop} {b lo : ℝ} (d : Model b C l
     have hl := zero_lt_one.trans d.hlo
     exact d.solves _ _ _ (d.hlo.trans_le hu.1.1)
       (hl.trans_le hu.1.2.1) (hl.trans_le hu.1.2.2.1)
-  apply Augmented.joint (f := fun u : Point => d.flow u.1 (initialPoint b u))
-    (fun u hu => (valid u hu).1) continuous_fst _ ht hT
+  let f (u : Point) (t : ℝ) := (u.1,d.flow u.1 (initialPoint b u) t)
+  have hf (u : Point) (hu : u ∈ box b lo (timeCap b lo)) : Augmented.Runs (Augmented.dyn b) (f u) :=
+    fun t h => (hasDerivAt_const t u.1).prodMk ((valid u hu).1 t h)
   have hc : Continuous (initialPoint b) := by unfold initialPoint initialState; fun_prop
-  exact hc.continuousOn.congr fun u hu => (valid u hu).2
+  have hi : ContinuousOn (fun u => f u 0) (box b lo (timeCap b lo)) :=
+    continuous_fst.continuousOn.prodMk (hc.continuousOn.congr fun u hu => (valid u hu).2)
+  exact (Augmented.joint (Augmented.local_dyn b) hf hi ht hT).snd
 
 def evaluate {C : ℝ → ℝ → Prop} {b lo : ℝ} (d : Model b C lo) : Evaluation b lo (timeCap b lo) where
   residual := fun u => d.flow u.1 (initialPoint b u) u.2.2.2.1 - initialPoint b u
