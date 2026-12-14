@@ -1,10 +1,10 @@
 # Wilhelm–Heinrich uniqueness via the variation of a convex moment
 
-**Round 9 · Candidate proof for review.** For positive rate constants with $\kappa_1-\kappa_4>\kappa_3+\kappa_5$, we propose that there is exactly one nonconstant positive periodic orbit modulo translation, and both transverse multipliers have modulus strictly below one. The new route uses scalar inequalities and no numerical trajectory enclosures. The [Lean companion](https://github.com/bigdog69-lab/left-to-solve-biology/tree/ab66138a2ceec07d573f65e140918a177c5ccb49) reduces the exact statement proposed in [#463](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/463) to explicit dynamical inputs. Section X lists the open obligations. The [certified-computation claim](../../evidence/wilhelm-heinrich-oscillator-unique-limit-cycle/bigdog69-lab-1/README.md) remains restricted to its specified subdomains.
+**Round 10 · Full Lean proof for review.** For positive rate constants with $\kappa_1-\kappa_4>\kappa_3+\kappa_5$, there exists exactly one nonconstant positive periodic orbit up to time translation. The [standalone proof](https://github.com/bigdog69-lab/left-to-solve-biology/blob/c09cfd479c643b65389588634587ac3a91fbf5d3/proofs/wilhelm-heinrich-oscillator-unique-limit-cycle.lean) passed the full project guard locally against the exact statement proposed in [#463](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/463). The [readable development and replay guide](https://github.com/bigdog69-lab/left-to-solve-biology/blob/cd6c80e828a55a13bee7cb96148fa525857129bf/WH_REPLAY.md) include a separate proof that every real-valued nonconstant periodic solution is automatically positive. The project still needs to review the statement. The [interval claim](../../evidence/wilhelm-heinrich-oscillator-unique-limit-cycle/bigdog69-lab-1/README.md) remains restricted to the subdomains specified there.
 
 **Idea.** Fix the filter rates. If strict attraction ever fails, take the largest gain at which it fails. A strictly unstable cycle persists at higher gain, so a failure there must be neutral. On a neutral cycle the logarithmic derivative $q$ of a positive solution of the system on minors moves strictly faster through every interior level as the action increases to first order. A convex moment of $q$ then gives one constraint on the derivatives of the multiplier and the period. A second weight gives an incompatible constraint unless the multiplier decreases. This forces a nearby strictly unstable cycle at a larger gain, contradicting maximality.
 
-**Review guide.** For the new argument, use R1 for coordinates, W for the global convergence and multiplier identification, and V for the local shooting argument. Read R2–R3 and the identity (R4), S1, the first and last equations for the rising arc in S2, T and U1–U2 for the neutral sign, and S5 for low gain. U3–U6 handle large gain. U3b gives the route used in Lean. Apply the compactness argument from R1 with upper endpoint $11c$ and the maximum argument in R5. The old regional computations and the 3,584-coefficient calculation in S4 are independent checks. Neither is needed on this route.
+**Review guide.** Start at AE for the closing argument and X for the dependencies. Use R1 for coordinates, R2–R3 and (R4) for variation, S1, the rising arc of S2, T and U1–U2 for the shifted weight and S5 for low gain. U3–U6 handle large gain with the integral estimate of U3b. V gives the orientation calculation. W explains the earlier global argument. Y–AE derive the compactness, flow, spectral, convergence and shooting facts directly from the equations. The regional computations and the 3,584-coefficient calculation in S4 are independent checks.
 
 ## R1. Inputs and the parameter that varies
 
@@ -781,24 +781,313 @@ $\rho$ is itself a root for $B$. The other root is $e^{-T}/\rho>0$ and is strict
 
 These formulas identify the same $\rho$ in R, V and U. On the positive solution, $q=L'/L$ and $U=P/L$ obey (R1). Part V makes a constant invertible change of minor coordinates. Its positive adjoint can be obtained by propagating a positive left Perron vector backwards from $T$ with the transpose of the forward transition from $t$ to $T$, then extending by the reciprocal multiplier. In U the new time is $s=mt$, with $u=pX/m^3$, $v_{\rm fast}=bZ/m^2$ and $w=Y/m$. Multiplying $(L,N/m,P/m^2)$ by $e^{0.9hs}$ gives precisely U6, with multiplier $e^{0.9h(mT)}\rho$ over the fast period $mT$.
 
-### W3. Formal scope of the basin argument
+### W3. Basin argument in the Round 9 reduction
 
 For fixed $b$ the intended relation $C(m,r)$ records a cycle of gain $m$ with larger transverse multiplier $r$ over its least period. Choosing the least period for this witness keeps it consistent with the pulse and shooting arguments even when the original path comes with a longer common period.
 
-The two fields of **Basins.SpectralData** are hypotheses in Lean. The first is the convergence on $\mathcal P$ used in W1. The second supplies, for every actual cycle, a witness $C(m,r)$ together with a solution operator for all forward times from a neighborhood of the base point, its strict joint derivative at the return, tangent coordinates and the block identities and inequalities of W2. In ordinary analysis the positive domain is open and forward invariant. The bound $X(t)\le X(0)e^{mt}$ and the two linear filters rule out finite forward escape. Local smooth dependence along the finite traversal gives the joint derivative. A local backward extension at zero suffices for the two-sided derivative convention in Lean. The construction of these data from Smith's theorem, smooth flow theory and the positive system on minors remains outside the formal proof.
+The Round 9 reduction took both fields of **Basins.SpectralData** as hypotheses. The first is the convergence on $\mathcal P$ used in W1. The second supplies, for every actual cycle, a witness $C(m,r)$ together with a solution operator for all forward times from a neighborhood of the base point, its strict joint derivative at the return, tangent coordinates and the block identities and inequalities of W2. In ordinary analysis the positive domain is open and forward invariant. The bound $X(t)\le X(0)e^{mt}$ and the two linear filters rule out finite forward escape. Local smooth dependence along the finite traversal gives the joint derivative. A local backward extension at zero suffices for the two-sided derivative convention in Lean. Round 10 proves the required conclusions directly in Z–AD. In particular AA gives the needed coverage without invoking Smith's theorem.
 
 Given these inputs, **Spectrum.lean** diagonalizes the transverse block. **SectionFlow.lean** solves for a return time near $T$ by the implicit function theorem. The time correction has zero transverse projection. For $r<1$, **ReturnMap.lean** proves geometric decay of the section coordinates. The times between the chosen returns lie in $[T/2,2T]$. Finite-time dependence then gives convergence at **all** sufficiently late times, including between returns.
 
-Finally **Basins.lean** proves that every cycle is represented on $\mathcal P$, each attracting basin cuts out an open subset there, and intersecting basins force equality of the orbits up to a time translation. These sets cover the connected quadrant by W1. Separating one basin from the union of all distinct ones rules out a second orbit. Thus **Basins.failure** turns a failure of the project's reduced existence-and-uniqueness statement into a witness $C(m,r)$ with $r\ge1$. Section X describes the remaining requirements for this same cycle relation.
+Finally **Basins.lean** proves that every cycle is represented on $\mathcal P$, each attracting basin cuts out an open subset there, and intersecting basins force equality of the orbits up to a time translation. These sets cover the connected quadrant by W1. Separating one basin from the union of all distinct ones rules out a second orbit. Thus **Basins.failure** turns a failure of the project's reduced existence-and-uniqueness statement into a witness $C(m,r)$ with $r\ge1$. Section X explains how the new argument uses the same cycle relation.
 
-## X. What remains to prove in Lean
+## X. From the Round 9 reduction to the full theorem
 
-The checked implication **RoundNine.project** uses the exact type of the five-rate statement. Its hypothesis **build** must produce **Inputs** for each $m_0>1$ and $0<b\le1/2$. The relation **cycles** specifies an actual positive scalar cycle, a least period and a nonnegative Floquet solution with strictly positive first component. All three constructions below have to work for that same relation.
+**RoundNine.project** required a builder for three sets of inputs. The new proof reuses the large-gain and neutral sign theorems from that reduction. It proves some inputs directly and replaces others with weaker statements that suffice. All comparisons of multipliers refer to the same cycle relation, with a least period and a nonnegative signed-minor solution whose first component is strictly positive.
 
-* **Basins.SpectralData** needs Smith convergence on the quadrant in W1 and local flow derivatives identified with the transverse spectrum in W2. The proof derives the return time, local attraction for a strictly contracting transverse block and the connected-basin argument.
-* **Shooting.Model** needs existence of forward solutions through the section and a continuous multiplier on the compact box, with its least-period interpretation, phase invariance and power law for repeated returns. The proof derives bounds, separation, a uniform period bound, exclusion of a zero-time return, and compactness of the failing gains. The witness $X(s)\le1$ distinguishes a return from the equilibrium since the initial crest is at least $m_0>1$.
-* **RoundNine.Local** needs the smooth shooting residual and multiplier, their link to cycles, the identification of vectors in the shooting kernel with variational data, and smooth physical and adjoint families along the shooting zeros. The proof derives the kernel test, continuation, orientation, the turning-point and variation identities, and the strict negative derivative of the neutral multiplier.
+| Previous condition | How Round 10 closes the step |
+|---|---|
+| Global convergence and transverse derivative | Z–AA construct the flow and a cycle in the limit set for every point on the connected section. AB–AC construct the positive solution and identify both transverse multipliers. Convergence follows once all cycles attract. |
+| A continuous choice of multiplier on a compact shooting box | Y keeps a normalized vector and reciprocal multiplier in the box. AB2 passes from a multiple return to the least period. This avoids choosing an eigenvector at a zero-time or nonperiodic endpoint. |
+| Smooth shooting, family and adjoint data | AC proves smoothness of the physical and linear evolution. AD constructs the family, using the reversed system of AB3. AE proves rank, continuation and the contradiction at a largest failing gain. |
 
-**Adversarial checks.** The equal-rate case can make a formula with denominator $a-h$ singular. The response proof takes the integral form, including $a=h$. The truncated response in U3b is valid even if its cutoff time exceeds a period. A limit of shooting data could give zero elapsed time or the equilibrium, but the sample condition $X(s)\le 1$ excludes both. Returns after several traversals preserve the sign test by the positive power law. At neutrality the full three-dimensional period matrix can have a repeated unit eigenvalue. V uses the shooting kernel directly, and W diagonalizes only the two-dimensional transverse block.
+**Adversarial checks.** The integral response bound of U3b works with equal rates and with a cutoff longer than a period. The sample in Y excludes a zero-time limit and convergence to the equilibrium. A drop in least period preserves the sign test by AB2. The physical matrix may have a repeated unit eigenvalue at neutrality. AC3 uses only the transverse block, and AE1 proves invertibility with the gain free. The statement allows any common period and requires a single phase shift for all three species.
 
-**Local checks.** The combined file clears the project's static checks. The Lean compiler reports only propext, Classical.choice and Quot.sound for **RoundNine.high**, **RoundNine.strict** and **RoundNine.project**. In particular the reduction does not use the statement placeholder. **RoundNine.high** proves $\rho<1$ for the explicit cycle predicate at $m\ge11(1-b)$ without any of the three inputs above. **RoundNine.strict** handles every gain given the shooting and continuation inputs. **RoundNine.project** adds the global one. The exact project guard rejects the conditional theorem because its type has the extra **build** hypothesis. Until the data are constructed this is a proposed mathematical solution with a partial formalization.
+## Y. Compactness and continuation with actual multiplier witnesses
+
+Fix $0<b\le 1/2$, put $p=b(1-b)$, and take $m_0>1$. A gain $m\ge m_0$ is failing when some nonconstant positive cycle has a signed-minor witness of W2 with multiplier $\rho\ge1$ over its least period. This is the predicate used in **RoundNine.high**. The two results **Ascend.compact** and **Ascend.up** now follow from the equations without the corresponding hypotheses in X.
+
+### Y1. Compactness without a choice of eigenvectors
+
+By **RoundNine.high**, a failing gain is below $11(1-b)$. Choose a crest as time zero. The previous estimates bound $X(0)$, $Z(0)$ and the least period $T$ uniformly for $m\in[m_0,11]$ at fixed $b$. Include a sample time $0\le s\le T$ with $X(s)\le 1$. Enlarge this compact box by a vector $w_0\ge0$ of norm one and a scalar $\sigma\in[0,1]$. Integrate the physical trajectory and the linear equations for $w=(L,N,P)$ of W2 from $w_0$. Require the physical state to return at $T$ and impose
+$$
+ w_0=\sigma w(T).
+$$
+
+Every failing cycle supplies these data by normalizing the translated witness at the crest and taking $\sigma=1/\rho$. **Shooting.Augmented.joint** gives joint continuity of both endpoints in this seven-dimensional autonomous system, including the constant gain. The equations and sample inequality therefore define a compact set (**Shooting.Witness.Bundle.compact_shots**). The face $\sigma=0$ is impossible because $\|w_0\|=1$. Since $X(0)\ge m_0>1$, the sample excludes a constant state as well as $s=0$ and $T=0$.
+
+A return in the compact set might occur at $T=kS$ with $k\ge1$ and least period $S$. By uniqueness, the return gives $w(t+T)=\rho w(t)$ with $\rho=1/\sigma\ge1$. The positive links give strictly positive coordinates at every positive time, hence everywhere by translation. With $r=\rho^{1/k}$, the sum
+$$
+ \widetilde w(t)=\sum_{j=0}^{k-1}r^{-j}w(t+jS)
+$$
+solves the same linear equations and has multiplier $r\ge1$ over $S$ (**FloquetPower.read**). Thus projecting the compact set onto the gain gives exactly the failing gains. This also covers a limit at which the least period drops.
+
+### Y2. Continue the orbit and test growth of one vector
+
+At a failing cycle with $\rho>1$, the transverse block $B$ of W2 has determinant $e^{-T}<1$ and one eigenvalue $\rho$. Its other eigenvalue is $e^{-T}/\rho<1$. In a fixed linear section complementary to the velocity, vary the two section coordinates and the return time. For a vector in the kernel of the return residual's derivative at fixed gain, the transverse condition is $(B-I)y=0$. Hence $y=0$. The remaining time variation vanishes because the velocity has last coordinate one in the chosen basis. **Ascend.Germ.returns** applies the implicit function theorem to these three equations, giving a closing trajectory and a time near $T$ for all nearby gains.
+
+Take the original positive vector $w_0$ and hold it fixed as the gain varies. At the base return $w(T)-w_0=(\rho-1)w_0$ has all coordinates strictly positive. This inequality persists by joint continuity. A strict sample below the initial $X$ also persists, so the continued return is nonconstant. The signed-minor matrix $A$ at the new return has strictly positive entries. If $v>0$ is its positive eigenvector, choose the largest $\lambda>0$ with $\lambda w_0\le v$ coordinatewise. At a touching coordinate, $Av\ge\lambda A w_0>\lambda w_0$ forces the eigenvalue of $v$ above one (**Perron.dominates**). The argument of Y1 passes this test to the least period. **Ascend.persists** therefore gives a failing cycle at every sufficiently close gain, in particular at a larger gain. This step needs no smooth choice of a principal multiplier along the unstable branch.
+
+Consequently a largest failing gain, if one exists, can only carry neutral failures. **no_failure_of_neutral** isolates the remaining step of the maximum argument. It suffices to produce a higher failing gain from each neutral witness. **Ascend.trough** moves that witness to a minimum of $X$ with $v=0$ and $a>0$, preserving the least period and multiplier. **Ascend.read_return** also allows a subsequent expanding return at such a section point to have a nonprimitive period.
+
+## Z. Global positive flow, persistence and limit set
+
+### Z1. Continuing the physical solution
+
+Use the coordinates of W1 with $m>1$, $0<b<1$ and $c=1-b$. The initial point may be anywhere in the positive octant. On every finite solution segment $X$ stays positive. Indeed take $K$ bounding $Y$ above on the segment. Until a first zero, $e^{(K-m)t}X(t)$ is nondecreasing. This excludes such a zero. Applying the factors $e^{ct}$ to $Z$ and $e^{bt}$ to $Y$, in that order, proves the same for both filters. For $S=X+Y+Z$,
+$$
+ S'-(m+1)S=-(b+Y)X-(m+1+b)Y-(m+2-2b)Z\le0 .
+$$
+Consequently $S(t)\le S(0)e^{(m+1)t}$, and the maximum norm of $(X,v,a)$ is at most $m+S$.
+
+**Extension.lean** gives a continuation argument for continuous fields uniformly Lipschitz in the state on bounded time-state rectangles. For a fixed time cap, put a unit margin around the a priori state bound and extend the time interval by one at both ends. On this compact rectangle a bound on the speed gives a common positive Picard step. Splice successive solutions at their common endpoints using equality of the two one-sided derivatives. This covers the prescribed interval in finitely many steps. Uniqueness makes the resulting solutions for different caps agree at nonnegative times. The solution for cap one supplies the short left extension at zero. **Flow.lean** applies this construction using the displayed bound. **Extension.linear** also covers homogeneous linear systems by Grönwall on each finite interval.
+
+### Z2. A compact set inside the positive octant
+
+The finite-time bound does not control the entire future. For this stronger conclusion, consider $F'=d(H-F)$, where $d>0$ and $H\ge A X$ with $A>0$. Set
+$$
+ k=\min\left\{F(0)/X(0),\ dA/(m+d)\right\}>0 .
+$$
+Since $X'\le mX$, the derivative of $F-kX$ is strictly positive whenever $F-kX<0$. A negative minimum on any interval $[0,t]$ would contradict this derivative, including at the right endpoint. Thus $F\ge kX$. Applying this first to $Z$ and then to $Y$ gives constants $\alpha,\beta>0$ with $Z\ge\alpha X$ and $Y\ge\beta X$.
+
+Let $M$ be the maximum of the three initial concentrations and $m/\beta$. Above $M$, $X$ would have negative derivative, so $X\le M$. The two filters give $Z,Y\le M$ successively. Now
+$$
+ G=\log X-Y/b-Z/c,\qquad G'=m-X .
+$$
+Below $\log m-M/b-M/c$ we have $X<m$ and hence $G'>0$. Therefore $G$ stays above the minimum of that threshold and $G(0)$. Exponentiating bounds $X$ away from zero. The filter inequalities give positive lower bounds on $Y,Z$ as well. **Persistence.lean** maps the resulting compact box back to the scalar state space. Its size can depend on the initial point.
+
+### Z3. Complete trajectories through limit points
+
+Let $f$ be the forward path and $K$ its cluster set as $t\to+\infty$. Compact containment makes $K$ nonempty and compact. For any $p\in K$ choose an ultrafilter tending to $+\infty$ along which $f(t)\to p$. For every real $s$, the limit $g(s)$ of $f(t+s)$ along this same ultrafilter exists by compactness and belongs to $K$. For $u\ge s$, continuous dependence over the fixed duration $u-s$ identifies $g(u)$ with the solution started at $g(s)$ and followed for that duration. Taking $s$ strictly earlier than any given time proves the differential equation there, including at negative times. Thus **Omega.lean** constructs a complete trajectory in $K$ through every $p$.
+
+For the quadrant in W1, the equilibrium exclusion estimate allows the compact box to be intersected with the complement of an open ball about the equilibrium. **Orbit.lean** reduces convergence to finding a cycle meeting this invariant set and proving attraction. Indeed every neighborhood of each cluster point receives a forward visit. A single visit to an attracting neighborhood suffices. A repeated state on a complete trajectory with nonconstant $X$ gives a genuine cycle by uniqueness on its compact range.
+
+## AA. Existence and the periodic limit set
+
+Here $m>1$, $0<b<1$, $c=1-b$ and $p=bc$. The proof uses the physical flow from Z. It establishes the existence part of the five-rate statement independently of all multiplier calculations. For uniqueness it reduces the global argument to attraction of each cycle. This replaces the appeal to Smith in W1 for the conclusions needed here.
+
+### AA1. Excluding even subsequential approach to equilibrium
+
+In scalar coordinates put $x=X-m$. Along a forward trajectory starting in $\mathcal P$,
+$$
+ xv\ge0\quad\text{or}\quad (a+bv)v\ge0 .
+$$
+Indeed, if both products were negative at time $T$, take the constant $\ell=-v(T)$. The quantities $P=\ell x$, $Q=\ell(a+bv)$ and $R=-\ell v$ would all be positive there. Their equations are
+$$
+ P'=-XR,\qquad Q'=-c(bP+Q),\qquad R'=-(bR+Q).
+$$
+They decrease wherever all three are positive. From the last time in $[0,T]$ when their minimum is nonpositive, this gives a contradiction. Such a time exists because $v(0)=0$.
+
+Choose $1<k<m$ with $k^2(k-1)=p(m-k)$ by the intermediate value theorem. Set $d=k-1$, $A=m/k$ and $D=4pA-d^2=4p+d(3k+1)>0$. The two projected variables
+$$
+ F=x+Av,\qquad G=kv+a
+$$
+satisfy $F'=AG+xv$ and $G'=dG-pF$. With $Q_*=2pF-dG$ the quadratic form $E=Q_*^2+DG^2$ satisfies
+$$
+ E'=dE+4pQ_*xv .
+$$
+On the closed cone defined by the disjunction above, $E$ vanishes only at the origin. Indeed $F=G=0$ gives $xv=-Av^2$ and $(a+bv)v=-(k-b)v^2$, forcing $v=0$.
+
+On the unit sphere in this cone let $\eta>0$ be the minimum of $E$ and let $B>0$ bound the absolute cubic term. For $u=\|(x,v,a)\|$, homogeneity gives $E\ge\eta u^2$ and $E'\ge u^2(d\eta-Bu)$. Whenever $E<\eta(d\eta/B)^2$, its derivative is nonnegative. A last crossing argument bounds $E$ below by the smaller of this positive threshold and $E(0)>0$. Continuity at zero now excludes a whole ball about $(m,0,0)$. The radius may depend on the section point. This is **Basins.Forward.separated** in **Exclusion.lean**.
+
+### AA2. Ordered pairs and transverse turns
+
+Let $K$ be a nonempty compact set in the positive octant, disjoint from equilibrium, with a complete trajectory through each of its points contained in $K$. By AA1 and Z3 the cluster set of every trajectory from $\mathcal P$ qualifies.
+
+Adjoin the equilibrium to $K$. For two points on complete trajectories in this enlarged set put
+$$
+ P=X_2-X_1,\qquad Q=Z_1-Z_2,\qquad R=v_1-v_2 .
+$$
+Call the pair ordered when $P,Q,R\ge0$. Along the trajectories
+$$
+ P'=v_2P-X_1R,\qquad Q'=-c(Q+P),\qquad R'=-b(R+Q).
+$$
+The comparison of **Cone.interval** preserves order backwards on every finite interval. One proof multiplies all three differences by $e^{Lt}$ with $L$ so large that each new diagonal coefficient exceeds the magnitude of its off-diagonal coefficient. At a negative minimum over components and times, attained before the ordered endpoint, the right derivative would be strictly negative.
+
+Maximize $Q+R$ over the compact set of ordered pairs. At a maximizing pair its derivative from the left is nonnegative, whereas the equations give $-c(Q+P)-b(R+Q)$. Hence all three differences vanish. The maximum is zero, so every ordered pair is maximizing and the same reasoning forces its two states to be equal. In particular $(X,v)$ determines the state uniquely, since for equal $X,v$ the two points can be ordered by $Z$. Comparison with equilibrium at $v=0$ gives exactly the alternatives
+$$
+ X<m,\ a>0\qquad\text{or}\qquad X>m,\ a<0.
+$$
+These are **Invariant.projection** and **Invariant.crest** in **Antichain.lean**.
+
+Turns occur in both time directions. Take $C$ bounding $|a'|/X$ on $K$. On any interval where $sv=|v|$, $s\in\{-1,1\}$, the derivative of $s(C+1)X+va$ is at least $X|v|+a^2$. This has positive minimum on $K$ by the alternatives at $v=0$. Since the primitive is bounded, such intervals have bounded length. Zeros of $v$ are isolated by transversality, so preceding and following zeros exist (**Turning.lean**).
+
+### AA3. A crossing forces a genuine cycle
+
+Take a complete trajectory through a point maximizing $X$ on $K$, placed at time zero. Its five consecutive turns are a crest at $s$, a trough at $\ell$, the maximum at $0$, a trough at $r$, and a crest at $t$, in that order. Indeed $X'=vX$, the signs between turns are constant, and AA2 determines the side of $m$ at each endpoint.
+
+* If $X(r)\le X(\ell)$, compare the rising arcs $[\ell,0]$ and $[r,t]$. On their common interval of heights $[X(\ell),X(t)]$, each arc gives a continuous single-valued graph of $v$ against $X$. At the left endpoint the first graph is zero and the second nonnegative. At the right endpoint the second graph is zero and the first nonnegative.
+* If $X(\ell)\le X(r)$, compare the falling arcs $[s,\ell]$ and $[0,r]$ using $(-X,-v)$. On the common interval $[-X(s),-X(r)]$ the same endpoint inequalities hold.
+
+In both cases the two graphs meet, allowing endpoint equality. **Cone.crossing** proves this by connectedness and compactness. The arcs are separated in time, and AA2 turns the common projection into identical states. Uniqueness on complete trajectories gives a positive period equal to the difference in times. The crest and trough lie on different sides of $m$, so the resulting cycle is nonconstant.
+
+Thus **Basins.poincare** in **Poincare.lean** produces a cycle meeting $K$. Applying this to the cluster set from $(m+1,0,0)$ gives existence for every $m>1$ and $0<b<1$. Reversing the normalization in W1 proves **Basins.project_exists** for the original five positive rates under the exact threshold in the proposed statement.
+
+If all cycles attract, a forward visit to an attracting neighborhood of the cycle just found gives convergence from the initial section point, by Z3. The connected-basin argument of W3 now applies. This proves **Basins.ordered_of_attracts** for the whole range $0<b<1$ with only attraction as an additional input.
+
+## AB. Positive multipliers and reversed time
+
+### AB1. Constructing the positive solution
+
+Use the coordinates of W2. For a continuous positive coefficient $X$, write $u=(L,N,P)$ and
+$$
+ L'=N-bL,\qquad N'=P-cN,\qquad P'=pXL-P,\qquad c=1-b,\quad p=bc .
+$$
+**MinorFlow.lean** constructs the linear evolution on the whole line. A bound on each finite time interval suffices. For negative time reverse both the argument and the sign of the operator, and join the solutions at zero, where their two derivatives agree.
+
+Start with any nonzero $u(0)\ge0$ coordinatewise. If $y'=g-dy$ and $y(0)\ge0$, strict positivity of $g$ on $(0,t)$ implies $y(t)>0$ by differentiating $e^{ds}y(s)$. At least one component is positive near zero. Following the three forcing terms around the loop gives all three positive on a short open interval. At any first later zero of $L$, the same argument first gives $P>0$, then $N>0$ throughout the preceding interval, and finally $L>0$ at the alleged zero. This proves strict positivity at every positive time, including for initial vectors on the boundary.
+
+For a return time $T>0$, let $D$ be the linear map taking $u(0)$ to $u(T)$. On the closed simplex of nonnegative triples of sum one, maximize $s\ge0$ subject to $s u\le Du$. The objective is bounded by the sum of the components of $Du$. If $Du-su$ were nonzero, then $D^2u-sDu$ would be strictly positive. Normalizing $Du$ would permit a larger $s$. Hence $Du=\rho u$ for a strictly positive $u$ and $\rho>0$. **Perron.lean** also proves uniqueness and simplicity by subtracting a multiple of the positive vector until a coordinate vanishes. In particular the derivative in $(s,u)$ of the normalized equations
+$$
+ \left(\sum_i u_i,\ Du-su\right)=(1,0)
+$$
+is invertible. The implicit function theorem gives smooth dependence of the normalized eigenpair on $D$.
+
+For $T$-periodic $X$, uniqueness gives $u(t+T)=\rho u(t)$ for every real $t$. Shifting forward enough periods proves strict positivity even for negative $t$. **Transition.lean** and **FullLine.lean** use this construction on the actual coefficient of a closed physical trajectory. The extension of $X$ before zero used to define a forward solution has no effect on its values through the return.
+
+### AB2. Repeated returns in the compactness argument
+
+It suffices to retain an initial nonnegative nonzero vector, a scalar $\rho\ge1$ and a return $u(T)=\rho u(0)$. The physical orbit can have a shorter least period $S$, with $T=kS$ for an integer $k\ge1$. Put $r=\rho^{1/k}$ and define
+$$
+ U(t)=\sum_{j=0}^{k-1} r^{-j}u(t+jS).
+$$
+Each term solves the same system because $X$ is $S$-periodic. All components are strictly positive. In $r^{-1}U(t+S)$ the final term is $r^{-k}u(t+kS)=u(t)$, so $U(t+S)=rU(t)$ and $r\ge1$. Thus **FloquetPower.lean** supplies a witness over the least period, even if a convergent sequence of shooting data loses primitivity in the limit.
+
+### AB3. Constructing the adjoint in V
+
+In physical time let $(G(-t),B(-t),A(-t))$ solve the system of AB1 with coefficient $X(-t)$. Its positive Floquet solution gives
+$$
+ A'=A-pXG,\qquad B'=cB-A,\qquad G'=bG-B
+$$
+with multiplier $\sigma^{-1}$, where $\sigma$ is the positive multiplier of the reversed system. To identify $\sigma$, use the forward solution of AB1 and put
+$$
+ W=L,\qquad C=N+cL,\qquad D=P+cN+c(c-b)L.
+$$
+Then $W'=C-W$, $C'=D-cC$ and $D'=pXW-bD$. Direct differentiation gives
+$$
+ (AW+BC+GD)'=0 .
+$$
+The pairing is positive at time zero since $c\ge b$. Over a period it acquires the factor $\rho/\sigma$, so $\sigma=\rho$. This also covers $b=c$.
+
+**AdjointFlow.lean** proves the same identity along a family with reference period $T$ and physical period $k(z)T$, where $k(z)>0$. Each derivative in the reference time has a common factor $k(z)$. At neutrality, positivity of $L$ implies positivity of $P$ and then $N$ by evaluating their equations at periodic minima. Continuity of the three initial components keeps the pairing positive near the reference parameter. To check continuity of the normalized adjoint data, evolve the reversed physical trajectory and the linear system together with $k$ and $m$ as constant coordinates. This is one polynomial vector field. Finite-time continuous dependence applied to each initial vector gives continuity of the reversed return matrix. The normalized Perron vector then varies continuously by AB1. The required adjoint family follows from the physical family and its regularity and trough conditions.
+
+## AC. Smoothness and the transverse block
+
+### AC1. Exact differences give the derivative
+
+Here is a direct way to prove the smooth dependence used in W2. Let $F$ be a field on a finite-dimensional real normed space $E$, with solutions $\phi(x,t)$ through all $x$ in an open set $U$ for $t\ge 0$. Suppose $F$ and an operator-valued function $L$ are $C^1$ and
+$$
+ F(x)-F(y)=L(x,y)(x-y).
+$$
+For each pair of initial points solve
+$$
+ K' = L(\phi(x,t),\phi(y,t)) K,\qquad K(0)=I.
+$$
+The coefficient is continuous on every bounded time interval. Linear uniqueness gives the exact identity
+$$
+ \phi(x,t)-\phi(y,t)=K(x,y,t)(x-y).
+$$
+The two trajectories and $K$ together solve a locally Lipschitz autonomous equation, so $K$ is jointly continuous for positive times. Subtracting $K(y,y,t)(x-y)$ from the identity and bounding the remainder by the operator norm proves $D_x\phi(y,t)=K(y,y,t)$. Together with $\partial_t\phi=F(\phi)$, continuity of both partial derivatives gives strict joint differentiability. This is **Secant.Family.strict**.
+
+For a quadratic field $F(x)=F(0)+Ax+B(x,x)$, take
+$$
+ L(x,y)h=Ah+B(x,h)+B(h,y).
+$$
+The field $(F(x),L(x,x)H)$ on pairs $(x,H)$ is again quadratic, with solutions $(\phi(x,t),K(x,x,t)H_0)$ for arbitrary initial operator $H_0$. Induct simultaneously in all finite dimensions. If all such flows are $C^n$, evaluating the enlarged one at $H_0=I$ makes $D_x\phi$ of class $C^n$. The same holds for $\partial_t\phi=F(\phi)$, proving the next order. Continuity gives the base case. **Secant.smooth** thus yields $C^\infty$ for $t>0$. This applies with gain included as a constant coordinate, and also with the signed-minor system appended.
+
+For the physical state $(X,v,a)$, let $p=b(1-b)$. A gain increment $\mu$ and initial increment $u$ give
+$$
+ Y_1'=vY_1+X Y_2,\qquad Y_2'=Y_3,\qquad
+ Y_3'=p(\mu-Y_2-Y_1)-Y_3,\qquad Y(0)=u.
+$$
+At a return of duration $T$, a time increment $s$ adds $s(X',v',a')(0)$ to $Y(T)$. **PhysicalFlow.differential** extends $Y$ to all real times by solving along the two-sided cycle and identifying the solution on $[0,T]$ by uniqueness. For $\mu=0$ the columns in $(\log X,v,a)$ are $(Y_1/X,Y_2,Y_3)$.
+
+### AC2. A strict bound even at equal rates
+
+Take any signed-minor solution $W=(L,N,P)$ from W2 with $L>0$, $N,P\ge 0$ and multiplier $\rho$ over $T>0$. If $P$ vanished, its derivative at that minimum would be $pXL>0$. Hence $P>0$, and the same argument gives $N>0$. Thus
+$$
+ (e^{bt}L)'=e^{bt}N>0,\qquad
+ \rho>e^{-bT}\ge e^{-T/2}.
+$$
+In particular $\rho>e^{-T}$ and $\rho^2>e^{-T}$. The strict inequality at $b=1/2$ comes from forcing in the differential equation.
+
+### AC3. A direct two-dimensional calculation
+
+For any log-coordinate variation $u$ at fixed gain define
+$$
+ [W,u]=L u_3-(N-bL)u_2+P u_1.
+$$
+Differentiation gives $[W,u]'=-[W,u]$. The signed minors of two variations solve the same system as $W$, so this also proves the determinant identity for three columns.
+
+Choose time zero at a crest, where the log-coordinate tangent is $(0,a,g)$ with $a\ne 0$ and $g=a'(0)$. The transverse coordinates of a vector $u$ are $u_1$ and $u_3-(g/a)u_2$. Let $B$ be the matrix of the projections at $T$ of the columns starting at $(1,0,0)$ and $(0,0,1)$. Pair their signed minors with the periodic tangent. The pairing is $-a$ at zero and $-a\det B$ at $T$, hence $\det B=\delta=e^{-T}$.
+
+Pairing the given $W$ with the same tangent shows that the initial pairing is zero, since its two endpoint factors $\rho$ and $\delta$ differ. Consequently $[W(0),u]$ depends only on the transverse coordinates, where its row is $\ell=(P(0),L(0))\ne 0$. Pairing with each of the two columns now gives
+$$
+ \rho\,\ell B=\delta\,\ell.
+$$
+Thus $\delta/\rho$ is one root and $\rho$ the other. They are positive and distinct by AC2, with $\rho$ larger. **Exterior.spectral_at** implements this calculation and **Exterior.stability** applies the local attraction result of W3 after a phase shift to a crest. The argument also covers $\rho=1$, when the full derivative may have a repeated unit eigenvalue.
+
+## AD. A smooth family at a trough
+
+### AD1. Smooth choice of the positive eigenpair
+
+Write $\Phi_b(m,q,t)$ for the physical flow through $q=(X,v,a)$ and $D_b(m,q,t)$ for the linear map on the signed minors along that same flow. In the seven variables $(m,X,v,a,L,N,P)$ the only quadratic terms are $vX$ and $b(1-b)XL$. AC1 applies on the open set $m>1$, $X>0$, $v<m$, $a<b(m-v)$ with arbitrary initial minors. Applying it to each fixed initial minor vector gives smooth dependence of the operator itself in finite dimensions. Thus **smooth_flow** and **smooth_transition** are joint $C^\infty$ statements in $(m,q,t)$ for $t>0$.
+
+Here is the simplicity argument underlying AB1. Let $Du=\rho u$, $u>0$, $\sum_i u_i=1$. A kernel vector $(h,y)$ for the normalized eigenpair equations satisfies
+$$
+ \sum_i y_i=0,\qquad Dy=\rho y+h u.
+$$
+Set $\lambda=\min_i y_i/u_i$ and $z=y-\lambda u$. If $z\ne0$, strict positivity of $D$ gives $Dz>0$. At a vanishing coordinate of $z$ this forces $h>0$. Repeating with $-y$ would force $-h>0$, since $y$ is then not proportional to $u$. Hence $z=0$, and normalization gives $y=0$ and $h=0$. The same argument with the minimum ratio of two positive eigenvectors, taken in both orders, gives equality of their eigenvalues. **Perron.smooth** applies the inverse function theorem to $(D,\rho,u)\mapsto(D,\sum_i u_i,Du-\rho u)$. Strict positivity is open, and uniqueness identifies the resulting local eigenpair with the normalized choice. **identify** matches its eigenvalue to that of a given minor witness on a cycle. This works even when the physical derivative has a repeated unit eigenvalue.
+
+### AD2. Joint regularity across the return
+
+Let the shooting zeros have smooth data $M(s),q(s)=(X(s),0,a(s)),\ell(s)$ near zero, with $X'(0)=-1$ in the parameter and $a(0)>0$. Write $T=\ell(0)>0$, $k(s)=\ell(s)/T$ and let $(R(s),u(s))$ denote the normalized eigenpair of $D_b(M(s),q(s),\ell(s))$. In reference time $t$, extend the physical path $f$ periodically with period $T$ and the minor path $g$ with factor $R(s)$. For any fixed phase choose an integer $n\ge0$ such that $t+nT>0$. The same $n$ works on a neighborhood, where
+$$
+\begin{aligned}
+ f(s,t)&=\Phi_b(M(s),q(s),k(s)(t+nT)),\\
+ g(s,t)&=R(s)^{-n}D_b(M(s),q(s),k(s)(t+nT))u(s).
+\end{aligned}
+$$
+These formulas from **FullLine.shift** give joint $C^2$ regularity including at the seam $t=0$. No smoothness of the arbitrary extension of the forward solver to negative time is needed. The choice of $n$ is locally fixed, so differentiating introduces no derivative of a shift index. All reference-time equations carry the same factor $k(s)$.
+
+At zero parameter the physical path equals the given cycle at every phase, first by forward uniqueness and then by periodicity. Thus the reference period is primitive. The identity $f(s,0)=q(s)$ gives the required negative trough variation. **build_family** assembles the physical family and the adjoint from AB3 with those properties. Primitivity is only needed at the reference parameter.
+
+## AE. Closing the neutral case and returning to the five rates
+
+### AE1. Why the shooting map is invertible
+
+Write $Q(t)=(X(t),v(t),a(t))$ for a neutral cycle translated to a trough. In particular $v(0)=0$ and $a(0)>0$. Write $z=-X(0)$, $A=a(0)$ and $q=(-z,0,A)$. For fixed $b$ use the four-dimensional map
+$$
+ (z,A,T,m)\longmapsto \big(z,\ \Phi_b(m,q,T)-q\big).
+$$
+This includes the gain as an unknown. Inverting just the transverse fixed point equation at fixed gain would be unjustified at neutrality.
+
+Take a kernel vector with components $(\dot z,\dot A,\dot T,\dot m)$. Then $\dot z=0$. The variation $Y$ of AC1 satisfies
+$$
+ Y(0)=(0,0,\dot A),\qquad Y(T)+\dot T Q'(0)=Y(0).
+$$
+By periodicity of the coefficients, $Y(t+T)-Y(t)$ solves the homogeneous equation, since the forcing from $\dot m$ cancels. Its initial value agrees with $-\dot T Q'(0)$. Uniqueness therefore yields
+$$
+ Y(t+T)=Y(t)-\dot T Q'(t)
+$$
+for all real $t$. Divide the first coordinate of $Y$ by $X$ and retain the other two. These functions and the adjoint of AB3 satisfy the equations in V with shift $-\dot T$ and gain variation $\dot m$. The first two initial values vanish. The kernel test in V now gives $\dot A=\dot T=\dot m=0$. See **Neutral.jump**, **Neutral.kernel** and **Neutral.rank**.
+
+Thus the derivative is an isomorphism. By AC1 and the inverse function theorem, taking the output to be $(z+s,0)$ gives a smooth local branch with initial concentration $X(0)-s$, positive acceleration, positive period and physical initial point (**Neutral.branch**). The central return uses the least period. No assertion about the least periods of neighboring returns is needed.
+
+### AE2. Excluding a largest failing gain
+
+Use $M(s)$ for the gain of this branch and $R(s)$ for the positive multiplier in AD. At zero, $M(0)=m$ and $R(0)=1$. The adjoint calculation of V gives
+$$
+ M'(s)=\theta(s)(1-R(s)),\qquad \theta(s)>0
+$$
+near zero. In particular $M'(0)=0$. The large-gain bound implies $m\le 11(1-b)$. The sign argument in **RoundNine.sign** now applies to the family in AD, with negative variation of the trough concentration. It gives $R'(0)<0$.
+
+For all sufficiently small negative $s$ we have $R(s)>1$. On this left-hand interval $M'<0$, hence $M(s)>M(0)$. The return is nonconstant by its positive acceleration. Even if it traverses a shorter orbit several times, AB2 gives a multiplier above one over the least period. This proves **RoundTen.neutral**.
+
+If any gain failed, Y1 would provide a largest failing gain at or above it. Y2 rules out a multiplier strictly greater than one there, and the preceding argument rules out equality. Thus **RoundTen.strict** proves $\rho<1$ on every cycle. The other transverse multiplier is positive and smaller by AC3. The local return argument gives **RoundTen.attracts**. Existence and the connected cover from AA3 give **RoundTen.ordered**. Finally **project_iff_ordered** undoes the ordering, time change and concentration scaling. The theorem **proof** has exactly the proposed type, including existence and one common time translation for the three concentrations. The interval computation supplies no premise of this proof.
+
+### AE3. Positivity and scope of the check
+
+The statement in #463 specifies positive concentrations. The companion theorem **AllReal.uniqueness** extends uniqueness to all real-valued nonconstant periodic competitors. Indeed, if $x\le0$ everywhere, periodic maxima give $z\le0$ and then $y\le0$. At a minimum of $x$ its growth coefficient is strictly positive, so the minimum must be zero. This makes $x$ identically zero and then the two periodic filters vanish, contrary to nonconstancy. Thus $x$ is positive somewhere. Uniqueness in the scalar linear equation with coefficient $\kappa_1-\kappa_4-\kappa_2 y(t)$ excludes a zero anywhere, and periodic minima give $z,y>0$.
+
+The exact [proof file](https://github.com/bigdog69-lab/left-to-solve-biology/blob/c09cfd479c643b65389588634587ac3a91fbf5d3/proofs/wilhelm-heinrich-oscillator-unique-limit-cycle.lean) has SHA-256 **0f6f146605a90b2ab65a33a583729272ed119451358ad4d8913cbe7baf1d2789**. The local guard verified its type and reported only propext, Classical.choice and Quot.sound. The statement placeholder contributes no axiom to the proof. The independent [readable replay](https://github.com/bigdog69-lab/left-to-solve-biology/blob/cd6c80e828a55a13bee7cb96148fa525857129bf/WH_REPLAY.md) checks the full argument without the submission formatter. The extension to unrestricted real solutions is a separate companion result.

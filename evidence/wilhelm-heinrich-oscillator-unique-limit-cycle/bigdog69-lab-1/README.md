@@ -1,6 +1,6 @@
-# Wilhelm–Heinrich uniqueness at normalized gain ≥ 2 and a proposed proof for every gain above onset
+# Wilhelm–Heinrich uniqueness above onset and regional interval evidence
 
-**Round 9, partial certified-computation result for [the project question](https://lefttosolve.com/biology/p/wilhelm-heinrich-oscillator-unique-limit-cycle).** Assume positive rates. Set
+**Round 10 · Regional interval result for [the project question](https://lefttosolve.com/biology/p/wilhelm-heinrich-oscillator-unique-limit-cycle).** Assume positive rates. Set
 
 $$
 k=\kappa_1-\kappa_4,\quad S=\kappa_3+\kappa_5,\quad
@@ -19,9 +19,9 @@ Write $R$ for the larger of $\kappa_3,\kappa_5$ divided by the smaller, $\mu=1/R
 
 The submitted interval $[1,1]$ applies only to this union. The proof uses the equivalent-argument option in the verification note. Strict transverse stability at **every** possible cycle, Smith's convergence theorem and connectedness give existence and uniqueness. The computer checks the numerical inequalities and enclosures specified in the replay guide. The analytic arguments require review.
 
-**[Round 9](../../../notes/wilhelm-heinrich-oscillator-unique-limit-cycle/bigdog69-lab-1.md).** The accompanying note proposes a proof of uniqueness for **all** positive rates above onset. We submit that argument for mathematical review separately from the interval claim. The verification note requires a full Lean proof for the general case. The current formalization proves a conditional version of the proposed statement.
+**Full result in [the accompanying note](../../../notes/wilhelm-heinrich-oscillator-unique-limit-cycle/bigdog69-lab-1.md).** The [standalone Lean proof](https://github.com/bigdog69-lab/left-to-solve-biology/blob/c09cfd479c643b65389588634587ac3a91fbf5d3/proofs/wilhelm-heinrich-oscillator-unique-limit-cycle.lean) establishes existence and uniqueness up to time translation for **all** $m>1$ and all positive rates. It passed the project guard locally against the statement proposed in [#463](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/463), which still needs translation review. The [replay guide](https://github.com/bigdog69-lab/left-to-solve-biology/blob/cd6c80e828a55a13bee7cb96148fa525857129bf/WH_REPLAY.md) gives the commands, source modules and file hashes. The proof derives the needed dynamics without the interval computation.
 
-* **New route in T–W.** A shifted weight replaces the multivariable sign calculation. The new pulse proof uses inequalities for a single crest and two exponential moments, including the equal-rate case. A direct shooting-Jacobian calculation tests orientation and a connected section in the positive region suffices for the basin argument. The Lean reduction takes explicit flow, spectral and shooting data. Section X of the note gives the outstanding obligations.
+* **Full argument in T–AE.** A shifted weight and two exponential moments handle the sign calculations. The new sections Y–AE construct a positive flow, find a periodic orbit in the limit set, identify the transverse multipliers, prove compactness of the gains where strict contraction could fail, and rule out the largest such gain. Every cycle attracts. Connectedness then gives uniqueness.
 * **Direct extension in Q.** Compared with [Round 7](https://github.com/bigdog69-lab/left-to-solve-biology/tree/b5fcc66d84e59fa8c57df7d3db25c467e74b246b/evidence/wilhelm-heinrich-oscillator-unique-limit-cycle/bigdog69-lab-1), Q lowers the uniform gain threshold from 3 to 2. It covers the previously unresolved example $R=8$, $m=2$, corresponding to $(u_3,u_5)=(1/18,4/9)$. It bounds the first moment of the pulse and uses two chords to rule out a return when the inhibitor would drop below its own minimum.
 * **All gains in R.** At a putative neutral cycle, increasing the action increases the speed through each interior level of the Perron slope. Testing this variation against a convex cubic and a second weight forces the derivative of the dominant multiplier to be negative. At a largest gain where strict stability fails, this sign produces an unstable cycle at a larger gain, a contradiction. This proof uses the bounds from Round 7 and does not depend on Q.
 * **Exact arithmetic in S.** The same variation, a different choice of weight and the high-gain bound in C suffice without the floating-point enclosures. The largest new polynomial sign test checks 3,584 positive coefficients. The two approaches share the local dynamical argument, which needs independent review.
@@ -51,13 +51,14 @@ The submitted interval $[1,1]$ applies only to this union. The proof uses the eq
 | S (note) | All $m>1$ | Alternative to the regional estimates in R, using C and exact arithmetic |
 | T–U (note) | All $m>1$ | Shifted chord through $11c$, then a pulse estimate with exponential weights |
 | V–W (note) | Local and global steps | Shooting orientation, transverse spectrum, convergence and connectedness |
-| X (note) | Formal boundary | Inputs still needed to conclude the exact Lean theorem |
+| X–AA (note) | Compactness and existence | Closed return data, positive flow and a cycle in the limit set |
+| AB–AE (note) | Stability and uniqueness | Positive eigenvectors, smooth dependence, neutral continuation and the exact five-rate conclusion |
 
 ### Coverage of the interval claim
 
 A and B overlap since $p/(5+32p)$ increases with $p$ and equals $1/8032$ at $p=1/1600$. For $\eta\le9/25$, A reaches $K=2+(1-\eta)/(10+16(1-\eta))\ge2+8/253>2+1/32$. D ends at $11/4$, where E begins. Since $\lambda=K/(1+\sqrt\eta)$, C applies by $K=56/5<45/4$. Part J gives the joins through $\eta=9/16$. Part N uses B and C at the endpoints of the gain range and closes the interval between them for $R\ge10^4$. Part O covers $m\ge33/8$ by combining J and the earlier equal-rate results with C and a new estimate for $R>7$, $33/8\le m<7R/(1+R)$. Part P carries this down to $m=3$ at every ratio and Q extends it to $m=2$. All shared endpoints are included.
 
-After ordering the filters, let $r=\min(\kappa_3,\kappa_5)/S$. The range outside the direct interval claim is covered by the proposed argument in the note. Its strict inequalities are
+After ordering the filters, let $r=\min(\kappa_3,\kappa_5)/S$. The range outside the direct interval claim is covered by the Lean proof described in the note. Its strict inequalities are
 $$
 \frac{1}{10001}<r<\frac18,\qquad
 1+\max\left\{10^{-4},\frac{r(1-r)}{5+32r(1-r)}\right\}<m<2.
@@ -97,44 +98,15 @@ print("C, R, S and U arithmetic passed")
 PY
 ```
 
-The local project runner with Python 3.12, the pinned packages, one CPU and the unshare sandbox completed in 398 seconds with program exit 0, within the 600-second limit. It reproduced $[1,1]$ by exact rational comparison. Supplying the base problem file gave **needs review** (runner exit 3) because there is no machine-readable target. This check does not certify the analytic argument or decide whether the claim answers the question.
+The local project runner with Python 3.12, the pinned packages, one CPU and the unshare sandbox completed in 471 seconds with program exit 0, within the 600-second limit. It reproduced $[1,1]$ by exact rational comparison. Supplying the base problem file gave **needs review** (runner exit 3) because there is no machine-readable target. This check does not certify the analytic argument or decide whether the claim answers the question.
 
-### Lean scope
+### Lean proof and replay
 
-[PR #463](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/463) proposes the full statement. The [companion Lean files](https://github.com/bigdog69-lab/left-to-solve-biology/tree/ab66138a2ceec07d573f65e140918a177c5ccb49) use that exact statement module. They are separate from this certified-computation submission.
+The proof uses the exact five-rate system of the [proposed declaration](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/463). Put $r=\kappa_3/S$, $X=\kappa_2\kappa_4 x/(\kappa_3 S)$, $v=m-\kappa_2 y/S$ and $a=v'$ in time $S t_{\rm original}$. Then $X'=vX$, $v'=a$, $a'=r(1-r)(m-v-X)-a$, with $X>0$, $v<m$ and $a<r(m-v)$. **Reduction.lean** and **Ordered.lean** prove the equivalence, including filter exchange. **RoundTen.lean** concludes the exact theorem. No dynamical assumption is added to the proposed type.
 
-* **Reduction.lean** proves equivalence to a two-parameter problem. In time $S t_{\rm original}$, put $r=\kappa_3/S$, $X=\kappa_2\kappa_4 x/(\kappa_3 S)$, $v=m-\kappa_2 y/S$, $a=v'$. The reduced system is $X'=vX$, $v'=a$, $a'=r(1-r)(m-v-X)-a$, with $X>0$, $v<m$ and $a<r(m-v)$.
-* **Ordered.lean** proves that exchanging the filters preserves the reduced problem, including the positivity constraint. In particular **project_iff_ordered** reduces the full proposed type unconditionally to $0<r\le1/2$, $m>1$. A separate **project_iff_gap** takes uniqueness on the listed subdomains as hypotheses and reduces the remaining obligation to the strict inequalities above.
-* **Pulse.lean** proves the final signed-moment implication in H4 from the stated analytic estimates and certificate inequalities. It leaves those inputs as hypotheses.
-* **Fold.lean** proves the integral identity in L2 given the variation and adjoint equations, endpoint conditions and nonvanishing denominator.
-* **Trough.lean** checks the decomposition, sign argument and change of derivatives in M1–M2 under their stated hypotheses.
-* **Support.lean** proves the general supporting-direction argument of M3 and a conditional implication to the exact proposed theorem. M4 lists its inputs.
-* **Crest.lean** proves the cubic endpoint bound in N3 and the multiplier implication from the crest, growth and mesh inequalities.
-* **HighGain.lean** proves the differential identity for the weighted norm in O2 and integrates its logarithmic derivative. Under the pulse and tail estimates and the multiplier relation, **full_traversal** proves $\rho<\exp(-39/1000)<1$. The finite enclosures and the analytic hypotheses are separate obligations.
-* **Return.lean** verifies the implication from the initial value and final integral of the zero-input response in P to its integral over every shorter interval.
-* **Widen.lean** proves positivity of the variation determinant in R2. **Chord.lean** proves the signed variation including the behavior at both turning points and derives (R3).
-* **Barrier.lean** gives the upper bound on $q'$ in R4. **Coefficient.lean** checks the sign for the rational weight and **Period.lean** proves the opposing period inequality (R5) from the differential and variation equations.
-* **Maximum.lean** rules out a largest failing gain from the local implications. **Bridge.lean** derives the required inequalities from orbit and variation data. Its **Bridge.project_of_orbit_charts** concludes the exact proposed type from explicit hypotheses. These include a cycle relation, the local charts and their orbit data, regional restrictions on neutral cycles ($b\le1/8$, $m\le3$ after ordering), compactness of the failing gains above any fixed gain greater than one, and a failing cycle whenever the reduced statement fails. See the separate Round 9 route below for the stronger reduction.
-* **SecondWeight.lean** proves the pointwise estimates in S3 and S5 from their indicated slope and determinant bounds. The new proof uses the stronger bounds in U1, together with the chord of T, so S4 is optional.
+The [proof-only commit](https://github.com/bigdog69-lab/left-to-solve-biology/blob/c09cfd479c643b65389588634587ac3a91fbf5d3/proofs/wilhelm-heinrich-oscillator-unique-limit-cycle.lean) adds one Lean file to the proposed statement branch. The unmodified local **tools/guard.py** returned **accepted**. Its axiom report contains only propext, Classical.choice and Quot.sound. The proposal's required placeholder is used only for its type. Project acceptance requires a reviewed statement on the base branch. The [companion guide](https://github.com/bigdog69-lab/left-to-solve-biology/blob/cd6c80e828a55a13bee7cb96148fa525857129bf/WH_REPLAY.md) includes an independent readable replay and the optional strengthening to real-valued periodic competitors.
 
-### Lean replay for the Round 9 route
-
-**RoundNine.lean** gives the precise scope of the combined argument. **Universal**, **Rise**, **NewWeight** and **ShiftedPeriod** cover the new sign argument. **Physical**, **Family**, **Cone**, **Arcs** and **Phase** supply the reduction from a periodic family. **Orientation**, **AdjointFamily** and **Continuation** cover the shooting calculation. **Compact** handles the gain maximum together with **Maximum**. **Basins**, **ReturnMap**, **SectionFlow** and **Spectrum** handle the global step under W3. For the large-gain proof, start with **Depth**, **Window** and **Contract** and follow their imports.
-
-Two proofs used here were found through [LTS Wiki](https://wiki.lefttosolve.com/). **Phase.extrema** uses [the periodic-extrema lemma](https://wiki.lefttosolve.com/api/decl/305156) and **Continuation.contDiffAt_eventually_right_inv** uses [a local-inverse lemma](https://wiki.lefttosolve.com/api/decl/2245850). Their source credits are preserved in the files.
-
-From the companion checkout with the pinned Lean and Mathlib dependencies, build the statement, then compile the combined source. It imports only Mathlib modules and the proposed statement. Add the axiom queries for local inspection.
-
-~~~sh
-set -eo pipefail
-python3 -I tools/guard.py Statements/wilhelm-heinrich-oscillator-unique-limit-cycle.lean
-lake build 'Statements.«wilhelm-heinrich-oscillator-unique-limit-cycle»'
-python3 -I combine_wh.py --audit | lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false --stdin
-~~~
-
-The default output of **combine_wh.py** omits diagnostic commands. I tested a local copy with the required proof name bound to the conditional theorem. It passed the static checks. The full proof guard rejected it at the final type comparison. Its type starts with the extra hypothesis **build** described in X. No proof file from this test is submitted.
-
-The project statement guard accepts the declaration in #463 for translation review. The proposed statement still contains a placeholder. The checked companion theorems use only propext, Classical.choice and Quot.sound. They do not invoke that placeholder. The complete uniqueness theorem has not been formalized.
+The Lean files preserve source credits found through [LTS Wiki](https://wiki.lefttosolve.com/) for [periodic extrema](https://wiki.lefttosolve.com/api/decl/305156), [a local inverse](https://wiki.lefttosolve.com/api/decl/2245850) and [positive eigenvectors](https://wiki.lefttosolve.com/api/decl/2270809).
 
 ### Related contributions
 
