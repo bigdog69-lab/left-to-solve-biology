@@ -1,0 +1,3 @@
+name = "andnet_reduction"
+[[lean_lib]]
+name = "Statements"

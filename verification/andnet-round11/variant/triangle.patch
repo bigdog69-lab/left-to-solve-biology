@@ -1,0 +1,192 @@
+--- candidate-4000/run.py
++++ verification/run.py
+@@ -4,6 +4,12 @@
+ See README.md for the proof, attribution and replay instructions.
+ Uses the conflict graph of @woud420 and reductions by @TheBeems.
+ This version enumerates sink profiles and finishes by saturation.
++
++Adapted for verification of candidate 4000, commit
++cb5ffc6dba598cef37a379ddae6de737ce44e021. The original construction,
++generator and search are Gavin Lewis's. This adaptation replaces the
++two-step rule by a triangle filter, intersects sink ancestry bounds,
++lowers the scalar cutoff, and tests the new filter.
+ """
+ 
+ import os
+@@ -317,6 +323,59 @@
+     return t
+ 
+ 
++def triangle_filter(A, P, D, poss, U, k):
++    """Force Delta arrows on columns with a safe negative two-arc path."""
++    n = len(A)
++    safe = [[0] * n for _ in range(n)]
++    direct = [[0] * n for _ in range(n)]
++    # On a conflict pair, each ancestor test excludes a collision
++    # between positive side inputs and negative side inputs in B_delta.
++    # Either required Delta direction also guarantees both tests.
++    for i in range(n):
++        for j in range(i):
++            if not A[i][j]:
++                continue
++            q = 0
++            for p in range(k):
++                q |= (P[j][p] & A[i][p] & (U ^ D[i][p]))
++                q |= (P[i][p] & A[j][p] & (U ^ D[j][p]))
++            both = A[i][j] & ((U ^ q) | D[i][j] | D[j][i])
++            safe[i][j] = safe[j][i] = both
++            direct[i][j] = both & (U ^ poss[j][i])
++            direct[j][i] = both & (U ^ poss[i][j])
++    # Forbid any safe triangle of negative arcs in the first
++    # auxiliary network. Two required arcs force a missing third.
++    for i in range(n):
++        for j in range(n):
++            if not safe[i][j]:
++                continue
++            q = 0
++            for h in range(n):
++                q |= direct[i][h] & direct[h][j]
++            D[i][j] |= safe[i][j] & q
++
++
++def test_triangle_filter():
++    """The same path with and without a conflicting positive side input."""
++    # Four columns. Each contains triangle 1,2,3 and edge 0--2. Negative
++    # arcs 1->2 and 2->3 are forced except in the fourth column.
++    U = 15
++    A = [[0] * 4 for _ in range(4)]
++    for i, j in [(1, 2), (2, 3), (1, 3), (0, 2)]:
++        A[i][j] = A[j][i] = U
++    P = [[0] * 4 for _ in range(4)]
++    P[1][0] = 6
++    D = [[0] * 4 for _ in range(4)]
++    D[2][0] = 4
++    poss = [a.copy() for a in A]
++    poss[2][1] = 0
++    poss[3][2] = 8
++    # Bits 0 and 2 force 1=>3. Bit 1 is blocked by opposite side
++    # requirements on vertex 0. Bit 3 lacks a required negative arc.
++    triangle_filter(A, P, D, poss, U, 1)
++    assert D[1][3] == 5
++
++
+ def advance(N, d, D0, itr=2):
+     """Propagate constraints on r columns, then branch on two or three choices.
+ 
+@@ -431,6 +490,10 @@
+                 for j in range(n):
+                     b |= (A[p][j] & D[i][j]) | (D[p][j] & D[j][i])
+                 P[i][p] &= U ^ b
++            # A strict ancestor of a sink has that sink as a descendant.
++            if i >= k:
++                for p in range(k):
++                    P[i][p] &= B[p][i-k]
+             nr = OR(P[i])
+             one = two = three = 0
+             for j in range(n):
+@@ -468,6 +531,7 @@
+             if v != a2:
+                 for i in range(n):
+                     D[i][j] |= poss[i][j] & (v ^ a2)
++        triangle_filter(A, P, D, poss, U, k)
+         R = [twotabs(row[k:]) for row in E]
+         chosen = 0
+         three_cases = []
+@@ -584,22 +648,6 @@
+                     ban |= D[j][t] & D[t][i]
+                 poss[i][j] &= U ^ ban
+                 live &= U ^ (D[i][j] & (U ^ poss[i][j]))
+-        for i in range(n):
+-            for t in range(n):
+-                if not D[i][t]:
+-                    continue
+-                for j in range(n):
+-                    val = D[i][t] & D[t][j] & A[i][j]
+-                    if not val:
+-                        continue
+-                    for p in range(k):
+-                        if not P[i][p] and not P[j][p]:
+-                            continue
+-                        hh = (P[i][p] & A[p][j]) | (P[j][p] & A[p][i] & (U ^ A[p][t]))
+-                        if hh:
+-                            val &= U ^ hh
+-                    D[i][j] |= val
+-                    live &= U ^ (val & (U ^ poss[i][j]))
+         cnt.append(live.bit_count())
+     solved = live & (U ^ chosen)
+     # Select a primitive edge with at least one sink if no uncovered 2-option MIS.
+@@ -792,7 +840,6 @@
+         # impossible direction tests
+         can = [0] * n
+         A = [0] * n
+-        reach = [0] * n
+         allp = multi = 0
+         for x in R:
+             d = D[x]
+@@ -803,7 +850,6 @@
+                 h |= D[y]
+             if h & I[x]:
+                 return False
+-            reach[x] = h
+             for p in IX[A0[x]]:
+                 if not (G[p] & d or D[p] & I[x]):
+                     A[x] |= F[p]
+@@ -830,18 +876,30 @@
+             can[x] = G[x] & ~(I[x] | h | banned[x])
+             if D[x] and (G[x] ^ D[x]).bit_count() == 2:
+                 can[x] = D[x]
+-        # Force two-step edges in primitive conflicts. Strengthen using
+-        # the absence of an ancestor of the third vertex missing the middle.
++        # Scalar counterpart of the triangle test in advance().
++        safe = [0] * n
++        direct = [0] * n
++        for i in R:
++            for j in IX[G[i] & (F[i] - 1)]:
++                if F[j] & (D[i] | I[i]) or not (
++                    (A[i] & (G[j] ^ D[j])) | (A[j] & (G[i] ^ D[i]))
++                ):
++                    safe[i] |= F[j]
++                    safe[j] |= F[i]
++        for i in R:
++            for j in IX[safe[i] & ~can[i]]:
++                direct[j] |= F[i]
+         for i in R:
+-            for h in IX[(reach[i] & G[i]) & ~D[i]]:
+-                if not A[i] & G[h]:
+-                    w = A[h] & G[i]
+-                    if not w or any(not w & ~G[j] for j in IX[D[i] & I[h]]):
+-                        if not can[i] & F[h]:
+-                            return False
+-                        a = D.copy()
+-                        a[i] |= F[h]
+-                        return rec(a)
++            add = 0
++            for j in IX[direct[i]]:
++                add |= direct[j]
++            new = add & safe[i] & ~D[i]
++            if new:
++                if new & ~can[i]:
++                    return False
++                a = D.copy()
++                a[i] |= new
++                return rec(a)
+         seen = 0
+         best = n + 1
+         demand = [V] * n
+@@ -1003,7 +1061,7 @@
+                 for depth in range(16):
+                     t = time.perf_counter()
+                     walk += r
+-                    if (r < 580 and depth > 0) or depth == 15:
++                    if (r < 210 and depth > 0) or depth == 15:
+                         a = (N, d, D)
+                         b = None
+                     else:
+@@ -1053,6 +1111,7 @@
+ if __name__ == "__main__":
+     if not __debug__:
+         raise RuntimeError("Enable Python assertions")
++    test_triangle_filter()
+     control()
+     enumerate_cases()
+     print(json.dumps({"interval": ["12", "12"]}))

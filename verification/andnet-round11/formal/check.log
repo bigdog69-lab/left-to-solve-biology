@@ -1,0 +1,17 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+{"verdict": "accepted", "reason": "the statement compiles and declares Bio.and_net_no_local_negative_cycle_no_fixed_point_min_dimension.statement; it still needs a human review of the translation", "log": "BioSubmission_16.lean:103:8: warning: declaration uses `sorry`\nBioSubmission_16.lean:117:0: information: Bio.and_net_no_local_negative_cycle_no_fixed_point_min_dimension.statement : (∀ (V : Type) [inst : DecidableEq V]\n    (L : Retained.Rows V) (f : Retained.Net V),\n    Retained.Realizes L f →\n      Retained.Local f →\n        ¬Retained.Fixed f →\n          ∀ (R : V → Prop),\n            (∀ (k : V), Retained.Mixed L k → R k) →\n              ∀ (vs : List V), (∀ (i : V), i ∈ vs) → ∃ g, Retained.Local g ∧ ¬Retained.Fixed g) ∧\n  (Retained.SmallCases →\n      ∀ (n : Nat) (P N : Fin n → Fin n → Prop),\n        AndNetSinks.Disjoint P N →\n          AndNetSinks.NoSimpleNegativeCycle P N → (∀ (x : Fin n → Prop), ¬AndNetSinks.Fixed P N x) → 9 ≤ n) ∧\n    ∃ P N,\n      AndNetSinks.Disjoint P N ∧ AndNetSinks.NoSimpleNegativeCycle P N ∧ ∀ (x : Fin 12 → Prop), ¬AndNetSinks.Fixed P N x\nBioSubmission_16.lean:118:0: information: BIO_AUDIT_ecdf30ee4b2a51353e8de150ea00b8ff\nBioSubmission_16.lean:119:0: information: 'Bio.and_net_no_local_negative_cycle_no_fixed_point_min_dimension.statement' depends on axioms: [sorryAx]\ninfo: andnet_reduction: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\n"}
+⚠ [2/2] Built Statements.«and-net-no-local-negative-cycle-no-fixed-point-min-dimension» (317ms)
+warning: Statements/and-net-no-local-negative-cycle-no-fixed-point-min-dimension.lean:103:8: declaration uses `sorry`
+Build completed successfully (2 jobs).
+{"verdict": "accepted", "reason": "kernel accepted; proves Statements/and-net-no-local-negative-cycle-no-fixed-point-min-dimension.lean exactly; axioms within propext, Classical.choice, Quot.sound", "log": "BioSubmission_44.lean:1675:0: information: BIO_AUDIT_b220fff88091be30c0c5fb459d25eea4\nBioSubmission_44.lean:1676:0: information: 'Bio.and_net_no_local_negative_cycle_no_fixed_point_min_dimension.proof' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"}
+Negative control rejected (deliberately wrong theorem type)
+'RobustConflict.direct_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustConflict.direct_sole_sink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AndNetSaturation.saturation_for_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AndNetSaturation.two_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AndNetSaturation.triangle_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AndNetSaturation.witness_descendant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Retained.indispensable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AndNetSinks.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AndNetSinks.min_degree_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruet.witness' depends on axioms: [propext, Classical.choice, Quot.sound]

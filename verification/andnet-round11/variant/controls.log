@@ -1,0 +1,4 @@
+local templates considered 3375
+eligible templates 753 bound variants tested 4518
+new arrows correctly required 1441
+incorrect arrows produced by deliberately unsound control 1134

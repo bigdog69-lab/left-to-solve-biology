@@ -1,0 +1,14 @@
+SHA-256 6d8f5cd8d6f7194e73911a80dd7a8bcc17765408bfa6a1b47d6a16486bf33770 NumPy 2.2.6
+Four sinks, n = 10, identical columns = 40902 set-cover and cycle-completion calls = [761052, 22167] no survivor. Sorted column digest = 2ad3ad04c5df728ffc74af7a4522c6a686a038a6907d7914c49160d3871d567d
+Four sinks, n = 10, stage 0 mixed lanes 101 branches 152 isolated and combined agree
+Four sinks, n = 10, stage 1 mixed lanes 101 branches 109 isolated and combined agree
+Four sinks, n = 10, stage 2 mixed lanes 101 branches 99 isolated and combined agree
+All simple labeled graphs on 1–5 vertices, maximal independent sets: 1099
+Signed three-variable AND maps, including loops: 19683 local negative cycle present: 16920
+Independent set-cover search retained Ruet with both terminal checks.
+Ruet relabeling check initial width 67 retained 67
+Ruet relabeling check seeded width 67 retained 67
+Ruet relabeling check seeded width 1025 retained 67
+Three sinks, n = 9 identical columns = 101 set-cover calls and full directions tested = [367, 0] no survivor. Sorted column digest = 5fab4fdd5f41592ecaadd3e93ae858807d750608aabc45b572645417feac5a17
+Three sinks, n = 10 identical columns = 768 set-cover calls and full directions tested = [3506, 0] no survivor. Sorted column digest = 9620d10872f56416e3a91afc425f39cc1e1b82e570a59e7f9cf616c8980c0e02
+Three sinks, n = 11 identical columns = 11215 set-cover calls and full directions tested = [69913, 134] no survivor. Sorted column digest = 948d8dd9485aa984b066add35791876f464375b00c86dee822e76dc55bc8f826
