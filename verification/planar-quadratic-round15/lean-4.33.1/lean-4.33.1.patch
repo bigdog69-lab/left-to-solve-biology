@@ -1,0 +1,144 @@
+--- a/FourCycles/Annulus.lean
++++ b/FourCycles/Annulus.lean
+@@ -125,5 +125,5 @@
+     (hh : F.FirstHit (markRay m) (launch m x) (launch m y)) : rayReturn F m x = y := by
+   have h : ∃ y > 0, F.FirstHit (markRay m) (launch m x) (launch m y) := ⟨y, hy, hh⟩
+-  rw [rayReturn, dite_eq_left h]
++  rw [rayReturn, dif_pos h]
+   exact launch_injective m (h.choose_spec.2.unique hh ⟨_, h.choose_spec.1, rfl⟩ ⟨y, hy, rfl⟩)
+ 
+--- a/FourCycles/Barriers.lean
++++ b/FourCycles/Barriers.lean
+@@ -384,5 +384,5 @@
+           apply mul_le_mul_of_nonneg_right _ (pow_nonneg hr.le 3)
+           exact_mod_cast hs
+-        · rw [ite_eq_right he] at hs
++        · rw [if_neg he] at hs
+           have hs' : (weight j (A.p j) : ℝ) ≤ 1000000000000 * (A.S : ℝ) := by exact_mod_cast hs
+           have hj' := pow_le_pow_of_le_one hr.le hr1 (show 4 ≤ j by omega)
+--- a/FourCycles/CompactFlow.lean
++++ b/FourCycles/CompactFlow.lean
+@@ -59,10 +59,10 @@
+     ∃ v, v a = z a ∧ F.ArcODE v a c := by
+   let v (t : ℝ) := if t ≤ b then z t else w t
+-  have hl : EqOn v z (Iic b) := by intro t ht; exact ite_eq_left ht
++  have hl : EqOn v z (Iic b) := by intro t ht; exact if_pos ht
+   have hr : EqOn v w (Ici b) := by
+     intro t ht
+     change b ≤ t at ht
+     rcases lt_or_eq_of_le ht with h|rfl
+-    · exact ite_eq_right h.not_ge
++    · exact if_neg h.not_ge
+     · exact (hl (show b ≤ b from le_rfl)).trans he
+   refine ⟨v,hl hab,?_⟩
+--- a/FourCycles/FlowAlong.lean
++++ b/FourCycles/FlowAlong.lean
+@@ -104,5 +104,5 @@
+   intro p hp
+   have hp' : p ∈ U := (interior_subset hp).1
+-  refine ⟨by simpa only [k, ite_eq_left ha] using (hf p hp').1, ?_⟩
++  refine ⟨by simpa only [k, if_pos ha] using (hf p hp').1, ?_⟩
+   intro t ht
+   have htlo : -η < t := lt_of_le_of_lt (neg_le_neg (min_le_left _ _)) ht.1
+@@ -124,5 +124,5 @@
+   · apply (hreg p hp t ⟨by linarith, hthi⟩).congr
+     filter_upwards [prod_mem_nhds (univ_mem : Set.univ ∈ 𝓝 p) (Ioi_mem_nhds (lt_of_not_ge hta))] with q hq
+-    exact ite_eq_right (not_le.mpr hq.2)
++    exact if_neg (not_le.mpr hq.2)
+ 
+ private theorem span_compact {d : Data} {T : ℝ} (hT : 0 ≤ T) {z : ℝ → Plane}
+--- a/FourCycles/Indefinite.lean
++++ b/FourCycles/Indefinite.lean
+@@ -97,5 +97,5 @@
+ theorem height_eq (hq : p.q ≠ -1) : height p = fun y => F p p.A - F p y := by
+   funext y
+-  simp only [height, ite_eq_right hq, add_zero]
++  simp only [height, if_neg hq, add_zero]
+ 
+ def W (y : ℝ) := -S p y * p.R y / ((y - p.A) * (1 + y))
+--- a/FourCycles/Motion.lean
++++ b/FourCycles/Motion.lean
+@@ -151,14 +151,14 @@
+   have hix : i.x c = v.h := i.left v.h hh
+   have hjx : j.x (f c) = v.h := by rw [he, j.left v.h hh]
+-  have hxl (t : ℝ) (ht : t ≤ c) : X t = i.x t := ite_eq_left ht
+-  have hvl (t : ℝ) (ht : t ≤ c) : V t = v.p.speed (i.x t) := ite_eq_left ht
++  have hxl (t : ℝ) (ht : t ≤ c) : X t = i.x t := if_pos ht
++  have hvl (t : ℝ) (ht : t ≤ c) : V t = v.p.speed (i.x t) := if_pos ht
+   have hxr (t : ℝ) (ht : c ≤ t) : X t = j.x (f t) := by
+     rcases ht.eq_or_lt with rfl | ht
+     · rw [hxl _ le_rfl, hix, hjx]
+-    · exact ite_eq_right ht.not_ge
++    · exact if_neg ht.not_ge
+   have hvr (t : ℝ) (ht : c ≤ t) : V t = -v.n.speed (j.x (f t)) := by
+     rcases ht.eq_or_lt with rfl | ht
+     · rw [hvl _ le_rfl, hix, hjx, v.p_rest, v.n_rest, neg_zero]
+-    · exact ite_eq_right ht.not_ge
++    · exact if_neg ht.not_ge
+   have hfcont : ContinuousOn f (Icc c b) := fun t _ => (hf t).continuousAt.continuousWithinAt
+   have hxcont : ContinuousOn X (Icc 0 b) := by
+--- a/FourCycles/OneSides.lean
++++ b/FourCycles/OneSides.lean
+@@ -46,5 +46,5 @@
+   by_cases hr : p.q = -1
+   · have hs : S p y = y ^ 2 := by norm_num [S, Params.k, hr, Real.rpow_two]
+-    rw [V, ite_eq_left hr]
++    rw [V, if_pos hr]
+     unfold W J pole
+     rw [p.R_expand hy.ne', p.interpolate_j h.1 hd, p.interpolate_e h.1 hd, theta_eq, hs]
+@@ -52,5 +52,5 @@
+     field_simp
+     ring
+-  · rw [V, ite_eq_right hr, ← neg_mul]
++  · rw [V, if_neg hr, ← neg_mul]
+     exact force_regular p h.1 hk hq (by intro he; apply hr; linarith) hd hy hne
+ 
+@@ -213,5 +213,5 @@
+     have hp : 0 < W p l := z.restoring_left ha x hi
+     have hv : 0 < V p n := by
+-      rw [V, ite_eq_right (by linarith : p.q ≠ -1)]
++      rw [V, if_neg (by linarith : p.q ≠ -1)]
+       have := F_pos_right p h hq hAn
+       have : p.t ≠ 0 := inv_ne_zero (den p h).2.2
+@@ -240,11 +240,11 @@
+   have ht : p.t ≠ 0 := inv_ne_zero (den p h).2.2
+   rcases lt_trichotomy p.q (-1) with hq' | hq' | hq'
+-  · rw [V, ite_eq_right hq'.ne]
++  · rw [V, if_neg hq'.ne]
+     rw [height_eq p hq'.ne] at he
+     have hF : 0 < F p n := by linarith only [F_pos_left p h hq' hl hlA, he]
+     exact mul_pos (mul_pos (mul_pos_of_neg_of_neg hq (by linarith)) (sq_pos_of_ne_zero ht)) hF
+-  · rw [V, ite_eq_left hq']
++  · rw [V, if_pos hq']
+     exact hA
+-  · rw [V, ite_eq_right hq'.ne']
++  · rw [V, if_neg hq'.ne']
+     have hk : 0 < p.k := by unfold Params.k; linarith
+     have hq'' : 0 < 1 + p.q := by linarith
+--- a/FourCycles/Parameters.lean
++++ b/FourCycles/Parameters.lean
+@@ -1,5 +1,5 @@
+ module
+ 
+-public import Mathlib.Basic.Real.Basic
++public import Mathlib.Data.Real.Basic
+ public import Mathlib.Tactic.FieldSimp
+ public import Mathlib.Tactic.Linarith
+--- a/FourCycles/Retention.lean
++++ b/FourCycles/Retention.lean
+@@ -299,5 +299,5 @@
+       by_cases hd : deriv (M i).f (M i).x = 0
+       · exact sides (hyc ▸ hf ⟨(i,b),hb⟩ hd) (hf ⟨(i,c),hc⟩ hd)
+-      · simpa only [label,ite_eq_left hd] using hb.trans hc.symm
++      · simpa only [label,if_pos hd] using hb.trans hc.symm
+     subst c
+     rfl
+--- a/FourCycles/SaddleHeight.lean
++++ b/FourCycles/SaddleHeight.lean
+@@ -59,5 +59,5 @@
+       field_simp
+       ring
+-    rw [height, ite_eq_left hr, hx']
++    rw [height, if_pos hr, hx']
+     ring
+   have hd := ((((hasDerivAt_id y).pow 2).div_const 2).const_add (F p p.A)).add

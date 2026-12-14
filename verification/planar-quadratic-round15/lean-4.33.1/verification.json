@@ -1,0 +1,29 @@
+{
+  "tested_on": "2026-12-14",
+  "verification": "local, clean temporary directory",
+  "official_verification": false,
+  "problem_id_proposed": "planar-two-nest-minimum",
+  "upstream_review": 654,
+  "biology_revision": "40df138ebc9826807c54e5fa3d291dab0bddc7f5",
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "quadratic_source_revision": "01071278ca1967fa0933a0a9ba58d9a193069f71",
+  "compatibility_patch": "lean-4.33.1.patch",
+  "quadratic_modules_built": 88,
+  "proposed_import": "Biology.Quadratic",
+  "catalogue_format": "OK",
+  "statement_guard": "accepted",
+  "statement_reviewed_by_project": false,
+  "proof_guard": "accepted",
+  "proof_guard_reason": "kernel accepted; proves Statements/planar-two-nest-minimum.lean exactly; axioms within propext, Classical.choice, Quot.sound",
+  "proof_guard_seconds": 21.2,
+  "proof_file_sha256": "f5c24b9c6d25eb2838a0fd21ecb56cef395f5901f14dd7eb270e461050a9239b",
+  "statement_file_sha256": "7bfa0756af59d5a63907dc8f792ba903552f9b727ba7ae1ba96dbc88fa753291",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "theorem": "Bio.planar_two_nest_minimum.proof",
+  "proposition": "PlanarOrderTwo.completeClassification"
+}

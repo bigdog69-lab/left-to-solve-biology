@@ -1,0 +1,16 @@
+{
+  "id": "planar-two-nest-minimum",
+  "title": "Minimum reactions for two positive limit cycles with disjoint interiors",
+  "statement": "Consider finite lists of directed reactions on two species X,Y. A reaction with input (i,j), product (a,b) and rate k contributes k x^i y^j (a-i,b-j) to the velocity. All four counts are nonnegative integers, i+j is at most two, and the rates are positive reals. Count reactions with the same input separately. Count the empty input as a distinct input when present. A limit cycle is a nonconstant periodic orbit image isolated among periodic images. It is positive if its entire image is in the open positive quadrant. The interior consists of the bounded components of the complement.\n\nProve the following classification. Suppose there are two distinct disjoint positive limit cycles with disjoint interiors. Then at least five distinct inputs and at least five reactions are necessary. For any nonnegative integer product bound d on every sum a+b, such a pair requires d at least three. The minimum reaction count is seven at d=3, six at d=4 and five for every d at least five. Exhibit one common vector field that attains all these minima using five distinct inputs and positive rational rates for each realization. Prove also that a product bound of two excludes even a single positive limit cycle, and that whenever a separated pair occurs, these two are the only limit cycles anywhere in the plane.",
+  "why_open": "Goel posed the product-size-three case as Open Question 7.2. This extension specifies the sharp threshold for every product bound. A proposed proof is already available for review in biology issue 654. The existing certified task for four positive cycles concerns a different claim.",
+  "references": [
+    "https://hexagonmath.org/pdf/2612.01344v1#page=10",
+    "https://github.com/lefttosolve-bio/left-to-solve-biology/issues/654",
+    "https://github.com/agerko1729/hilbert-16-quadratic/tree/01071278ca1967fa0933a0a9ba58d9a193069f71"
+  ],
+  "fields": ["Chemical Reaction Networks", "Dynamical Systems"],
+  "verify": "lean",
+  "verify_note": "Review PlanarOrderTwo.completeClassification against the stated definitions. The statement uses only Mathlib. The proposed proof needs a reviewed dependency on the quadratic formalization by Alex Gerko. Check the complete assertion with the biology proof guard after the statement and dependency have been accepted.",
+  "proposer": "bigdog69-lab",
+  "plain_statement": "How few reactions let two substances oscillate around two separate equilibria, and how does the answer change when each reaction can produce more molecules?"
+}
