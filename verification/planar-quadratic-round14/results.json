@@ -1,0 +1,37 @@
+{
+  "title": "Minimum directed reactions for two positive limit cycles with disjoint interiors",
+  "source": "https://hexagonmath.org/pdf/2612.01344v1#page=10",
+  "source_question": "Dave Goel, Open Question 7.2",
+  "related_project_problem": "planar-mass-action-hilbert-number",
+  "proposed_id": "planar-two-nest-minimum",
+  "status": "locally_checked_in_lean",
+  "official_project_verification": false,
+  "model": {
+    "species": 2,
+    "maximum_reactant_size": 2,
+    "rate_domain_for_lower_bound": "positive real",
+    "rate_domain_for_witnesses": "positive rational",
+    "counted_objects": "directed reactions including shared reactant complexes",
+    "condition": "two distinct positive isolated periodic orbit images with disjoint interiors",
+    "target": "review/Target.lean",
+    "aggregate_proposition": "PlanarOrderTwo.reactionMinima",
+    "aggregate_proof": "PlanarOrderTwo.reactionMinima_solved",
+    "proof_file": "lean/Round14.lean"
+  },
+  "results": [
+    {"maximum_product_size": 3, "lower": 7, "upper": 7, "question": "7.2", "theorem": "PlanarOrderTwo.goel72_solved", "file": "lean/Goel72.lean", "witness": "Chemical.Nests.Seven.exampleList"},
+    {"maximum_product_size": 4, "lower": 6, "upper": 7, "lower_theorem": "PlanarOrderTwo.four_cap_lower", "witness": "Chemical.Nests.Seven.exampleList"},
+    {"maximum_product_size": 5, "lower": 5, "upper": 6, "lower_theorem": "PlanarOrderTwo.five_necessary", "upper_theorem": "PlanarOrderTwo.six_at_five", "witness": "Chemical.Nests.Six.exampleList"},
+    {"maximum_product_size": 6, "lower": 5, "upper": 6, "lower_theorem": "PlanarOrderTwo.five_necessary", "witness": "Chemical.Nests.Six.exampleList"},
+    {"maximum_product_size": "any integer >= 7", "lower": 5, "upper": 5, "theorem": "PlanarOrderTwo.sharp_from_seven", "witness": "Chemical.Nests.TinyFive.exampleList"},
+    {"maximum_product_size": "unrestricted", "lower": 5, "upper": 5, "theorem": "PlanarOrderTwo.five_sharp", "witness": "Chemical.Nests.Five.exampleList"}
+  ],
+  "verification": {
+    "proof_lean": "4.35.0",
+    "proof_dependency": "https://github.com/agerko1729/hilbert-16-quadratic/tree/01071278ca1967fa0933a0a9ba58d9a193069f71",
+    "axioms": ["propext", "Classical.choice", "Quot.sound"],
+    "statement_guard_lean": "4.33.1",
+    "statement_guard_sha256": "398f1b8cabbe94e3b27a992ac33f0bed991af4dcfa1a197569f19c9b537afe22",
+    "local_interface": "review/Interface.lean"
+  }
+}
