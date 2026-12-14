@@ -1,0 +1,371 @@
+{
+  "title": "Minimum directed reactions for two positive limit cycles with disjoint interiors",
+  "source": "https://hexagonmath.org/pdf/2612.01344v1#page=10",
+  "source_question": "Dave Goel, Open Question 7.2",
+  "related_project_problem": "planar-mass-action-hilbert-number",
+  "proposed_id": "planar-two-nest-minimum",
+  "status": "locally_checked_in_lean",
+  "official_project_verification": false,
+  "model": {
+    "species": 2,
+    "maximum_reactant_size": 2,
+    "rate_domain_for_lower_bound": "positive real",
+    "rate_domain_for_witnesses": "positive rational",
+    "counted_objects": "directed reactions including shared reactant complexes",
+    "condition": "two distinct positive isolated periodic orbit images with disjoint interiors",
+    "target": "review/Target.lean",
+    "aggregate_proposition": "PlanarOrderTwo.completeClassification",
+    "aggregate_proof": "PlanarOrderTwo.completeClassification_solved",
+    "proof_file": "lean/Round15.lean"
+  },
+  "results": [
+    {
+      "maximum_product_size_max": 2,
+      "attainable": false,
+      "maximum_positive_limit_cycles": 0,
+      "theorem": "PlanarOrderTwo.two_cap_empty",
+      "file": "lean/NoCycleTwo.lean"
+    },
+    {
+      "attainable": true,
+      "minimum_reactions": 7,
+      "minimum_distinct_reactants": 5,
+      "example": "cap3",
+      "theorem": "PlanarOrderTwo.sharp_of_classification",
+      "maximum_product_size": 3,
+      "source_question": "7.2"
+    },
+    {
+      "attainable": true,
+      "minimum_reactions": 6,
+      "minimum_distinct_reactants": 5,
+      "example": "cap4",
+      "theorem": "PlanarOrderTwo.sharp_of_classification",
+      "maximum_product_size": 4
+    },
+    {
+      "attainable": true,
+      "minimum_reactions": 5,
+      "minimum_distinct_reactants": 5,
+      "example": "cap5",
+      "theorem": "PlanarOrderTwo.sharp_of_classification",
+      "maximum_product_size": 5
+    },
+    {
+      "attainable": true,
+      "minimum_reactions": 5,
+      "minimum_distinct_reactants": 5,
+      "example": "cap5",
+      "theorem": "PlanarOrderTwo.sharp_of_classification",
+      "maximum_product_size": 6
+    },
+    {
+      "attainable": true,
+      "minimum_reactions": 5,
+      "minimum_distinct_reactants": 5,
+      "example": "cap5",
+      "theorem": "PlanarOrderTwo.sharp_of_classification",
+      "maximum_product_size_min": 7
+    },
+    {
+      "attainable": true,
+      "minimum_reactions": 5,
+      "minimum_distinct_reactants": 5,
+      "example": "cap5",
+      "theorem": "PlanarOrderTwo.unrestricted_of_classification",
+      "maximum_product_size": "unrestricted"
+    }
+  ],
+  "verification": {
+    "proof_lean": "4.35.0",
+    "proof_dependency": "https://github.com/agerko1729/hilbert-16-quadratic/tree/01071278ca1967fa0933a0a9ba58d9a193069f71",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "statement_guard_lean": "4.33.1",
+    "statement_guard_sha256": "398f1b8cabbe94e3b27a992ac33f0bed991af4dcfa1a197569f19c9b537afe22",
+    "local_interface": "review/Interface.lean"
+  },
+  "proposed_target_review": "https://github.com/lefttosolve-bio/left-to-solve-biology/issues/654",
+  "universal_results": [
+    {
+      "claim": "Every separated pair exhausts all limit cycles on the entire plane",
+      "theorem": "PlanarOrderTwo.all_plane_two",
+      "file": "lean/Universal15.lean"
+    },
+    {
+      "claim": "At least five different reactant complexes, counting the empty complex",
+      "theorem": "PlanarOrderTwo.five_inputs",
+      "file": "lean/FiveInputs.lean"
+    },
+    {
+      "claim": "One field realizes every attainable minimum at rational rates",
+      "theorem": "PlanarOrderTwo.common_field",
+      "file": "lean/Sharp15.lean"
+    },
+    {
+      "claim": "This target implies the previous reactionMinima target",
+      "theorem": "PlanarOrderTwo.implies_round14",
+      "file": "lean/Round15.lean"
+    }
+  ],
+  "other_lemmas": [
+    {
+      "theorem": "Chemical.Nests.centroid",
+      "file": "lean/Centroid15.lean"
+    },
+    {
+      "theorem": "Chemical.Nests.CapFive.classification",
+      "file": "lean/Equilibria15.lean"
+    }
+  ],
+  "examples": {
+    "species_order": [
+      "X",
+      "Y"
+    ],
+    "convention": "rate * x^reactant[0] * y^reactant[1] times (product - reactant)",
+    "rates_as_exact_fractions": {
+      "quarter": "1/4",
+      "one": "1",
+      "h": "999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "twice_h": "999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999/500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "loss": "2000000000000000000000000000000000000000000001000000000000000000000000000000000000000000997999999999999999999999999999999999999999999998999999999999999999999999999999999999999999/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "gain": "1000000000000000000000000000000000000000000001000000000000000000000000000000000000000000998999999999999999999999999999999999999999999998999999999999999999999999999999999999999999/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "cap3": {
+      "lean_list": "Chemical.Nests.CapThree.exampleList",
+      "channels": [
+        {
+          "reactant": [
+            2,
+            0
+          ],
+          "product": [
+            3,
+            0
+          ],
+          "rate_ref": "quarter"
+        },
+        {
+          "reactant": [
+            2,
+            0
+          ],
+          "product": [
+            2,
+            1
+          ],
+          "rate_ref": "quarter"
+        },
+        {
+          "reactant": [
+            1,
+            1
+          ],
+          "product": [
+            0,
+            0
+          ],
+          "rate_ref": "one"
+        },
+        {
+          "reactant": [
+            0,
+            2
+          ],
+          "product": [
+            1,
+            2
+          ],
+          "rate_ref": "h"
+        },
+        {
+          "reactant": [
+            0,
+            2
+          ],
+          "product": [
+            0,
+            3
+          ],
+          "rate_ref": "twice_h"
+        },
+        {
+          "reactant": [
+            0,
+            1
+          ],
+          "product": [
+            0,
+            0
+          ],
+          "rate_ref": "loss"
+        },
+        {
+          "reactant": [
+            0,
+            0
+          ],
+          "product": [
+            0,
+            1
+          ],
+          "rate_ref": "gain"
+        }
+      ]
+    },
+    "cap4": {
+      "lean_list": "Chemical.Nests.CapFour.exampleList",
+      "channels": [
+        {
+          "reactant": [
+            2,
+            0
+          ],
+          "product": [
+            3,
+            1
+          ],
+          "rate_ref": "quarter"
+        },
+        {
+          "reactant": [
+            1,
+            1
+          ],
+          "product": [
+            0,
+            0
+          ],
+          "rate_ref": "one"
+        },
+        {
+          "reactant": [
+            0,
+            2
+          ],
+          "product": [
+            1,
+            2
+          ],
+          "rate_ref": "h"
+        },
+        {
+          "reactant": [
+            0,
+            2
+          ],
+          "product": [
+            0,
+            3
+          ],
+          "rate_ref": "twice_h"
+        },
+        {
+          "reactant": [
+            0,
+            1
+          ],
+          "product": [
+            0,
+            0
+          ],
+          "rate_ref": "loss"
+        },
+        {
+          "reactant": [
+            0,
+            0
+          ],
+          "product": [
+            0,
+            1
+          ],
+          "rate_ref": "gain"
+        }
+      ]
+    },
+    "cap5": {
+      "lean_list": "Chemical.Nests.CapFive.exampleList",
+      "channels": [
+        {
+          "reactant": [
+            2,
+            0
+          ],
+          "product": [
+            3,
+            1
+          ],
+          "rate_ref": "quarter"
+        },
+        {
+          "reactant": [
+            1,
+            1
+          ],
+          "product": [
+            0,
+            0
+          ],
+          "rate_ref": "one"
+        },
+        {
+          "reactant": [
+            0,
+            2
+          ],
+          "product": [
+            1,
+            4
+          ],
+          "rate_ref": "h"
+        },
+        {
+          "reactant": [
+            0,
+            1
+          ],
+          "product": [
+            0,
+            0
+          ],
+          "rate_ref": "loss"
+        },
+        {
+          "reactant": [
+            0,
+            0
+          ],
+          "product": [
+            0,
+            1
+          ],
+          "rate_ref": "gain"
+        }
+      ]
+    }
+  },
+  "supplements": [
+    {
+      "lean_verified": false,
+      "scope": "Two hyperbolic cycles, one repelling and one attracting",
+      "parameter_range": "0 < mu <= 2^-10",
+      "w": "mu / 8",
+      "proof": "sym/FiveWide.md",
+      "exact_checks": "sym/wide.py",
+      "visualization": "TwoCycles.html"
+    },
+    {
+      "lean_verified": false,
+      "scope": "Independent local stability argument including the Lean witness",
+      "parameter_range": "0 < mu <= 10^-10",
+      "w": "mu / 1000",
+      "proof": "sym/Five.md",
+      "exact_checks": "sym/five.py"
+    }
+  ]
+}

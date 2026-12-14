@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two cycles, one equation · Goel 7.2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6ee;color:#172d35;font:16px/1.5 system-ui,sans-serif}main{max-width:1000px;padding:36px 28px;margin:auto}header{border-top:3px solid;padding:16px 0 10px}h1,h2,h3,p{margin:0 0 12px}h1,h2{font:normal clamp(33px,4.8vw,53px)/1.1 Georgia,serif;letter-spacing:-.035em}h2{font-size:32px}h3{font-size:18px}header p{max-width:780px;font-size:17px}.eyebrow{font:700 12px/1.4 system-ui;letter-spacing:.14em;text-transform:uppercase;margin-bottom:15px;color:#346572}
+.grid{display:grid;grid-template-columns:1.02fr 1fr;gap:32px}.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}button{cursor:pointer;color:#18323c;background:none;border:1px solid #98a6a4;padding:9px 14px;font:600 15px system-ui;border-radius:5px}button[aria-pressed=true]{background:#173843;color:white;border-color:#173843}button:hover{border-color:#142b37}button:focus-visible{outline:3px solid #b67640}#choose{display:flex;gap:8px;flex-wrap:wrap}#value{font:bold 25px/1.15 Georgia,serif;margin:16px 0 8px}#note{min-height:5em;font-size:15px}.eq{border-left:3px solid #34766c;padding:3px 12px;font:20px/1.5 Georgia,serif}
+table{border-collapse:collapse;width:100%;align-self:start}td,th{border-bottom:1px solid #cbd2ca;padding:6px 9px;text-align:left;font-size:16px}td{font:17px/1.32 Georgia,serif}td:last-child,th:last-child{text-align:right}th{font-size:13px;font-weight:650}tr.new{background:#dcece3}small,.caption,summary{font-size:14px;color:#465c62}section,footer{border-top:1px solid #8d9c9b;padding-top:20px;margin-top:24px}.control{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0}input{flex:1;accent-color:#183a45;min-width:125px}output{font-weight:700;width:3.3em;font-variant-numeric:tabular-nums}.control button{font-size:13px;padding:5px 10px}
+article{padding:14px 18px;border-top:3px solid var(--ink);background:white;border-radius:1px}article h3{color:var(--ink);margin:0}svg{width:100%;display:block;overflow:visible}article p{font-size:14px;margin-bottom:4px}article b{color:var(--ink)}.numbers{font-variant-numeric:tabular-nums;font-weight:600}summary{cursor:pointer;font-weight:bold}details p{font-size:14px;margin-top:10px}footer{font-size:14px}sub,sup{line-height:0}a{color:#116d64}#legend{margin:16px 0 8px}.legendmark{color:#765ea5;font-weight:700}.blurb{max-width:805px}.tag{font-size:12px;font-weight:600;letter-spacing:.06em}
+@media(max-width:700px){main{padding:22px 16px}.grid,.two{grid-template-columns:1fr;gap:14px}.control label{width:100%}#note{min-height:0}article{padding:10px}header p{font-size:16px}}
+</style>
+<main>
+<header><div class="eyebrow">Goel’s Question 7.2 &nbsp; / &nbsp; Round 15</div>
+<h1>Two cycles, one equation</h1>
+<p>A product can contain only so many molecules. Tighten that limit and a single reaction may need to split in two. The minimum number of reactions rises, yet the motion stays exactly the same.</p></header>
+<div class="grid">
+<div><h3>Maximum molecules per product</h3>
+<div id="choose"><button data-d="3" aria-pressed="true">3 · Goel</button><button data-d="4">4</button><button data-d="5">5 or more</button></div>
+<div id="value" aria-live="polite"></div><p id="note"></p>
+<div class="eq">dx/dt = P = (x/2 − y)² − w²y²<br>dy/dt = P + h(y − 1)(y − v)</div>
+</div>
+<div><table><thead><tr><th>Directed reaction</th><th>Rate</th></tr></thead><tbody id="rates"></tbody></table><p class="caption" style="margin-top:9px">Green rows show split reactions. The five inputs include the empty complex ∅. With a product limit of two or less, no positive limit cycle is possible.</p></div>
+</div>
+<section>
+<h2>Which way does a nearby orbit move?</h2>
+<p class="blurb">Each plot zooms in on a different equilibrium. Move the slider to start just inside or outside the cycle. The dot marks the starting point. Compare the distance from the center before and after one full turn.</p>
+<div class="control"><label for="radius">Starting radius as a share of the cycle radius</label><input type="range" id="radius" min="70" max="130" step="1" value="120"><output id="pct"></output><button id="reset">On cycle</button></div>
+<div class="two">
+<article id="left" style="--ink:#a54720"><h3>Left cycle · repelling</h3><div class="tag">AROUND p</div><svg viewBox="0 0 368 244" role="img" aria-label="Local phase plane near p"></svg><p class="numbers"></p><p class="explain"></p></article>
+<article id="right" style="--ink:#006c68"><h3>Right cycle · attracting</h3><div class="tag">AROUND q</div><svg viewBox="0 0 368 244" role="img" aria-label="Local phase plane near q"></svg><p class="numbers"></p><p class="explain"></p></article>
+</div>
+<p class="caption" id="legend">Solid curves show limit cycles. <span class="legendmark">Purple dashes</span> trace a nearby trajectory for one turn. The change per turn is small, so the numbers below each plot show its size. Both charts use local coordinates with independent scales.</p>
+</section>
+<footer><p><strong>What is verified?</strong> The minimum counts and equality of fields are proved in Lean for an exact rational example. These plots use a second example with larger separations. Its existence and stability have a separate mathematical proof with exact arithmetic. The plotted curves are numerical illustrations.</p>
+<details><summary>Parameters and numerical method</summary>
+<p>The plots take μ = 2<sup>−10</sup>, w = μ/8, d = 1 + μ, h = 1 − w² and v = 1 + wd. Write x = 2(1 + w(X + Y)), y = 1 + wY. At p, X = −1 + u and Y = −u − z. At q, X = v − u and Y = d + u + z. Each horizontal axis is u, each vertical axis z. The positive u ray is the return section. The two zoom levels use the cycle’s local intersection radius as one unit.</p>
+<p>The page uses a fourth-order Runge–Kutta integration in angle, 1024 steps per turn. The two intersection radii were found separately by solving for a fixed point of the first-return map. The Lean witness takes μ = 10<sup>−42</sup>, w = μ/1000 instead. The two constructions use the same reaction patterns. All results concern mathematical models.</p>
+</details>
+</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const m=2**-10,w=m/8,d=1+m,h=1-w*w,v=1+w*d;
+function choose(D){
+ const a=D===3?[['2X → 3X','1/4',1],['2X → 2X + Y','1/4',1]]:[['2X → 3X + Y','1/4']];
+ const b=D<5?[['2Y → X + 2Y','h',1],['2Y → 3Y','2h',1]]:[['2Y → X + 4Y','h']];
+ const rows=[...a,['X + Y → ∅','1'],...b,['Y → ∅','h(1 + v)'],['∅ → Y','hv']];
+ el('rates').innerHTML=rows.map(([r,k,t])=>'<tr class="'+(t?'new':'')+'"><td>'+r+'</td><td>'+k+'</td></tr>').join('');
+ el('value').textContent=rows.length+' reactions are necessary and sufficient';
+ el('note').textContent={3:'The two reactions from 2X reproduce its original contribution to both equations. The same holds for 2Y.',4:'The five-molecule product X + 4Y is too large. The two reactions from 2Y give the same net change per unit time.',5:'Each of the five distinct inputs needs only one channel. Allowing even larger products cannot lower the minimum.'}[D];
+ for(const btn of document.querySelectorAll('[data-d]'))btn.setAttribute('aria-pressed',Number(btn.dataset.d)===D);
+}
+for(const btn of document.querySelectorAll('[data-d]'))btn.onclick=()=>choose(Number(btn.dataset.d));
+choose(3);
+function orbit(sign,start,R){
+ const a=sign===1?1:v,step=sign*2*Math.PI/1024;
+ function dr(t,r){
+  const c=Math.cos(t),s=Math.sin(t),u=r*c,z=r*s,b=u+z;
+  const W=-0.5*(u-sign*w*b)*(u+sign*w*b-2*a),U=W-h*b*(d+b);
+  return r*(c*U+s*W)/(c*W-s*U);
+ }
+ let r=start,xy=[];
+ for(let j=0;j<=1024;j++){
+  const t=step*j;
+  if(j%4===0)xy.push([(184+78*r/R*Math.cos(t)).toFixed(3),(122-78*r/R*Math.sin(t)).toFixed(3)]);
+  if(j===1024) break;
+  const k1=step*dr(t,r),k2=step*dr(t+step/2,r+k1/2),k3=step*dr(t+step/2,r+k2/2),k4=step*dr(t+step,r+k3);
+  r+=(k1+2*k2+2*k3+k4)/6;
+ }
+ return {xy,end:r};
+}
+const data=[['left',1,0.03847737522359],['right',-1,0.02698762236947]];
+function update(){
+ const f=Number(el('radius').value)/100; el('pct').textContent=el('radius').value+'%';
+ for(const [id,sign,R] of data){
+  const box=el(id),ink=box.style.getPropertyValue('--ink'),base=orbit(sign,R,R),test=orbit(sign,R*f,R);
+  const change=100*(test.end/R-f),on=f===1;
+  const arrow=base.xy[40],prev=base.xy[38],angle=Math.atan2(arrow[1]-prev[1],arrow[0]-prev[0])*180/Math.PI;
+  box.querySelector('svg').innerHTML='<path d="M48 122H320 M184 10V234" stroke="#ccd6d5"/><g font-size="14" fill="#59676a"><text x="325" y="127">u</text><text x="191" y="17">z</text></g><circle cx="184" cy="122" r="3.6" fill="#173843"/><path d="M'+base.xy.join('L')+'" fill="none" stroke="'+ink+'" stroke-width="3"/><path transform="translate('+arrow+') rotate('+angle+')" fill="'+ink+'" d="M7 0L-7 -6L-7 6Z"/>'+(on?'':'<path d="M'+test.xy.join('L')+'" fill="none" stroke="#765ea5" stroke-width="2" stroke-dasharray="5 4"/>')+'<circle cx="'+test.xy[0][0]+'" cy="122" r="5.3" stroke="white" stroke-width="1.4" fill="'+(on?ink:'#765ea5')+'"/>';
+  box.querySelector('.numbers').textContent=(100*f).toFixed(3)+'% → '+(100*f+change).toFixed(3)+'% of cycle radius';
+  box.querySelector('.explain').textContent=on?'The cycle returns to its starting point.':(change>0?'Outward':'Inward')+(sign===1?', away from the cycle.':', toward the cycle.');
+ }
+}
+el('reset').onclick=()=>{el('radius').value=100;update()};
+el('radius').oninput=update;update();
+</script>
+</html>
