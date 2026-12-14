@@ -3675,7 +3675,7 @@ def verify_local_fold():
     import sys
     import time
     import zlib
-    from math import comb
+    from math import comb, sumprod
     from operator import mul
     from types import SimpleNamespace
 
@@ -3830,8 +3830,8 @@ def verify_local_fold():
             out = []
             for k in range(K + 1):
                 w = RECIP[k + 1:k + 1 + nt]         # exactly nt entries, by the check above
-                C = sum(map(mul, tc, w))
-                R = sum(map(mul, tr, w)) + sabs     # |t_j| * 1 + r_j * (RECIP + 1)
+                C = sumprod(tc, w)
+                R = sumprod(tr, w) + sabs     # |t_j| * 1 + r_j * (RECIP + 1)
                 f = FACT[k]
                 out.append(((C >> Q) // f, ((R >> Q) + tail + 2) // f + 2))
             return out
@@ -3923,19 +3923,19 @@ def verify_local_fold():
                     self.R[i].insert(0, r)
 
         def conv(a, b, pairs):
-            """Coefficient of the newest degree k of the product a*b.
-
-            a holds the degrees 0..k. b holds the degrees L..k, where every coefficient of b below degree L is structurally
-            zero: L = 0 for ordinary series and L = L_i = max(0, i - nu) for the power d^i built in taylor(). The descending
-            list of b then has k+1-L entries, and map deliberately stops at this shorter list: the PREFIX a_0..a_{k-L} is paired
-            with b_k..b_L, and the products left out, a_s b_{k-s} with k-s < L, are exactly zero."""
+            """Newest coefficient of an ordinary series product (same lengths, degrees 0..k)."""
             out = []
+            ac, am, ar, bC, bM, bR = a.c, a.m, a.r, b.C, b.M, b.R
             for pr in pairs:
                 C = R = 0
-                for i, j in pr:
-                    C += sum(map(mul, a.c[i], b.C[j]))
-                    R += sum(map(mul, a.m[i], b.R[j])) + sum(map(mul, a.r[i], b.M[j]))
-                out.append(rnd(C, R))
+                # For squares the pair list of each non-scalar output has reversed halves.
+                # (i,j) and (j,i) yield identical sums by reversing the time indices, for both
+                # center and radius (|x|s + r|y| + rs). Double the sums before rounding.
+                square = a is b and len(pr) > 1
+                for i, j in (pr[:len(pr)//2] if square else pr):
+                    C += sumprod(ac[i], bC[j])
+                    R += sumprod(am[i], bR[j]) + sumprod(ar[i], bM[j])
+                out.append(rnd(C+C, R+R) if square else rnd(C, R))
             return out
 
         CONST = rat(31839, 1000)     # 10 * (3/10) * (10613/1000)
@@ -3945,19 +3945,28 @@ def verify_local_fold():
             coefficient) * h^k for k = 0..N."""
             nc, pairs, nil = alg
             g = rate_coeffs(lo_(x[0][0]), hi_(x[0][0]), N - 1 + nil)
-            gc = [[c for c, r in f[1:]] for f in g]
-            gm = [[abs(c) for c, r in f[1:]] for f in g]
-            gr = [[r for c, r in f[1:]] for f in g]
-            u, m, n, h, us, ub, m2, m3, g1, n2, n4, sn, sm, sh = [Ser(nc) for _ in range(14)]
-            # pw[i-1] = d^i with d = (u - u0)/16. The part of d of time degree 0 is nilpotent, and any product of nu+1 nilpotents
-            # vanishes (nu = nil). A term of time degree k in d^i has at most k factors of positive time degree, hence at
-            # least i-k nilpotent ones, and it vanishes if i - k > nu. So d^i starts at time degree L_i = max(0, i - nu),
-            # and at degree k only the powers i <= k + nu are needed.
+            # Split d = (u-u0)/16 into a scalar time series D with D(0)=0 and jet terms E.
+            # For the two jet algebras above, E^2=0 (C) or E^3=0 (B), so exactly
+            # f(D+E) = f(D) + f'(D)E + f''(D)E^2/2, with E^2/2 = sum_j E_e E_j e n_j.
+            # Here f(D) denotes the rate at u0 + 16 D, so the derivatives use D as variable.
+            # Since D has no constant term, time degree k uses scalar powers through k.
+            # The derivative or second derivative thus uses rate coefficients through k+nil.
+            need((nc, nil) in ((2, 1), (12, 2)), "supported jet dimensions")
+            df = [[((i+1)*c, (i+1)*r) for i,(c,r) in enumerate(f[1:])] for f in g]
+            ddf = [[((i+1)*c, (i+1)*r) for i,(c,r) in enumerate(f[1:])] for f in df] if nil == 2 else []
+            gder = list(g) + df + ddf
+            gc = [[c for c, r in f[1:]] for f in gder]
+            gm = [[abs(c) for c, r in f[1:]] for f in gder]
+            gr = [[r for c, r in f[1:]] for f in gder]
+            d, f1, f2, fe = Ser(nc), Ser(6), Ser(6), Ser(6)
+            fpairs = [[(f,q)] for f in range(6) for q in range(1,nc)]
+            epairs = [[(f,j)] for f in range(6) for j in range(2,7)]
+            m, n, h, us, ub, m2, m3, g1, n2, n4, sn, sm, sh = [Ser(nc) for _ in range(13)]
             pw = []
             out = [x]
             for k in range(N):
                 uk, mk, nk, hk = out[k]
-                u.push(uk); m.push(mk); n.push(nk); h.push(hk)
+                m.push(mk); n.push(nk); h.push(hk)
                 if k == 0:
                     us.push([(uk[0][0] - 115 * ONE, uk[0][1])] + list(uk[1:]))
                     ub.push([(uk[0][0] + 12 * ONE, uk[0][1])] + list(uk[1:]))
@@ -3966,30 +3975,40 @@ def verify_local_fold():
                 dk = [Z if a == Z else (a[0] >> 4, (a[1] >> 4) + 2) for a in uk]
                 if k == 0:
                     dk[0] = Z                      # u0 is the initial voltage of the trajectory itself, so this is exact
-                row = [dk]
+                d.push(dk)
                 if k == 0:
-                    pw.append(Ser(nc))
-                pw[0].push(dk)
-                for i in range(2, k + nil + 1):
-                    if len(pw) < i:
-                        pw.append(Ser(nc))
-                    v = conv(pw[0], pw[i - 2], pairs)
-                    pw[i - 1].push(v)
-                    need(len(pw[i - 1].c[0]) == k + 1 - max(0, i - nil), "delayed-power invariant L_i = max(0, i - nu)")
-                    row.append(v)
-                # R6: degree k of the rates = sum_{i=1}^{k+nu} g_i (d^i)_k. The lists gc, gm, gr hold g_1..g_{N-1+nu}; map stops at
-                # the shorter list, i.e. it uses exactly the prefix g_1..g_{k+nu}, because (d^i)_k = 0 for i > k + nu.
-                need(len(row) == k + nil and all(len(f) >= len(row) for f in gc), "prefix of the rate coefficients")
-                R6 = [[] for _ in range(6)]
-                for q in range(nc):
-                    rc = [v[q][0] for v in row]
-                    rr = [v[q][1] for v in row]
-                    rm = [abs(v[q][0]) + v[q][1] for v in row]
+                    terms = [f[0] for f in gder]
+                else:
+                    # pw[i-1] starts at time degree i. Omit D_0=0. The convolution
+                    # uses D_{1..k+1-i} against (D^(i-1))_{k-1..i-1}.
+                    pw.append(Ser(1))
+                    row = [dk[0]]
+                    for i in range(2, k+1):
+                        u, v = pw[0], pw[i-2]
+                        need(len(v.C[0]) == k + 1 - i, "scalar power length")
+                        row.append(rnd(sum(map(mul, u.c[0], v.C[0])),
+                                       sum(map(mul, u.m[0], v.R[0])) + sum(map(mul, u.r[0], v.M[0]))))
+                    # Insert only after the entire row is computed, retaining degrees below k above.
+                    for a, v in zip(pw, row, strict=True):
+                        a.push([v])
+                    rc = [c for c, r in row]
+                    rr = [r for c, r in row]
+                    rm = [abs(c) + r for c, r in row]
+                    need(all(len(f) >= k for f in gc), "rate derivative prefix")
+                    terms = [rnd(sum(map(mul, c, rc)), sum(map(mul, m0, rr)) + sum(map(mul, r, rm)))
+                             for c, m0, r in zip(gc, gm, gr, strict=True)]
+                f1.push(terms[6:12])
+                # Pairs are rate-major, then component-major. Only project onto non-scalar terms.
+                first = conv(f1, d, fpairs)
+                R6 = [[terms[f]] + first[f*(nc-1):(f+1)*(nc-1)] for f in range(6)]
+                if nil == 2:
+                    f2.push(terms[12:])
+                    # Reuse f''(D) E_e for all five mixed terms.
+                    fe.push(conv(f2, d, [[(f,1)] for f in range(6)]))
+                    extra = conv(fe, d, epairs)
                     for f in range(6):
-                        R6[f].append(rnd(sum(map(mul, gc[f], rc)), sum(map(mul, gm[f], rr)) + sum(map(mul, gr[f], rm))))
-                if k == 0:
-                    for f in range(6):
-                        R6[f][0] = iadd(R6[f][0], g[f][0])
+                        for j in range(5):
+                            R6[f][7+j] = iadd(R6[f][7+j], extra[5*f+j])
                 an, snk, am, smk, ah, shk = R6
                 sn.push(snk); sm.push(smk); sh.push(shk)
                 m2.push(conv(m, m, pairs))
@@ -4583,9 +4602,10 @@ def verify_local_fold():
 
     def main():
         A=decode_fold(TRIAL)
-        # Only the local zero is needed here, so shrink every trial box and use order 23.
+        # Shrink the trial box for the local zero. Use orders 24 and 35 to tighten both enclosures.
         A.rad=[1<<36]*5+[1]
-        A.p_box=23
+        A.p_box=24
+        A.p=35
         arcs,n,gate=fold_box(A)
         res,T0=fold_center(A)
         _,e,_,_=fold_newton(A,res,arcs)
@@ -4877,10 +4897,16 @@ def verify_saddles():
         def conv(a, b, pairs):
             """Coefficient of the newest degree k of the product a*b.
 
-            a holds the degrees 0..k. b holds the degrees L..k, where every coefficient of b below degree L is structurally
-            zero: L = 0 for ordinary series and L = L_i = max(0, i - nu) for the power d^i built in taylor(). The descending
-            list of b then has k+1-L entries, and map deliberately stops at this shorter list: the PREFIX a_0..a_{k-L} is paired
-            with b_k..b_L, and the products left out, a_s b_{k-s} with k-s < L, are exactly zero."""
+            Both series contain degrees 0..k. A square has equal contributions
+            from (i, j) and (j, i) by reversing time indices: the unrounded
+            ball product radius |a|*r_b + r_a*(|b|+r_b) is symmetric too."""
+            if a is b:
+                out = []
+                for j in range(len(pairs)):
+                    c = sum(map(mul, a.c[0], a.C[j]))
+                    r = sum(map(mul, a.m[0], a.R[j])) + sum(map(mul, a.r[0], a.M[j]))
+                    out.append(rnd(2*c, 2*r) if j else rnd(c, r))
+                return out
             out = []
             for pr in pairs:
                 C = R = 0
@@ -4897,19 +4923,28 @@ def verify_saddles():
             coefficient) * h^k for k = 0..N."""
             nc, pairs, nil = alg
             g = rate_coeffs(lo_(x[0][0]), hi_(x[0][0]), N - 1 + nil)
-            gc = [[c for c, r in f[1:]] for f in g]
-            gm = [[abs(c) for c, r in f[1:]] for f in g]
-            gr = [[r for c, r in f[1:]] for f in g]
-            u, m, n, h, us, ub, m2, m3, g1, n2, n4, sn, sm, sh = [Ser(nc) for _ in range(14)]
-            # pw[i-1] = d^i with d = (u - u0)/16. The part of d of time degree 0 is nilpotent, and any product of nu+1 nilpotents
-            # vanishes (nu = nil). A term of time degree k in d^i has at most k factors of positive time degree, hence at
-            # least i-k nilpotent ones, and it vanishes if i - k > nu. So d^i starts at time degree L_i = max(0, i - nu),
-            # and at degree k only the powers i <= k + nu are needed.
-            pw = []
+            # Write d=(u-u0)/16 = D+H with scalar D(0)=0 and H the jet's
+            # first-order part. Since H^2=0, f(d) = f(D) + f'(D)H. Here f
+            # denotes the series in d, so f'[i] = (i+1) f[i+1]. The same six
+            # derivative series serve for every direction.
+            need(nil == 1 and nc in (1, 5), "first-order saddle jet")
+            series = [f[1:] for f in g]
+            if nc > 1:
+                series += [[(j*c, j*r) for j, (c, r) in enumerate(f[2:], 2)] for f in g]
+            # These lists omit the constants and hold at least degrees 1..N-1.
+            need(all(len(f) >= N - 1 for f in series), "rate coefficients")
+            coeffs = [([c for c, r in f], [abs(c) for c, r in f], [r for c, r in f]) for f in series]
+            m, n, h, us, ub, m2, m3, g1, n2, n4, sn, sm, sh = [Ser(nc) for _ in range(13)]
+            # Store D in increasing time degree from degree 1, and each D^i
+            # in decreasing degree down to i (all lower coefficients vanish).
+            dc, dm, dr = [], [], []
+            powers = []
+            H = Ser(nc-1)
+            derivatives = [Ser(1) for _ in g]
             out = [x]
             for k in range(N):
                 uk, mk, nk, hk = out[k]
-                u.push(uk); m.push(mk); n.push(nk); h.push(hk)
+                m.push(mk); n.push(nk); h.push(hk)
                 if k == 0:
                     us.push([(uk[0][0] - 115 * ONE, uk[0][1])] + list(uk[1:]))
                     ub.push([(uk[0][0] + 12 * ONE, uk[0][1])] + list(uk[1:]))
@@ -4917,31 +4952,42 @@ def verify_saddles():
                     us.push(uk); ub.push(uk)
                 dk = [Z if a == Z else (a[0] >> 4, (a[1] >> 4) + 2) for a in uk]
                 if k == 0:
-                    dk[0] = Z                      # u0 is the initial voltage of the trajectory itself, so this is exact
-                row = [dk]
-                if k == 0:
-                    pw.append(Ser(nc))
-                pw[0].push(dk)
-                for i in range(2, k + nil + 1):
-                    if len(pw) < i:
-                        pw.append(Ser(nc))
-                    v = conv(pw[0], pw[i - 2], pairs)
-                    pw[i - 1].push(v)
-                    need(len(pw[i - 1].c[0]) == k + 1 - max(0, i - nil), "delayed-power invariant L_i = max(0, i - nu)")
-                    row.append(v)
-                # R6: degree k of the rates = sum_{i=1}^{k+nu} g_i (d^i)_k. The lists gc, gm, gr hold g_1..g_{N-1+nu}; map stops at
-                # the shorter list, i.e. it uses exactly the prefix g_1..g_{k+nu}, because (d^i)_k = 0 for i > k + nu.
-                need(len(row) == k + nil and all(len(f) >= len(row) for f in gc), "prefix of the rate coefficients")
-                R6 = [[] for _ in range(6)]
-                for q in range(nc):
-                    rc = [v[q][0] for v in row]
-                    rr = [v[q][1] for v in row]
-                    rm = [abs(v[q][0]) + v[q][1] for v in row]
-                    for f in range(6):
-                        R6[f].append(rnd(sum(map(mul, gc[f], rc)), sum(map(mul, gm[f], rr)) + sum(map(mul, gr[f], rm))))
-                if k == 0:
-                    for f in range(6):
-                        R6[f][0] = iadd(R6[f][0], g[f][0])
+                    # D(0)=0 exactly: the expansion is about the trajectory's own u0.
+                    vals = [f[0] for f in g] + [f[1] for f in g]
+                else:
+                    # The row contains [t^k]D^i for i=1..k. For i>=2 pair
+                    # D_1..D_{k-i+1} with degrees k-1..i-1 of D^{i-1}.
+                    # map stops at the shorter list. Update powers only after
+                    # the whole row has been calculated.
+                    c, r = dk[0]
+                    rc, rr, rm = [c], [r], [abs(c)+r]
+                    for i, (C, R, M) in enumerate(powers, 2):
+                        need(len(C) == k-i+1, "scalar power indices")
+                        c, r = rnd(sum(map(mul, dc, C)), sum(map(mul, dm, R)) + sum(map(mul, dr, M)))
+                        rc.append(c)
+                        rr.append(r)
+                        rm.append(abs(c)+r)
+                    need(len(rc) == k, "scalar power count")
+                    dc.append(rc[0])
+                    dm.append(abs(rc[0]))
+                    dr.append(rr[0])
+                    powers.append(([], [], []))
+                    for (C, R, M), c, r, mag0 in zip(powers, rc, rr, rm, strict=True):
+                        C.insert(0, c)
+                        R.insert(0, r)
+                        M.insert(0, mag0)
+                    # Multiply the row by the first k nonconstant coefficients
+                    # of each f and f'. Each sum gets one outward rounding.
+                    vals = [rnd(sum(map(mul, a, rc)), sum(map(mul, b, rr)) + sum(map(mul, e, rm)))
+                            for a, b, e in coeffs]
+                R6 = [[v] for v in vals[:6]]
+                if nc > 1:
+                    H.push(dk[1:])
+                    for row, A, v in zip(R6, derivatives, vals[6:], strict=True):
+                        A.push([v])
+                        for j in range(nc-1):
+                            row.append(rnd(sum(map(mul, A.c[0], H.C[j])),
+                                           sum(map(mul, A.m[0], H.R[j])) + sum(map(mul, A.r[0], H.M[j]))))
                 an, snk, am, smk, ah, shk = R6
                 sn.push(snk); sm.push(smk); sh.push(shk)
                 m2.push(conv(m, m, pairs))
@@ -5158,21 +5204,30 @@ def verify_saddles():
         d = [[(Id[i][j] - M[i][j], 0) for j in r] for i in r]
         g = [list(x) for x in zip(*[[a[0] for a in solve(d, z)] for z in I])]
         eta = [[K.mag(b[i]) * S + R * sum(x[1] for x in A[i]) for i in r] for A, b in ds]
+        # The same 4-component backward substitution for every row. Unroll
+        # the dot products to avoid constructing generators in the O(n^2) loop.
+        rows = [(j, *A0[j], eta[j]) for j in range(n - 1, -1, -1)]
+        unit, slack = S*S, R*4*S
         norms = []
         for i in range(n):
             for k in r:
-                v = g[k]
+                a, b, c, d = g[k]
                 worst = 0
-                for j in range(n - 1, -1, -1):
-                    worst += sum(abs(u) * w for u, w in zip(v, eta[j]))
-                    z = [sum(x * y for x, y in zip(v, col)) for col in zip(*A0[j])]
+                for j, u, v, w, y, e in rows:
+                    worst += abs(a)*e[0] + abs(b)*e[1] + abs(c)*e[2] + abs(d)*e[3]
+                    z0 = a*u[0] + b*v[0] + c*w[0] + d*y[0]
+                    z1 = a*u[1] + b*v[1] + c*w[1] + d*y[1]
+                    z2 = a*u[2] + b*v[2] + c*w[2] + d*y[2]
+                    z3 = a*u[3] + b*v[3] + c*w[3] + d*y[3]
                     if i == j:
-                        z[k] += S * S
-                    if j == 0:
-                        worst += R * sum(abs(x - y * S) for x, y in zip(z, g[k]))
+                        z = [z0, z1, z2, z3]
+                        z[k] += unit
+                        z0, z1, z2, z3 = z
+                    if j:
+                        a, b, c, d = z0 >> P, z1 >> P, z2 >> P, z3 >> P
+                        worst += slack
                     else:
-                        v = [x >> P for x in z]
-                        worst += R * 4 * S
+                        worst += R * sum(abs(x - t*S) for x, t in zip((z0, z1, z2, z3), g[k], strict=True))
                 norms.append(worst)
             g = pointmat(A0[i], g)
         print(
@@ -5206,25 +5261,43 @@ def verify_saddles():
             10138994827659387836344943003106130382870107570216,
         ],
     }
-    # number of steps, power-of-two time denominator, derivative order, center order,
+    # Number of steps, power-of-two time denominator,
     # negative log10 box size, period bounds (1e-9 ms), weak and strong multiplier brackets
     SPECS = {
-        "A": (254, 4, 23, 23, 12, 15850307654, "0.2838", "0.2839", 33, 34),
-        "B": (285, 4, 30, 30, 13, 17802115355, "-0.1902", "-0.1901", -511, -509),
-        "C": (725, 5, 22, 30, 18, 22655239853, "0.00046", "0.00048", 28141000, 28142000),
-        "AB": (553, 4, 20, 32, 15, 34523101724, "-0.0449", "-0.0448", -57340, -57339),
+        "A": (254, 4, 12, 15850307654, "0.2838", "0.2839", 33, 34),
+        "B": (285, 4, 13, 17802115355, "-0.1902", "-0.1901", -511, -509),
+        "C": (725, 5, 18, 22655239853, "0.00046", "0.00048", 28141000, 28142000),
+        "AB": (553, 4, 15, 34523101724, "-0.0449", "-0.0448", -57340, -57339),
     }
 
 
+    def orders(name, i):
+        # Each pair is a trial order for derivatives and for the scalar center.
+        # Use higher orders around the fast downstrokes. Both Step calls
+        # still enclose the remainder on the full tube and require strict
+        # inclusion on every step.
+        if name == "A":
+            return (16, 23) if 125 <= i < 172 else (11, 19)
+        if name == "B":
+            return (20, 30) if 150 <= i < 200 else (13, 23)
+        if name == "C":
+            if 430 <= i < 504:
+                return 17, 30
+            return (13, 25) if 258 <= i < 430 else (10, 21)
+        need(name == "AB", "unknown saddle")
+        return (19, 32) if 134 <= i < 177 or 418 <= i < 472 else (13, 26)
+
     def certify(name):
-        steps, hq, n, m, rad, period, wl, wh, ul, uh = SPECS[name]
+        steps, hq, rad, period, wl, wh, ul, uh = SPECS[name]
         x = ori = [(K.USEC, 0)] + [(a, 0) for a in SEEDS[name]]
         print("Checking", name, "with", steps, "steps", flush=True)
         ds = []
         R = S // 10**rad
+        intermediate = None
         ups = 0
         downs = 0
         for i in range(steps):
+            n, m = orders(name, i)
             st0 = K.Step([[v] for v in x], [J], 1, hq, m, SCAL)
             st = K.Step(
                 [[(v[0], R if (i != 0 or j) else 0)] + I[j] for j, v in enumerate(x)],
@@ -5256,6 +5329,10 @@ def verify_saddles():
                             downs += 1
                         if K.hi_(z) < K.USEC and K.lo_(y) > K.USEC:
                             ups += 1
+                            # Save the same center that generated this step. The chart
+                            # check below still integrates its full scalar box.
+                            need(name == "AB" and i == 261, "intermediate crossing step")
+                            intermediate = x
                             print("intermediate", i, steps)
                             need(2 * (i + 1) < steps - 1 or 2 * i > steps, "half period")
                 w = st.end()
@@ -5306,8 +5383,9 @@ def verify_saddles():
         )
 
 
-    for label in ("A", "B", "C", "AB"):
-        certify(label)
+        return intermediate
+
+    intermediate = {name: certify(name) for name in ("A", "B", "C", "AB")}
 
     # Chart from Chase Hendrick, hh-dynamics at 7c19e93d2c24bfd289e62b82dcbe0047a17dfe5e,
     # work/chaos/data/horseshoe_Jgo.json. Original full file SHA-256:
@@ -5449,15 +5527,13 @@ def verify_saddles():
 
     for name, expect in [("A", "N_A"), ("B", "N_B"), ("C", None), ("AB", "N_A")]:
         print("Orbit", name, flush=True)
-        steps, hq, n, m, rad, *_ = SPECS[name]
+        _, hq, rad, *_ = SPECS[name]
         R = S // 10**rad
         chart([(v, R) for v in SEEDS[name]], expect)
         if name == "AB":
-            x = [(K.USEC, 0)] + [(v, 0) for v in SEEDS[name]]
-            for i in range(261):
-                w = K.Step([[v] for v in x], [J], 1, hq, m, SCAL).end()
-                x = [center(row[0]) for row in w]
-            s = K.Step([[(v[0], R)] for v in x], [J], 1, hq, m, SCAL)
+            x = intermediate[name]
+            need(x is not None, "missing intermediate crossing")
+            s = K.Step([[(v[0], R)] for v in x], [J], 1, hq, 32, SCAL)
             y, q = project(s)
             chart([v[0] for v in y[1:]], "N_B")
     print("PASS: A in N_A only, B in N_B only, C outside both, and AB visits N_A then N_B.")
