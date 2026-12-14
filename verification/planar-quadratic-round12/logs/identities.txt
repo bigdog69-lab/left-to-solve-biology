@@ -1,0 +1,4 @@
+Liénard change, trace, determinant and Q in case 9 verified.
+Liénard change, trace, determinant and Q in case 10 verified.
+Endpoint, separation and monotonicity identities verified.
+Exceptional-case identities verified.

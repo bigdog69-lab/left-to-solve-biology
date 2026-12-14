@@ -1,0 +1,3 @@
+PASS: exact seven- and six-reaction Songling realizations
+PASS: six rational chart samples (positive b, A, W, Z, U, ratio)
+Cycle count relies on Galias and Tucker (2022).

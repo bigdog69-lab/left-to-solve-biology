@@ -1,0 +1,9 @@
+5 reactions, order <= 2, strict=False
+  (0, 0) -> (1, 1)   514117701535/9120095132286
+  (1, 0) -> (2, 0)   498925186167805075201/2374003080175459607040
+  (1, 1) -> (0, 2)   1
+  (2, 0) -> (3, 0)   1524554416394151901439/906376492349258026240
+  (0, 2) -> (0, 1)   1998050660113/4560047566143
+hyperbolic cycles enclosed: 3
+inner to outer: unstable, stable, unstable
+PASS: order-three weak focus with independent trace and focal parameters

@@ -1,0 +1,4 @@
+Challenge.lean b61c71ef81d286689c892ebc14703c47766abc71cb5fa8412dc5dcda6cf0689a
+Solution.lean c0d454d60cf6d0fd83cdbd6ac6600bb61b5070da405da5bf00e67ca5fef3f492
+PALOMAR-2026-12-14-000041 v1 report and source entry files match.
+Registry reports acceptance of QuadraticODE.Palomar.bound by ['con-ron', 'nanoda']

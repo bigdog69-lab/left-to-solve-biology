@@ -1,0 +1,8 @@
+Mean barrier radii 0.0374156856334582 +/- 10^(-14), one repelling cycle
+Mean barrier radii 0.0723792551123691 +/- 10^(-14), one attracting cycle
+Mean barrier radii 0.1253696267835355 +/- 10^(-14), one repelling cycle
+Four reactions of order <= 2, three hyperbolic positive cycles
+  (1, 0) -> (3, 3)   11
+  (2, 0) -> (8, 7)   989615/109864
+  (1, 1) -> (0, 0)   51506975607/1474731938
+  (0, 2) -> (9, 0)   10285330117482/39591390973517

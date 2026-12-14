@@ -1,0 +1,22 @@
+def Chemical.goelB : Prop :=
+∀ (v : Point → Point), quadratic v → inward v → 3 ≤ (positiveCycles v).encard → ∃ a, positiveCycles v ⊆ nest v a
+def Chemical.positiveCycles : (Point → Point) → Set (Set Point) :=
+fun v => {Γ | Γ ∈ cycles v ∧ ∀ z ∈ Γ, 0 < z.1 ∧ 0 < z.2}
+theorem Chemical.allOrderTwo : goelB → ∀ (rs : List Reaction), (positiveCycles (flow rs)).encard ≤ 3 :=
+fun goel rs => applyBounds Palomar.bound goel rs
+'Chemical.allOrderTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chemical.exactOnceAttained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chemical.smallFourBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chemical.fiveBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chemical.fourFamilyBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chemical.sixFamilyBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Chemical.exactThree : (∀ r ∈ realize chartField, ∃ q, ↑q = r.rate) ∧
+  (∀ r ∈ realize chartField, r.dst.1 + r.dst.2 ≤ 3) ∧ (positiveCycles (flow (realize chartField))).encard = 3 :=
+⟨rationalRates, ⟨boundedProducts, exactChart Palomar.bound⟩⟩
+theorem Chemical.sharp : goelB →
+  (∀ (rs : List Reaction), (positiveCycles (flow rs)).encard ≤ 3) ∧ ∃ rs, (positiveCycles (flow rs)).encard = 3 :=
+fun goel => ⟨allOrderTwo goel, Exists.intro (realize chartField) exactThree.right.right⟩
+'Chemical.compactBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chemical.reachesThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chemical.exactThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chemical.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]

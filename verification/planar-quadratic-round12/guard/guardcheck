@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# From this directory, use the project's pinned Lean 4.33.1 toolchain.
+set -euo pipefail
+bio=$(realpath "${1:?Supply path to the biology checkout}")
+id=planar-mass-action-hilbert-number
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+cp -R Statements proofs lakefile.toml "$work/"
+mkdir -p "$work/problems"
+cp "$bio/problems/$id.json" "$bio/lean-toolchain" "$work/problems/"
+mv "$work/problems/lean-toolchain" "$work/"
+cd "$work"
+python3 -I "$bio/tools/guard.py" --root "$PWD" "Statements/$id.lean"
+lake build "Statements.«$id»"
+python3 -I "$bio/tools/guard.py" --root "$PWD" "proofs/$id.lean"

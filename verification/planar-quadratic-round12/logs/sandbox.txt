@@ -1,0 +1,4 @@
+2475a31d081725acfcb37f1fd8b41dbbd3d98a1f4f71afd251688a58c3ab3683  run.py
+run: exit 0 after 6 s (unshare sandbox)
+certified: the run's interval [3, 3] lies inside the claimed [3, 3] (exact rational comparison)
+needs review: problems/planar-mass-action-hilbert-number.json states no machine-readable target, so nothing here checks that the claim answers the problem; a maintainer decides

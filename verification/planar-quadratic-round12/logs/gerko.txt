@@ -1,0 +1,18 @@
+def QuadraticODE.Claim : Prop :=
+(∀ (v : QuadraticODE.Point → QuadraticODE.Point), QuadraticODE.quadratic v → QuadraticODE.upper v) ∧
+  ∃ v, QuadraticODE.quadratic v ∧ (QuadraticODE.cycles v).encard = 4
+def QuadraticODE.upper : (QuadraticODE.Point → QuadraticODE.Point) → Prop :=
+fun v =>
+  (∀ (a : QuadraticODE.Point), (QuadraticODE.nest v a).encard ≤ 3) ∧
+    (QuadraticODE.cycles v).encard ≤ 4 ∧ ((QuadraticODE.cycles v).encard = 4 → QuadraticODE.distribution v)
+def QuadraticODE.cycles : (QuadraticODE.Point → QuadraticODE.Point) → Set (Set QuadraticODE.Point) :=
+fun v =>
+  {Γ |
+    QuadraticODE.closedOrbit v Γ ∧
+      ∃ U,
+        IsOpen U ∧ Γ ⊆ U ∧ ∀ (Γ' : Set QuadraticODE.Point), QuadraticODE.closedOrbit v Γ' → (Γ' ∩ U).Nonempty → Γ' = Γ}
+def QuadraticODE.nest : (QuadraticODE.Point → QuadraticODE.Point) → QuadraticODE.Point → Set (Set QuadraticODE.Point) :=
+fun v a => {Γ | Γ ∈ QuadraticODE.cycles v ∧ v a = 0 ∧ a ∉ Γ ∧ Bornology.IsBounded (connectedComponentIn Γᶜ a)}
+'QuadraticODE.Palomar.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticODE.Palomar.hilbert_number_eq_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticODE.Palomar.corollary_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
