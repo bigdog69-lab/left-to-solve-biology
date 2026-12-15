@@ -9,7 +9,9 @@
 
 These are local exhaustive-search results, pending external verification. They apply to the square-lattice model in the [Left to Solve problem](https://lefttosolve.com/biology/p/hp-2d-square-benchmark-100mers). The repository has a one-core, ten-minute Python runner. The original full replay uses C++17, OpenMP and AVX-512. It has not been accepted by that runner or formalized in Lean.
 
-The [new S100b perimeter search](s100b-perimeter/README.md) reproduced **50 contacts** in one continuous Python and NumPy run on one CPU. It took **827.677 seconds** and peaked at 979.6 MiB resident memory. This exceeds the 600-second budget. The [run log](s100b-perimeter/validation/output.txt) records the search from the witness through the last width-ten group. The [argument](s100b-perimeter/candidate/README.md) explains the reductions, the verification checks and the final placement search.
+The [optimized S100b search](s100b-optimized/README.md) completed in **458.595 seconds** on one CPU with Python and NumPy. A [second replay](s100b-optimized/validation/runner.txt) through the project's local unshare runner completed in **510.750 seconds** with its 600-second timeout in force. Both returned **[50, 50]** in contacts. The project checker confirmed agreement with the claim and requested maintainer review because there is no machine-readable target. These are local timings. The [three-file evidence commit](https://github.com/bigdog69-lab/left-to-solve-biology/commit/78bfd307208e6724fb2fec17ac700a9736ba08ca) is separate from the development and validation files here.
+
+The [previous S100b perimeter search](s100b-perimeter/README.md) reproduced **50 contacts** in one continuous Python and NumPy run on one CPU. It took **827.677 seconds** and peaked at 979.6 MiB resident memory. This exceeds the 600-second budget. The [run log](s100b-perimeter/validation/output.txt) records the search from the witness through the last width-ten group. The [argument](s100b-perimeter/candidate/README.md) explains the reductions, the verification checks and the final placement search.
 
 The [earlier Python and NumPy implementation for S100b](s100b-python/README.md) now covers every branch. The [single-file candidate](s100b-python/candidate/run.py) exceeded 600 seconds locally. A separate [144-part check](s100b-python/validation/partitions.csv) reproduced the narrow search with 9,735.3 aggregate CPU seconds, excluding graph construction. The candidate passed the project's format check and remains development work on this fork.
 
@@ -42,7 +44,7 @@ Each row below describes one full scan. Row paths are sequences of masks before 
 
 An odd square requires both checkerboard phases for S100a. The last scan uses the p ≤ 22 graph. Its row and canonical counters include the p ≤ 21 layer, which is skipped before chain checking because the third scan covers it. There are 434,193,753,394 paths at p = 22 before symmetry. Counts across the table overlap.
 
-## Reproduction
+## Reproducing the original C++ searches
 
 Use an x86-64 Linux host with AVX-512F, AVX-512BW, AVX-512VPOPCNTDQ, a native C++17 compiler with OpenMP, Python 3.10 or newer, Bash and gzip. The recorded machine used GCC 14.2.0 and Python 3.12.16. Allow a few GiB of free memory and at least 1.5 GiB of temporary space. Keep C++ assertions enabled and leave BF_RECORD undefined. Rebuild and scan on the same host because intermediate graph files use native binary layout. No network or downloaded tables are needed.
 

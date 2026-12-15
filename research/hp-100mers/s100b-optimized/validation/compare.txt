@@ -1,0 +1,24 @@
+A E excluded-pairs excluded-layouts
+28 14 7 2
+29 14 15 10
+29 15 27 12
+31 15 12 10
+31 16 18 16
+32 16 22 15
+32 17 2 0
+33 16 5 5
+33 17 26 4
+34 16 1 0
+34 17 6 6
+35 18 28 28
+36 17 14 0
+36 18 9 8
+36 19 32 16
+37 17 1 0
+37 18 15 9
+37 19 13 13
+39 20 26 8
+40 19 3 0
+42 20 2 0
+Groups 116 half scores 79786440 old pass 24163715 new pass 24163373
+Lost pair occurrences 284 assembled 162 valid walks 0
