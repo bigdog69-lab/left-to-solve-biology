@@ -1,0 +1,267 @@
+--- previous.py
++++ alternative.py
+@@ -1783,7 +1783,16 @@
+                 reach[k,gap,i+1]=sum(b for dist,b,c in items if dist<=gap and c==(k^(gap&1)))
+     return reach,leave
+ _q19_reach,_q19_leave=_q19_distances()
+-def score(h,lo,up,x0,i0,slack,pre,odd,shared=False,hot=None):
++# Bit m represents an allowed subset of the four odd Q positions.
++# A local subset m occupies a subcollection of its candidate vacancies.
++_qside=np.array([[sum(1<<m for m in range(16) if (m & u).bit_count()>=k)
++                  for k in range(6)] for u in range(16)],np.uint16)
++_qhigh=np.array([sum(1<<m for m in range(16) if m.bit_count()<=k)
++                 for k in range(16)],np.uint16)
++_qrev=np.unpackbits(np.arange(65536,dtype=np.uint16).view(np.uint8)).reshape(-1,16)
++_qrev=np.packbits(_qrev[:,::-1],axis=1).copy().view(np.uint16).ravel()
++
++def score(h,lo,up,x0,i0,slack,pre,odd,shared=False,hot=None,joint=None):
+     # local color zero is the parity of the low bit of the seam row
+     rows=len(h)
+     while rows>2 and not h[rows-1].any():rows-=1
+@@ -1796,6 +1805,8 @@
+     x=xl.copy();hi=il.copy();yh=y.copy()
+     r=h[0];l=r<<1;v=r>>1;d=h[1];u=up
+     x[0]=~r&((l&v)|(d&u)|((l|v)&(d|u)))
++    if joint is not None:
++        maxodd=n(x&(e if odd else ~e))
+     hi[0]=r&l&v&d&u
+     yh[0]=(l&v&(d|u))|(d&u&(l|v))
+     rigid=h&y&~hi
+@@ -2319,6 +2330,52 @@
+             if mask is not None:result[j,idx[ss]]=maximum(_ct(mask))
+         result[9,idx[ss]]=3-minimum(cf2)
+         result[11,idx[ss]]=2-minimum(cf1)
++    if joint is not None:
++        size=n(xl&O)
++        omit=qe if odd else qo
++        low=np.minimum(5,np.maximum(size-omit,n(req&O)))
++        lower=(xe if odd else xo) >> int(shared)
++        subsets=_qside[15,low]&_qhigh[np.clip(maxodd[idx]-lower,0,4)]
++        for j,mask in enumerate((q19,q25,q55,q87)):
++            subsets&=~(_qside[1<<j,1]*(np.bitwise_or.reduce(mask&q,axis=0)==0))
++        qm=[q19&0]
++        Q=(q19,q25,q55,q87)
++        for m in range(1,16):
++            mm=m&(m-1)
++            z=qm[mm]|Q[(m^mm).bit_length()-1]&q
++            qm.append(z)
++            if m.bit_count()>=2:
++                subsets&=~(_qside[m,m.bit_count()]*(n(z)<m.bit_count()))
++            nf=n(neigh(z)&h&possible)+np.bitwise_count(z[0]&up).astype(np.int8)
++            subsets&=~(_qside[m,m.bit_count()]*(nf<2*m.bit_count()))
++            if m==15:continue
++            k=np.maximum(n(req&O&~z),n(xl&O&~z)-omit)
++            subsets&=_qside[m^15,np.minimum(5,k)]
++        if len(ss):
++            limit=omit[ss][at]
++            opts=_qside[15,np.minimum(5,np.maximum(_ct(A)-limit,_ct(reqo)))]
++            opts&=_qhigh[np.clip(maxodd[idx][ss][at]-(oc >> int(shared)),0,4)]
++            for j,p in enumerate(_qs[0]):
++                field=_qside[1<<j,1]
++                opts&=~(field*(masks[p]==0))
++                opts&=~(~field*~outside[p])
++            qmask=[np.uint64(0)]
++            for m in range(1,16):
++                mm=m&(m-1)
++                z=qmask[mm]|masks[_qs[0][(m^mm).bit_length()-1]]
++                qmask.append(z)
++                if m.bit_count()>=2:
++                    opts&=~(_qside[m,m.bit_count()]*(_ct(z)<m.bit_count()))
++                nf=_ct(_near(z,s)&ne)+_ct(z&ho)
++                opts&=~(_qside[m,m.bit_count()]*(nf<2*m.bit_count()))
++                if m==15:continue
++                k=np.maximum(_ct(reqo&~z),_ct(A&~z)-limit)
++                opts&=_qside[m^15,np.minimum(5,k)]
++            variants=np.zeros(len(ss),np.uint16)
++            np.bitwise_or.at(variants,at,opts*live)
++            subsets[ss]&=variants
++        valid&=subsets!=0
++        joint[idx]=subsets
+     ok[idx]=valid
+     return ok,result
+ 
+@@ -2377,6 +2434,9 @@
+     room=np.arange(int(max(b.max(),h.max())),dtype=np.int32)[None,:]
+     # Last element is the padding sentinel for all ragged ranges.
+     A=np.append(A,np.uint64(16));B=np.append(B,np.uint64(16))
++    extra=len(top)>4
++    if extra:
++        p=np.append(top[4],np.uint16(0));qextra=np.append(bot[4],np.uint16(0))
+     geom=packed
+     if geom:
+         assert top[2].max()<2**21 and bot[2].max()<2**21
+@@ -2402,13 +2462,16 @@
+         li=rect(a,b);ri=rect(g,h)
+         left=A.take(li);right=B.take(ri)
+         if geom:lt=At.take(li);rt=Bt.take(ri)
++        if extra:px=p.take(li);qx=qextra.take(ri)
+         step=max(1,mw//((hi-lo)*right.shape[1]))
+         for j in range(0,left.shape[1],step):
+             y=(budgets[lo:hi,None]-left[:,j:j+step])[:,:,None]-right[:,None,:]
+             y&=mask
+             if geom:
+                 shape=lt[:,j:j+step,None]+rt[:,None,:]
+-                keep=np.flatnonzero(y==mask)
++                good=y==mask
++                if extra:good&=(px[:,j:j+step,None]&qx[:,None,:])!=0
++                keep=np.flatnonzero(good)
+                 if len(keep):
+                     word=shape.take(keep)
+                     ii=(word&0x1fffff).astype(np.int32)
+@@ -2505,7 +2568,7 @@
+             np.maximum.at(self.slack[j if left else (j^1)],sig,cap.take(live).take(row))
+         rename=np.empty(width,np.int32)
+         rename[live]=np.arange(len(live),dtype=np.int32)
+-        return sig,row,len(live),rename.take(key)
++        return sig,row,len(live),rename.take(key),side[1].take(parent)
+ 
+ def proj(a,b,A,B,parity):
+     row,index,v=project(a,b,A,B,parity)
+@@ -2627,6 +2690,8 @@
+     accepted=np.empty(len(keys),np.int32)
+     charges=None
+     pos=0
++    carry=getattr(score,'q19',False)
++    if carry:extras=np.empty(len(keys),np.uint16)
+     heights=np.zeros(len(b),np.uint8)
+     for y in range(10):
+         heights[b[:,7+y]!=0]=y+1
+@@ -2638,6 +2703,7 @@
+         order=np.argsort(heights[rows]+heavy.astype(np.uint8)*16,kind='stable').astype(np.int32)
+         live=np.empty(len(rows),bool)
+         temp=None
++        if carry:extra=np.empty(len(rows),np.uint16)
+         for start in range(0,len(rows),16384):
+             ix=order[start:start+16384]
+             i=rows[ix]
+@@ -2646,7 +2712,10 @@
+             up,empty,x0,i0=(((word>>j)&1023).astype(np.uint16) for j in (0,10,20,30))
+             h=b[i,7:].T.copy()
+             vals=(h,1023-empty,up,x0,i0,F.slack[:,ss].astype(np.int8),pre,odd)
+-            if getattr(score,'q19',False):ok,c=score(*vals,heavy[ix])
++            if carry:
++                local=np.zeros(len(i),np.uint16)
++                ok,c=score(*vals,heavy[ix],joint=local)
++                extra[ix]=local
+             else:ok,c=score(*vals)
+             assert ok.dtype==np.bool_ and ok.shape==(len(i),)
+             assert c.dtype==np.int8 and c.ndim==2 and c.shape[1]==len(i)
+@@ -2658,15 +2727,18 @@
+         hi=pos+len(take)
+         ids[pos:hi]=rows[take]
+         charges[pos:hi]=temp[take]
++        if carry:extras[pos:hi]=extra[take]
+         accepted[pos:hi]=keys[begin+take]
+         pos=hi
+     if not pos:return None
+     lengths=np.bincount(accepted[:pos],minlength=len(F.masks)).astype(np.int32)
+-    return lengths.cumsum(dtype=np.int32)-lengths,lengths,ids[:pos],charges[:pos]
++    out=lengths.cumsum(dtype=np.int32)-lengths,lengths,ids[:pos],charges[:pos]
++    if carry:return (*out,extras[:pos] if pre else _qrev[extras[:pos]])
++    return out
+ 
+ def _members(s,meta):
+-    idx,inv,m,ar=s
+-    off,cnt,ids,charges=meta
++    idx,inv,m,ar=s[:4]
++    off,cnt,ids,charges=meta[:4]
+     n=cnt[idx]
+     total=np.bincount(inv,weights=n,minlength=m).astype(np.int32)
+     return total[ar],total.cumsum(dtype=np.int32)[ar]-total[ar],off[idx],n
+@@ -2683,26 +2755,42 @@
+ 
+ 
+ 
+-def _emit(v,meta,keep):
++def _emit(v,meta,keep,source,odd,upper):
+     count,offset,o,n=v
+     row,off=expand(n)
+     ix=o[row]+off
+-    return offset[keep],count[keep],np.take(meta[2],ix),np.take(meta[3],ix) if meta[3].ndim==1 else meta[3][ix].T
++    out=offset[keep],count[keep],np.take(meta[2],ix),np.take(meta[3],ix) if meta[3].ndim==1 else meta[3][ix].T
++    if len(meta)==4:return out
++    # Exact number of odd X in each adjusted subgroup, in global upper colors.
++    actual=((source[4]>>(0 if odd else 8))&255).astype(np.int8)
++    omits=((out[3]>>(1 if odd else 7))&15).astype(np.int8)
++    high=actual.take(source[1].take(row))-omits
++    side=_qhigh[np.clip(high,0,4)]
++    if not upper:side=_qrev[side]
++    return (*out,meta[4].take(ix)&side)
+ 
+ 
+ def _family_words(meta):
+     # An AND on every cost lane is a componentwise lower bound.
+-    off,counts,_,word=meta
++    off,counts,_,word=meta[:4]
+     live=np.flatnonzero(counts)
+     bound=np.full(len(counts),np.uint64(2**64-1))
+     bound[live]=np.bitwise_and.reduceat(word,off[live])
+     return bound
+-def _floor(s,words):
+-    sig,order,num,which=s
++def _subsets(meta):
++    off,counts,_,_,x=meta
++    live=np.flatnonzero(counts)
++    bound=np.zeros(len(counts),np.uint16)
++    bound[live]=np.bitwise_or.reduceat(x,off[live])
++    return bound
++def _floor(s,words,sides=None):
++    sig,order,num,which=s[:4]
+     # The signature runs in each adjusted group are contiguous.
+     starts=np.r_[0,np.flatnonzero(order[1:]!=order[:-1])+1]
+     assert len(starts)==num
+-    return np.bitwise_and.reduceat(words.take(sig),starts).take(which)
++    value=np.bitwise_and.reduceat(words.take(sig),starts).take(which)
++    if sides is None:return value
++    return value,np.bitwise_or.reduceat(sides.take(sig),starts).take(which)
+ 
+ def _family_ok(f,g,slack):
+     # Guard bits isolate subtractions in the four quota lanes, the
+@@ -2728,8 +2816,8 @@
+     if not work[0]:return
+     together=mirror is not None and score is _standard_score
+     if together:
+-        def score(*args):
+-            return _standard_score(*args[:-1],True,args[-1])
++        def score(*args,joint):
++            return _standard_score(*args[:-1],True,args[-1],joint)
+         score.q19=True
+     gt=_groups(L,G,upper,score,True,odd)
+     if gt is None:return
+@@ -2740,11 +2828,12 @@
+         def pack(gr,side):
+             v=setup_side((*gr[:3],gr[3].T),side)
+             v|=mirror[side][gr[2]].astype(np.uint64)<<60
+-            return (*gr[:3],v)
++            return (*gr[:3],v,*gr[4:])
+         gt=pack(gt,0)
+         gb=pack(gb,1)
+         floor_t=_family_words(gt)
+         floor_b=_family_words(gb)
++        if together:st,sb=_subsets(gt),_subsets(gb)
+     for top,bot,sl in saved:
+         a=_members(top,gt);b=_members(bot,gb)
+         keep=(a[0]>0)&(b[0]>0)
+@@ -2754,13 +2843,18 @@
+             assert (slack[:2]<=7).all()
+             slack[:2]=2*slack[:2]+1
+         if mirror is not None:
+-            t=_floor(top,floor_t)[keep]
+-            u=_floor(bot,floor_b)[keep]
+-            prior=_family_ok(t,u,slack)
++            if together:
++                t,x=_floor(top,floor_t,st)
++                u,y=_floor(bot,floor_b,sb)
++                prior=_family_ok(t[keep],u[keep],slack)&((x&y)[keep]!=0)
++            else:
++                t=_floor(top,floor_t)[keep]
++                u=_floor(bot,floor_b)[keep]
++                prior=_family_ok(t,u,slack)
+             keep[keep]=prior
+             if not keep.any():continue
+             slack=slack[:,prior]
+-        yield _emit(a,gt,keep),_emit(b,gb,keep),slack
++        yield _emit(a,gt,keep,top,odd,True),_emit(b,gb,keep,bot,odd,False),slack
+ 
+ 
+ 

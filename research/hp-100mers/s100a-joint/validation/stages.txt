@@ -1,0 +1,12 @@
+Previous SHA256 a34f0f2e0b71e8c4f0a3bf8c9babb0339ba4d516fd6ba5360a6a1ae079fc24d3
+Revised SHA256 a95de4ce75f83240cae2c9138cebb77a5233a85df74ef07ae5a975b4652b1d94
+square sample 331122 620c671a6823274828493317a4b6677b384719293ff95502f8ff0bda1b9c7490
+Previous packed inputs 331122 initial 161676 sweep 112089 after first role checks 27621 all survivors including fallback 411
+Revised packed inputs 331122 initial 142116 sweep 80473 after first role checks 27599 all survivors including fallback 411
+Sweep admissions reduced 31616 by 28.21 percent
+Excluded by five-endpoint check 61643
+narrow sample 450610 8f01bde976ecd1cbc8b29516ef2b147a009063fed88ef26752999c030429045c
+Previous packed inputs 448406 initial 178168 sweep 119540 after first role checks 28809 all survivors including fallback 1524
+Revised packed inputs 448406 initial 138855 sweep 85557 after first role checks 28769 all survivors including fallback 1524
+Sweep admissions reduced 33983 by 28.43 percent
+Excluded by five-endpoint check 53298

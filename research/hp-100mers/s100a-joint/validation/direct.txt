@@ -1,0 +1,5 @@
+Prior SHA256 a34f0f2e0b71e8c4f0a3bf8c9babb0339ba4d516fd6ba5360a6a1ae079fc24d3
+removed directly tested 65923 successful 0
+added directly tested 0 successful 0
+Total direct checks 65923 CPU seconds 8.069
+All canonical differences checked in the fixed sample.

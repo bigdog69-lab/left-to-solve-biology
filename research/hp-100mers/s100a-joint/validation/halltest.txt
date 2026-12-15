@@ -1,0 +1,9 @@
+SHA256 a95de4ce75f83240cae2c9138cebb77a5233a85df74ef07ae5a975b4652b1d94
+Sites 0 domains 1
+Sites 1 domains 8
+Sites 2 domains 64
+Sites 3 domains 512
+Sites 4 domains 4096
+Sites 5 domains 32768
+Sites 6 domains 262144
+Verified both deficiencies for 299593 domain triples.

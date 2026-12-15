@@ -1,0 +1,16 @@
+SHA256 a95de4ce75f83240cae2c9138cebb77a5233a85df74ef07ae5a975b4652b1d94
+Prior SHA256 a34f0f2e0b71e8c4f0a3bf8c9babb0339ba4d516fd6ba5360a6a1ae079fc24d3
+Group 31 15 12 stride 8 100993 124657
+prior raw 84454645 packed 9973792 accepted in selected batches 420554
+revised raw 84454645 packed 9862596 accepted in selected batches 416758
+Half entries removed 3796 added 0
+removed packed pair differences 111196
+removed 18469 18469 0 cpu 0.004
+removed after branching 0
+removed done 65923 65923 79 cpu 0.249
+removed assembled 65923 SHA256 af1658e5896121abcb1a68a0427ff4c9a99a5ec9b99430f917b9fd8fbdcfbe41
+added packed pair differences 0
+added after branching 0
+added done 0 0 0 cpu 0.0
+added assembled 0 SHA256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+No differing pair yielded a counterexample. Sample only.

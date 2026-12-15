@@ -1,0 +1,35 @@
+Previous SHA256 a34f0f2e0b71e8c4f0a3bf8c9babb0339ba4d516fd6ba5360a6a1ae079fc24d3
+Revised SHA256 a95de4ce75f83240cae2c9138cebb77a5233a85df74ef07ae5a975b4652b1d94
+Alternative SHA256 d5af17f612f7e6a0528cf8b25942581f24d90435a426c68c22f5322e196d8ed7
+SHA256 d5af17f612f7e6a0528cf8b25942581f24d90435a426c68c22f5322e196d8ed7
+Row-mask checks 20480 single-site neighbor masks 100
+Heights [2, 3, 4, 5, 6, 7, 8, 9, 10]
+Half checks 34508 actual Q19 branches 25953 inside 13001 opposite 12952
+Retained position domains 2439582
+All true local subsets retained.
+Group 31 15 12 stride 16 50497 62329
+narrow 22910 22910 0 cpu 2.966
+narrow after branching 21
+narrow done 1066865 1066865 13608 cpu 8.729
+Previous families 258635 represented 4051502 packed 2618118 raw 21316564 assembled 1066865 late 13608 CPU 8.729
+narrow 21633 21633 0 cpu 3.329
+narrow after branching 21
+narrow done 1044539 1044539 13551 cpu 8.218
+Alternative families 254441 represented 4031493 packed 2488922 raw 21316564 assembled 1044539 late 13551 CPU 8.218
+narrow 22900 22900 0 cpu 2.851
+narrow after branching 21
+narrow done 1061831 1061831 13534 cpu 7.55
+Revised families 257239 represented 4028142 packed 2593804 raw 21316564 assembled 1061831 late 13534 CPU 7.551
+narrow 22900 22900 0 cpu 2.262
+narrow after branching 21
+narrow done 1061831 1061831 13534 cpu 6.641
+Revised families 257239 represented 4028142 packed 2593804 raw 21316564 assembled 1061831 late 13534 CPU 6.641
+narrow 21633 21633 0 cpu 2.467
+narrow after branching 21
+narrow done 1044539 1044539 13551 cpu 8.049
+Alternative families 254441 represented 4031493 packed 2488922 raw 21316564 assembled 1044539 late 13551 CPU 8.049
+narrow 22910 22910 0 cpu 2.931
+narrow after branching 21
+narrow done 1066865 1066865 13608 cpu 7.927
+Previous families 258635 represented 4051502 packed 2618118 raw 21316564 assembled 1066865 late 13608 CPU 7.927
+Repeated counts agree. Fixed sample only.

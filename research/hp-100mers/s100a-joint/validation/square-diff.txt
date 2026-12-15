@@ -1,0 +1,3 @@
+Compared 209637697 layouts in 759 batches
+Packed survivors previous 185061 revision 185061
+Removed 0 added 0 direct placement successes 0

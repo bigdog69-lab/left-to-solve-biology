@@ -1,0 +1,6 @@
+SHA256 a95de4ce75f83240cae2c9138cebb77a5233a85df74ef07ae5a975b4652b1d94
+Q positions 8 19 25 38 44 55 58 87 98 distinct flanks 18
+Distinct ordered local endpoint pairs within six steps 2744
+Pairs of locked sites checked against common neighbors 2450
+Omission bounds checked 92327
+Local rule checks passed.

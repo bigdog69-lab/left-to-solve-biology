@@ -1,0 +1,47 @@
+Previous SHA256 a34f0f2e0b71e8c4f0a3bf8c9babb0339ba4d516fd6ba5360a6a1ae079fc24d3
+Revised SHA256 a95de4ce75f83240cae2c9138cebb77a5233a85df74ef07ae5a975b4652b1d94
+Alternative SHA256 d5af17f612f7e6a0528cf8b25942581f24d90435a426c68c22f5322e196d8ed7
+SHA256 d5af17f612f7e6a0528cf8b25942581f24d90435a426c68c22f5322e196d8ed7
+Row-mask checks 20480 single-site neighbor masks 100
+Heights [2, 3, 4, 5, 6, 7, 8, 9, 10]
+Half checks 34508 actual Q19 branches 25953 inside 13001 opposite 12952
+Retained position domains 2439582
+All true local subsets retained.
+Group 31 16 12 stride 8 100993 124657
+narrow 20965 20965 0 cpu 6.779
+narrow 1750175 1750175 17186 cpu 13.738
+narrow 3127215 3127215 40047 cpu 21.454
+narrow after branching 124
+narrow done 4103510 4103510 56962 cpu 26.829
+Previous families 445356 represented 16116614 packed 10186553 raw 87394689 assembled 4103510 late 56962 CPU 26.829
+narrow 20060 20060 0 cpu 7.016
+narrow 1793122 1793122 17592 cpu 12.404
+narrow 3116082 3116082 42897 cpu 19.821
+narrow after branching 124
+narrow done 3995592 3995592 56924 cpu 25.218
+Alternative families 439228 represented 16053401 packed 9646084 raw 87394689 assembled 3995592 late 56924 CPU 25.218
+narrow 20817 20817 0 cpu 5.758
+narrow 1759722 1759722 17612 cpu 12.611
+narrow 3114657 3114657 42303 cpu 19.903
+narrow after branching 124
+narrow done 4062771 4062771 56917 cpu 24.689
+Revised families 443054 represented 16036419 packed 10076966 raw 87394689 assembled 4062771 late 56917 CPU 24.689
+narrow 20817 20817 0 cpu 4.48
+narrow 1759722 1759722 17612 cpu 9.759
+narrow 3114657 3114657 42303 cpu 15.158
+narrow after branching 124
+narrow done 4062771 4062771 56917 cpu 18.986
+Revised families 443054 represented 16036419 packed 10076966 raw 87394689 assembled 4062771 late 56917 CPU 18.986
+narrow 20060 20060 0 cpu 5.436
+narrow 1793122 1793122 17592 cpu 11.988
+narrow 3116082 3116082 42897 cpu 20.51
+narrow after branching 124
+narrow done 3995592 3995592 56924 cpu 25.575
+Alternative families 439228 represented 16053401 packed 9646084 raw 87394689 assembled 3995592 late 56924 CPU 25.575
+narrow 20965 20965 0 cpu 5.669
+narrow 1750175 1750175 17186 cpu 11.232
+narrow 3127215 3127215 40047 cpu 17.682
+narrow after branching 124
+narrow done 4103510 4103510 56962 cpu 21.593
+Previous families 445356 represented 16116614 packed 10186553 raw 87394689 assembled 4103510 late 56962 CPU 21.593
+Repeated counts agree. Fixed sample only.
