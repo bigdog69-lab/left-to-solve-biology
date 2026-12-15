@@ -1,0 +1,8 @@
+Linux x86_64 Python 3.12.16 NumPy 2.3.5
+run.py SHA256 891571c3db39e15daddc15aa6d7b91eaa2a481da2506d9ee28caf11ec3550637
+unshare, default timeout 600 s, 1 CPU, address space limit 2147483648 bytes
+run: exit 0 after 164 s (unshare sandbox)
+certified: the run's interval [48, 49] lies inside the claimed [48, 49] (exact rational comparison)
+needs review: problems/hp-2d-square-benchmark-100mers.json states no machine-readable target, so nothing here checks that the claim answers the problem; a maintainer decides
+Wall 164.647 s   user 156.782 s   system 2.236 s   maxrss 423976 KiB
+Exit 3

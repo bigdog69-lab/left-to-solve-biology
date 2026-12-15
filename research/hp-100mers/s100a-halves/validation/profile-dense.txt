@@ -1,0 +1,40 @@
+s100a-classes SHA256 003275a2e1a6189a1840b19047e1a90a9cdbb6a554dca9b1a5afef1c77837bbc
+s100a-halves SHA256 a34f0f2e0b71e8c4f0a3bf8c9babb0339ba4d516fd6ba5360a6a1ae079fc24d3
+Group 28 14 13
+Group 31 15 12
+Group 35 17 10
+Group 38 19 9
+Shared generation CPU 28.406
+Prior version
+narrow 30579 30579 0 cpu 4.188
+narrow 1710437 1710437 17649 cpu 11.004
+narrow 3216201 3216201 30507 cpu 16.211
+narrow 4383090 4383090 44073 cpu 20.987
+narrow 5989745 5989745 60056 cpu 32.583
+narrow 7473591 7473591 76438 cpu 37.309
+narrow 8752919 8752919 97254 cpu 42.554
+narrow 10034822 10034822 108935 cpu 52.29
+narrow 11333592 11333592 127806 cpu 57.71
+narrow 12649813 12649813 136088 cpu 63.527
+narrow after branching 229
+narrow done 13249152 13249152 143863 cpu 66.381
+Nonempty families 1504605 represented pairs 50650051
+Raw pairs 239561311 packed passes 32960262 CPU 66.381 maxrss KiB 818456
+CPU by phase score=11.031 word_late=32.310 late=8.173 place=0.973 other=13.894
+New version
+narrow 26059 26059 0 cpu 4.096
+narrow 1661720 1661720 19375 cpu 10.27
+narrow 3055745 3055745 35252 cpu 14.793
+narrow 4324864 4324864 45135 cpu 22.496
+narrow 5854628 5854628 65273 cpu 28.46
+narrow 7115040 7115040 90526 cpu 34.108
+narrow 8359582 8359582 100682 cpu 42.422
+narrow 9757487 9757487 125719 cpu 48.618
+narrow 11059046 11059046 135320 cpu 54.002
+narrow after branching 229
+narrow done 11475916 11475916 142368 cpu 55.862
+Nonempty families 1419817 represented pairs 44320343
+Raw pairs 239561311 packed passes 28454953 CPU 55.862 maxrss KiB 818456
+CPU by phase score=10.694 word_late=24.726 late=8.073 place=0.707 other=11.663
+Percent reductions for packed passes, assembled, preliminary, late, CPU 13.67 13.38 13.38 1.04 15.85
+Comparison of samples only. No global interval.

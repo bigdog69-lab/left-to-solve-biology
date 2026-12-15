@@ -1,0 +1,14 @@
+Candidate SHA256 a34f0f2e0b71e8c4f0a3bf8c9babb0339ba4d516fd6ba5360a6a1ae079fc24d3
+Full search timed out. Reduced interval 48 to 49 reproduced in 164.647 seconds. Review required.
+Direct placement checked 1087195 changed canonical boards with multiplicity.
+dense raw pairs 239561311 mean CPU seconds 66.457 64.4215 reduction percent 3.06
+benchmark raw pairs 35332053 mean CPU seconds 29.4775 32.3785 reduction percent -9.84
+families 762949 723597 reduction percent 5.16
+represented 319499979 275740014 reduction percent 13.7
+packed 207614928 173641890 reduction percent 16.36
+assembled 79276891 66580320 reduction percent 16.02
+Final placement counts 2589 2589 common 2589
+Group 38 19 9 with 1763851224 raw pairs, earlier revised run CPU seconds 281.266
+Paired prior and repeat CPU seconds 304.508 280.203 reduction percent 7.98
+Timed square phase CPU seconds 302.436
+The partial audits leave 53 complete groups outstanding. No global exact Python interval.
