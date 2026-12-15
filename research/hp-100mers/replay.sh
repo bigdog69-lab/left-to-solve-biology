@@ -69,3 +69,7 @@ if [[ "$mode" == wide-a || "$mode" == all ]]; then
     check_scan 243365158764 ./aw4 1 22 "$threads"
     echo 'S100a supplementary case finished. 11 by 11 excluded at 49.'
 fi
+if [[ "$mode" == all ]]; then
+    THREADS="$threads" bash "$here/round2/replay.sh" scan
+    echo 'All six scans finished. Maximum contacts are 48 for S100a and 50 for S100b.'
+fi

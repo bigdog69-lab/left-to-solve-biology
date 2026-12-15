@@ -1,6 +1,6 @@
-# Remaining 49-contact search
+# Development of the 49-contact search
 
-This directory is experimental. None of its results are needed for the upper bound of 49 on S100a or the exact S100b result. A negative partial run cannot exclude 49.
+The [round two report](../round2/README.md) supersedes this development log. The completed run uses the graph generator and the general filter in this directory, plus a new scanner. The notes below describe the earlier pilot. None of its results are needed for the upper bound of 49 on S100a or the exact S100b result. A negative partial run cannot exclude 49.
 
 ## Row count
 
@@ -21,7 +21,7 @@ g++ -std=gnu++17 -O3 -march=native -fopenmp -DAFILT "$ROOT/followup/scan49.cpp" 
 ./scan49 1 22 8 0 1000
 ```
 
-The last two arguments give the first job and exclusive end. Omitting both requests all jobs. Reuse the same graph, source and executable for every shard. The order is deterministic. The scanner skips p < 22 because that case was completed separately. It prints any walk found with the word SOLUTION. Validate any such walk independently using the Python scorer. Review these experimental filters before relying on a future negative run.
+The last two arguments give the first job and exclusive end. Omitting both requests all jobs. Reuse the same graph, source and executable for every shard. The order is deterministic. The scanner skips p < 22 because that case was completed separately. It prints any walk found with the word SOLUTION. Validate any such walk independently using the Python scorer. See the [source review](../round2/narrow.md) for the filters used by the completed replay.
 
 ## Local replacement checks
 
@@ -36,4 +36,4 @@ g++ -std=gnu++17 -O3 -march=native "$ROOT/followup/window47.cpp" -o w47
 
 ## Coverage of the development run
 
-The generator and independent graph reader agree on 446,006,231,418 paths. Jobs 0 through 3,999 of 2,797,363 were run with eight threads on GCC 14.2.0. The scanner visited 586,319,479 paths and found no walk. This covers only a small fraction of the remaining search. The job order is shuffled deterministically, and job sizes differ. A timing extrapolation from this sample would be unreliable. Do not infer that a 49-contact walk has been excluded.
+The generator and independent graph reader agree on 446,006,231,418 paths. Jobs 0 through 3,999 of 2,797,363 were run with eight threads on GCC 14.2.0. The scanner visited 586,319,479 paths and found no walk. This covers only a small fraction of the remaining search. The job order is shuffled deterministically, and job sizes differ. A timing extrapolation from this sample would be unreliable. The complete run is recorded separately in [round two](../round2/logs/).

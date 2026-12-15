@@ -1,0 +1,7 @@
+S100a 48 UUUUURURDDLDRRUUUURDDRRULUURRDRRURDDRDLLULLDRDRRDLLDDLULLURRULLLDDLDRRDDRRURRUURDDDRURULURRURULLDLU
+S100b 50 URRRDRUULLLURRRULLLURURDRUUURRRRDLDDDLUUULDDDDDDDDLDDRRUURRULLURRULLURRUUURDDDRUURDRDLDLDDDDDLUUUUU
+remaining set ('S100a', 19, 53, 9, 26) layouts, conflicts, triples (1234316, 1213310, 21006)
+remaining set ('S100b', 19, 54, 8, 28) layouts, conflicts, triples (288, 288, 0)
+remaining set ('S100a', 18, 52, 8, 25) layouts, conflicts, triples (1576, 1576, 0)
+Area-compatible partition summaries 93
+{"walk_contacts": [48, 50], "disconnected_upper_bounds": [48, 50]}

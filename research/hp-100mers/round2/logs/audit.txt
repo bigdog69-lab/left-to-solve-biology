@@ -1,0 +1,17 @@
+round2/logs/fast-0-200000.log [0, 200000) 31956743270 paths verified
+round2/logs/fast-200000-400000.log [200000, 400000) 31837170690 paths verified
+round2/logs/fast-400000-600000.log [400000, 600000) 31903294339 paths verified
+round2/logs/fast-600000-800000.log [600000, 800000) 31928141539 paths verified
+round2/logs/fast-800000-1000000.log [800000, 1000000) 31433408024 paths verified
+round2/logs/fast-1000000-1200000.log [1000000, 1200000) 32121195378 paths verified
+round2/logs/fast-1200000-1400000.log [1200000, 1400000) 31651398562 paths verified
+round2/logs/fast-1400000-1600000.log [1400000, 1600000) 31478165693 paths verified
+round2/logs/fast-1600000-1800000.log [1600000, 1800000) 32894550948 paths verified
+round2/logs/fast-1800000-2000000.log [1800000, 2000000) 31866578926 paths verified
+round2/logs/fast-2000000-2200000.log [2000000, 2200000) 32023982120 paths verified
+round2/logs/fast-2200000-2400000.log [2200000, 2400000) 31339234727 paths verified
+round2/logs/fast-2400000-2600000.log [2400000, 2600000) 31595432614 paths verified
+round2/logs/fast-2600000-2797363.log [2600000, 2797363) 31976934588 paths verified
+2797363 / 2797363 jobs, 446006231418 / 446006231418 paths
+94986668712 canonical, 9527045 final calls, 0 successful placements.
+All recorded shard ranges and path totals agree.

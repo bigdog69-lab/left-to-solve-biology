@@ -1,0 +1,2 @@
+22788 walks, 154060 orientations and shifts, 24600 distinct H masks, 54752 degree >=3 Q, 143940 adjacent Q, 145064 exact Q branching, max contacts 48, 0 at least 49
+147224 short sweep controls

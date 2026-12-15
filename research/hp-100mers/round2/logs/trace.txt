@@ -1,0 +1,1 @@
+22788 walks, 154060 boards, 147224 active, 1472240 preserved domains, 24600 distinct boards
