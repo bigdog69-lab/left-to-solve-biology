@@ -1,0 +1,1 @@
+'HHRaw.fold_from_arcs' depends on axioms: [propext, Classical.choice, Quot.sound]
