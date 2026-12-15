@@ -1,6 +1,6 @@
 # Hodgkin–Huxley fold in Lean
 
-**Status on 14 December 2026** — The kernel checks `HHFold.classify : HHFold.Validation → HHFold.Target` and additional reductions from local flight data. A proof of `HHFold.Validation` remains open. The unconditional physical fold therefore remains open in Lean. The only axioms used by the implication are `propext`, `Classical.choice` and `Quot.sound`.
+This subpackage proves the conditional analytic implication `HHFold.classify : HHFold.Validation → HHFold.Target`. The [full proof](../README.md) supplies the physical and numerical data.
 
 ## Scope
 
@@ -27,7 +27,7 @@ The local count concerns firing orbits with one rising section state, in the nei
 
 [HHFoldJets.lean](HHFoldJets.lean) proves `HHJet.spectrum`, obtaining all 18 final boxes from the local differential enclosures, the shooting equations and the trial ball. [HHFoldMixed.lean](HHFoldMixed.lean) reduces the quadratic forcing to the mixed derivatives used in the augmented shooting equations. [HHFoldVoltage.lean](HHFoldVoltage.lean) derives the omitted voltage derivatives from the crossing condition in the terminal tube.
 
-## Exact remaining interface
+## Interface of the analytic subpackage
 
 Within this analytic subpackage the shortest interface is `HHShooting.classify_arcs` in [HHFoldArcSmooth.lean](HHFoldArcSmooth.lean). It directly derives `HHFold.Target` from `HHShooting.ArcBounds A R`. The general `HHFold.classify` uses [Validation](HHFoldPhysical.lean) and [CertifiedBounds](../cert/HHCombined.lean) instead. Both specify the physical flight conditions in [ArcPhysical](HHFoldFlights.lean). For the shorter interface, supply arc maps A and a linear preconditioner R satisfying the following.
 

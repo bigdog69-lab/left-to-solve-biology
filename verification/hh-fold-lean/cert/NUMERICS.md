@@ -2,7 +2,7 @@
 
 ## Status
 
-The strongest Lean result is `HHRaw.fold_from_arcs` in [HHFinal.lean](HHFinal.lean). It takes four explicit hypotheses about a family of 48 elementary arc maps and concludes [HHFold.Target](../analytic/HHFoldClassification.lean). **The physical fold is still conditional in Lean.** All 383 preconditioner rows and all 48 propagation steps have kernel proofs. The remaining proof must connect the arc values, derivatives and trajectory enclosures to the actual Hodgkin–Huxley equations.
+The shooting subpackage proves `HHRaw.fold_from_arcs` in [HHFinal.lean](HHFinal.lean). This theorem takes four explicit hypotheses about 48 elementary arc maps and concludes [HHFold.Target](../analytic/HHFoldClassification.lean). The [flow package](../flow/README.md) derives the hypotheses from the physical equations and the verified integration tables.
 
 ## Replaying Lean
 
@@ -32,12 +32,12 @@ The maximum row sum is bounded by 174324252 / 2⁶⁴, less than 10⁻¹¹. The 
 
 ## Scope of the conclusion
 
-The four remaining obligations in `HHRaw.LocalInputs A` are as follows.
+The four interface obligations in `HHRaw.LocalInputs A` are as follows.
 
 1. Prove the individual maps jointly C² in current and state at every point of the shooting ball. The 48th map includes the time of the rising crossing. The earlier 47 maps use fixed durations.
 2. At the trial center prove 382 real inequalities for each arc's output and transported tangent relative to the following node. [HHCenter.lean](HHCenter.lean) handles the exact normalization separately.
 3. Over the ball prove 1,902 local derivative enclosures in [HHAssembly.lean](HHAssembly.lean). Node zero has 4 input directions including current and 4 outputs. The 46 interior nodes have 5 inputs and 4 outputs each. The last has 5 inputs and 3 outputs. For each pair, bound both the first derivative and the mixed second derivative with the stored tangent. The total is 2 × (16 + 46 × 20 + 15). The kernel derives every remaining entry of the full matrix and every return-jet bound from these and the tube properties.
-4. At any zero in the ball, prove [NodeSteps](../analytic/HHFoldMicrosteps.lean) in the required local neighborhoods. It supplies the actual ODE trajectories, rising and noncrossing tests, and event condition for the elementary steps. The actual solutions and tube estimates remain open.
+4. At any zero in the ball, prove [NodeSteps](../analytic/HHFoldMicrosteps.lean) in the required local neighborhoods. It supplies the actual ODE trajectories, rising and noncrossing tests, and event condition for the elementary steps. The flow package checks these solutions and tube estimates.
 
 [HHArcResidual.lean](HHArcResidual.lean) differentiates the 383 equations. [HHSupport.lean](HHSupport.lean) and [HHAssembly.lean](HHAssembly.lean) handle incidence, linking coefficients, zeros, repeated tangent inputs and normalization. [HHLookup.lean](HHLookup.lean) and [HHReuse.lean](HHReuse.lean) recover all required local jet boxes from the same columns. [RAW-NOTES.md](RAW-NOTES.md) details the sparse integer computation. [The analytic notes](../analytic/README.md) cover the jet propagation, physical return and branch classification.
 
@@ -51,4 +51,4 @@ python3.12 -I replay_inputs.py /path/to/run.py
 
 The comparison covers every trial coordinate, raw center entry, sparse derivative coefficient, and preconditioner entry. It checks all 383 residual upper bounds and 146,689 preconditioned derivative bounds. It also checks all 48 local derivative panels, all 48 mixed derivative and tangent panels, the propagated data and all 18 spectral boxes. The matrix, quadratic direction and current boxes are deliberately padded by 2⁻³⁴ for direct propagation. The three tangent boxes retain the original endpoints.
 
-This is a transcription and provenance test outside Lean. Its output cannot establish the remaining ODE estimates.
+This is a transcription and provenance test outside Lean. Its output cannot establish the ODE estimates.
