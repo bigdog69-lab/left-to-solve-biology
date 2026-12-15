@@ -1,0 +1,53 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'Bio.perfect_phylogeny_local_obstructions_four_states.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bio.perfect_phylogeny_local_obstructions_four_states.finite_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bio.perfect_phylogeny_local_obstructions_four_states.seven_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bio.perfect_phylogeny_local_obstructions_four_states.eight_full' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bio.perfect_phylogeny_local_obstructions_four_states.exact_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bio.perfect_phylogeny_local_obstructions_four_states.compatible_iff_tree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bio.perfect_phylogeny_local_obstructions_four_states.bounded_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bio.perfect_phylogeny_local_obstructions_four_states.four_state_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bio.perfect_phylogeny_local_obstructions_four_states.Binary.compatible_iff_shape' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bio.perfect_phylogeny_local_obstructions_four_states.Cover.eight_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bio.perfect_phylogeny_local_obstructions_four_states.Cover.twelve_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bio.perfect_phylogeny_local_obstructions_four_states.threshold_from_covers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bio.perfect_phylogeny_local_obstructions_four_states.Binary.compute_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bio.perfect_phylogeny_local_obstructions_four_states.Binary.search_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bio.perfect_phylogeny_local_obstructions_four_states.Binary.obstruction_iff_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bio.perfect_phylogeny_local_obstructions_four_states.Cover.obstruction_relabel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bio.perfect_phylogeny_local_obstructions_four_states.Cover.MinimalCover.branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bio.perfect_phylogeny_local_obstructions_four_states.compatible_iff_resolved' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
