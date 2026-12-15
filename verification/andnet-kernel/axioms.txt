@@ -5,3 +5,13 @@ Mon Dec 14 19:01:43 EST 2026
 'Eleven.two_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
 Mon Dec 14 19:02:04 EST 2026
 'Bio.AndNet.current_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElevenQuadSAT.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eleven.lastPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eleven.of_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eleven.one_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElevenFiveSAT.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eleven.lifts115' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElevenFiveSAT.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eleven.minimum_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bio.AndNet.exact_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bio.and_net_no_local_negative_cycle_no_fixed_point_min_dimension.proof' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -3,6 +3,7 @@
 import argparse
 import concurrent.futures as futures
 import os
+import hashlib
 import pathlib
 import re
 import subprocess
@@ -15,6 +16,12 @@ ROOT = pathlib.Path(__file__).resolve().parent
 def dependencies(targets):
     """Collect the modules selected for this run. Only flat local imports are used."""
     graph = {}
+    manifest = {}
+    for line in (ROOT / 'SHA256SUMS').read_text('ascii').splitlines():
+        digest, filename = line.split()
+        if filename in manifest or not re.fullmatch('[a-f0-9]{64}', digest):
+            raise ValueError('invalid hash entry for ' + filename)
+        manifest[filename] = digest
     pending = targets.copy()
     while pending:
         mod = pending.pop()
@@ -24,7 +31,12 @@ def dependencies(targets):
             raise ValueError('expected a module name without .lean, got ' + mod)
         path = ROOT / (mod + '.lean')
         deps = set()
-        for line in path.read_text('utf-8').splitlines():
+        if not path.is_file():
+            raise FileNotFoundError(f'{path.name} is missing. Unpack all .tar.xz parts first.')
+        data = path.read_bytes()
+        if hashlib.sha256(data).hexdigest() != manifest.get(path.name):
+            raise ValueError('source checksum mismatch for ' + path.name)
+        for line in data.decode('utf-8').splitlines():
             match = re.fullmatch(r'import\s+([a-zA-Z][a-zA-Z0-9_]*)\s*', line)
             if match:
                 deps.add(match[1])
@@ -53,6 +65,14 @@ def replay(targets, workers, out):
         if p.stdout:
             print(p.stdout, end='', flush=True)
         p.check_returncode()
+        if 'declaration uses ' in p.stdout and 'sorry' in p.stdout:
+            raise RuntimeError(f'placeholder in {mod}')
+        if mod == 'Exact':
+            for name in ['Bio.AndNet.exact_minimum',
+                         'Bio.and_net_no_local_negative_cycle_no_fixed_point_min_dimension.proof']:
+                expected = f"'{name}' depends on axioms: [propext, Classical.choice, Quot.sound]"
+                if expected not in re.sub(r'\n +', ' ', p.stdout).splitlines():
+                    raise RuntimeError(f'axiom audit missing or unexpected for {name}')
         return f'{mod}: {time.monotonic() - started:.1f}s'
 
     done = set()
@@ -74,7 +94,7 @@ def replay(targets, workers, out):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('modules', nargs='*', default=['Small'], help='top-level module names')
+    ap.add_argument('modules', nargs='*', default=['Exact'], help='top-level module names')
     ap.add_argument('-j', '--jobs', type=int, default=2, help='concurrent Lean processes')
     ap.add_argument('--output', type=pathlib.Path, help='new directory for compiled modules')
     args = ap.parse_args()
