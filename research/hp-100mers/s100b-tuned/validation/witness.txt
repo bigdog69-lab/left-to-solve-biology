@@ -1,0 +1,2 @@
+Upstream S100b matches, 100 distinct sites, 56 H sites
+Adjacent H pairs 89 consecutive H pairs 39 contacts 50

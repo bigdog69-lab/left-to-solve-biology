@@ -1,0 +1,14 @@
+S100b Python evidence on the author's fork
+https://github.com/bigdog69-lab/left-to-solve-biology/actions/runs/49573917564/job/152646715272
+Pull request in the upstream project
+https://github.com/lefttosolve-bio/left-to-solve-biology/pull/921
+
+The fork-only draft used the head and base of the upstream submission.
+The fork's check workflow completed successfully. The draft was closed
+without merging. The lines below are an excerpt from the evidence job.
+This run does not provide upstream approval.
+
+2026-12-15T15:17:56.1391859Z HEAD is now at 5cc5f5d Merge 78bfd307208e6724fb2fec17ac700a9736ba08ca into 40df138ebc9826807c54e5fa3d291dab0bddc7f5
+2026-12-15T15:26:05.0583894Z run: exit 0 after 489 s (docker sandbox)
+2026-12-15T15:26:05.0585120Z certified: the run's interval [50, 50] lies inside the claimed [50, 50] (exact rational comparison)
+2026-12-15T15:26:05.0586774Z needs review: problems/hp-2d-square-benchmark-100mers.json states no machine-readable target, so nothing here checks that the claim answers the problem; a maintainer decides

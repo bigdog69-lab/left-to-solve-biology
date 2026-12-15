@@ -1,0 +1,2 @@
+Both files agree with the upstream S100a sequence and printed witness.
+100 distinct sites, 55 H, 87 adjacent HH pairs, 39 bonded, 48 contacts

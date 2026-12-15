@@ -1,0 +1,31 @@
+Witness passed all eight orientations
+compact 13298 distinct H layouts, 358860 checks
+perturb 1725 distinct H layouts, 37278 checks
+Orientation classes 2420000
+Extra reflection field 629268 survivors 53653
+Packed comparisons 629268 survivors 99577
+Window cases 10000 survivors 6082
+Preliminary and late layouts 35192
+check_placement.py
+Verified 32 walks, 6 impossible boards and input checks
+check_late.py
+Checked 6508 distinct H layouts, including 256 with a remote P
+check_square.py
+(19010, 349477, [92696, 704, 1252])
+Varying projection heights
+height 11 checked 315
+height 13 checked 1245
+height 17 checked 6508
+Checked 6508 distinct H layouts, with 282 remote P cases across height groups
+Hamiltonian layouts 3996
+A E pairs cut+edge quotas symmetry_ties assembled
+28 14 409600 27253 2951 1851 831
+29 14 409600 26929 2762 0 1469
+29 15 409600 29554 2690 0 1729
+31 15 409600 16968 1702 21 1013
+31 16 409600 18236 2108 28 1273
+34 17 409600 14398 1700 0 921
+36 18 409600 11063 971 0 562
+40 20 409600 14254 1533 0 903
+44 22 409600 38016 2876 0 1787
+totals 3686400 196671 19293 1900 10488

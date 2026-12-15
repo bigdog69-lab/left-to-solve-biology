@@ -1,0 +1,4 @@
+Linux x86_64 Python 3.12.16 NumPy 2.3.5
+run.py SHA256 568589760df2e806bb106fa844e587a2a507694f16bd02367a70c89c3a0ccfd4
+emulated time budget 600 s, 1 CPU, address space limit 2147483648 bytes
+Wall 536.459 s   user 528.759 s   system 4.954 s   maxrss 954560 KiB   exit 0
