@@ -1,0 +1,19 @@
+s100a-cuts SHA256 4072dbc0b6f0385fc42f2486309bc6b1dc1ea5ca91313d8ace029b0807e3f61c
+s100a-families SHA256 e1ab191af1544f4118e1ae6d25b6819db3f663334b9082cf75a0ffaeb9389bac
+Shared generation CPU 28.923
+narrow 11 2 0 cpu 0.019
+narrow 959745 796129 25364 cpu 12.456
+narrow 1987845 1596679 62044 cpu 27.767
+narrow after branching 25
+narrow done 2365492 1844315 82452 cpu 37.658
+Nonempty families 2091118 represented pairs 7840621
+Raw pairs 35332053 packed passes 4912548 CPU 37.658 maxrss KiB 824780
+narrow 11 2 0 cpu 0.025
+narrow 973073 812314 8405 cpu 12.953
+narrow 1942563 1532685 14289 cpu 24.692
+narrow after branching 25
+narrow done 2171715 1679890 17944 cpu 33.17
+Nonempty families 1503081 represented pairs 6339112
+Raw pairs 35332053 packed passes 4444773 CPU 33.17 maxrss KiB 824780
+Percent reductions for packed passes, assembled, preliminary, late, CPU 9.52 8.19 8.92 78.24 11.92
+Comparison of samples only. No global interval.

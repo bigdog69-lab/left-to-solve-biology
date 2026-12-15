@@ -1,0 +1,10 @@
+SHA256 e1ab191af1544f4118e1ae6d25b6819db3f663334b9082cf75a0ffaeb9389bac
+Dense group 28 14 13 545782 19736918 63466 300752 0
+Dense group 31 15 12 580575 20823622 78683 384205 0
+Dense group 35 17 10 419661 11510605 62055 262422 0
+Dense group 38 19 9 261790 6116398 36180 137527 0
+Stride 64 families 1968717 represented 7122082 rejected families 465636 rejected pairs 782970 member passes among rejected 0
+Stride 64 all-fail families 515291 all-fail pairs 991765 member passes 4444773
+Stride 8 families 1807808 represented 58187543 rejected families 240384 rejected pairs 1084906 member passes among rejected 0
+Stride 8 all-fail families 281642 all-fail pairs 1493942 member passes 36919277
+Rechecked both samples. No global interval.

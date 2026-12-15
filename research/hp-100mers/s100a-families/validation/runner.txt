@@ -1,0 +1,7 @@
+Linux x86_64 Python 3.12.16 NumPy 2.3.5
+run.py SHA256 e1ab191af1544f4118e1ae6d25b6819db3f663334b9082cf75a0ffaeb9389bac
+unshare, default timeout 600 s, 1 CPU, address space limit 2147483648 bytes
+run: exit 124 after 600 s (unshare sandbox)
+not reproduced: the program did not finish within 600 s
+Wall 600.050 s   user 594.940 s   system 3.565 s   maxrss 837680 KiB
+Exit 1
