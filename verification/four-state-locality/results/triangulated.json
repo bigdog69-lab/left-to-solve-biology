@@ -1,0 +1,232 @@
+{
+  "taxa": 12,
+  "states_at_most": 4,
+  "shapes_checked": 37,
+  "subset_decisions": 4736,
+  "compatible": 2615,
+  "lower_bound_checked": true,
+  "shapes": [
+    {
+      "shape": 0,
+      "orbit": 466,
+      "subset_decisions": 128,
+      "compatible": 128
+    },
+    {
+      "shape": 1,
+      "orbit": 2215,
+      "subset_decisions": 128,
+      "compatible": 128
+    },
+    {
+      "shape": 2,
+      "orbit": 3485,
+      "subset_decisions": 128,
+      "compatible": 44
+    },
+    {
+      "shape": 3,
+      "orbit": 3517,
+      "subset_decisions": 128,
+      "compatible": 128
+    },
+    {
+      "shape": 4,
+      "orbit": 4808,
+      "subset_decisions": 128,
+      "compatible": 128
+    },
+    {
+      "shape": 5,
+      "orbit": 6423,
+      "subset_decisions": 128,
+      "compatible": 30
+    },
+    {
+      "shape": 6,
+      "orbit": 6853,
+      "subset_decisions": 128,
+      "compatible": 96
+    },
+    {
+      "shape": 7,
+      "orbit": 6853,
+      "subset_decisions": 128,
+      "compatible": 32
+    },
+    {
+      "shape": 8,
+      "orbit": 5493,
+      "subset_decisions": 128,
+      "compatible": 128
+    },
+    {
+      "shape": 9,
+      "orbit": 10003,
+      "subset_decisions": 128,
+      "compatible": 50
+    },
+    {
+      "shape": 10,
+      "orbit": 11296,
+      "subset_decisions": 128,
+      "compatible": 27
+    },
+    {
+      "shape": 11,
+      "orbit": 12366,
+      "subset_decisions": 128,
+      "compatible": 56
+    },
+    {
+      "shape": 12,
+      "orbit": 10154,
+      "subset_decisions": 128,
+      "compatible": 35
+    },
+    {
+      "shape": 13,
+      "orbit": 12366,
+      "subset_decisions": 128,
+      "compatible": 29
+    },
+    {
+      "shape": 14,
+      "orbit": 12366,
+      "subset_decisions": 128,
+      "compatible": 96
+    },
+    {
+      "shape": 15,
+      "orbit": 12366,
+      "subset_decisions": 128,
+      "compatible": 56
+    },
+    {
+      "shape": 16,
+      "orbit": 9776,
+      "subset_decisions": 128,
+      "compatible": 72
+    },
+    {
+      "shape": 17,
+      "orbit": 18370,
+      "subset_decisions": 128,
+      "compatible": 128
+    },
+    {
+      "shape": 18,
+      "orbit": 18370,
+      "subset_decisions": 128,
+      "compatible": 128
+    },
+    {
+      "shape": 19,
+      "orbit": 19675,
+      "subset_decisions": 128,
+      "compatible": 66
+    },
+    {
+      "shape": 20,
+      "orbit": 19675,
+      "subset_decisions": 128,
+      "compatible": 68
+    },
+    {
+      "shape": 21,
+      "orbit": 17948,
+      "subset_decisions": 128,
+      "compatible": 96
+    },
+    {
+      "shape": 22,
+      "orbit": 17948,
+      "subset_decisions": 128,
+      "compatible": 68
+    },
+    {
+      "shape": 23,
+      "orbit": 19675,
+      "subset_decisions": 128,
+      "compatible": 80
+    },
+    {
+      "shape": 24,
+      "orbit": 19675,
+      "subset_decisions": 128,
+      "compatible": 80
+    },
+    {
+      "shape": 25,
+      "orbit": 19675,
+      "subset_decisions": 128,
+      "compatible": 45
+    },
+    {
+      "shape": 26,
+      "orbit": 19675,
+      "subset_decisions": 128,
+      "compatible": 24
+    },
+    {
+      "shape": 27,
+      "orbit": 35679,
+      "subset_decisions": 128,
+      "compatible": 128
+    },
+    {
+      "shape": 28,
+      "orbit": 28661,
+      "subset_decisions": 128,
+      "compatible": 38
+    },
+    {
+      "shape": 29,
+      "orbit": 35679,
+      "subset_decisions": 128,
+      "compatible": 96
+    },
+    {
+      "shape": 30,
+      "orbit": 35679,
+      "subset_decisions": 128,
+      "compatible": 72
+    },
+    {
+      "shape": 31,
+      "orbit": 29280,
+      "subset_decisions": 128,
+      "compatible": 34
+    },
+    {
+      "shape": 32,
+      "orbit": 31380,
+      "subset_decisions": 128,
+      "compatible": 40
+    },
+    {
+      "shape": 33,
+      "orbit": 56976,
+      "subset_decisions": 128,
+      "compatible": 34
+    },
+    {
+      "shape": 34,
+      "orbit": 56976,
+      "subset_decisions": 128,
+      "compatible": 66
+    },
+    {
+      "shape": 35,
+      "orbit": 56976,
+      "subset_decisions": 128,
+      "compatible": 25
+    },
+    {
+      "shape": 36,
+      "orbit": 45708,
+      "subset_decisions": 128,
+      "compatible": 36
+    }
+  ]
+}
