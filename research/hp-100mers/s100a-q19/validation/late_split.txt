@@ -1,0 +1,9 @@
+SHA256 05117617b81a5334c1953bc414a0816f4dc00a2c050b64ae28490672de1aae8c
+square (18, 331122) 620c671a6823274828493317a4b6677b384719293ff95502f8ff0bda1b9c7490
+disabled packed survivors 9149 after general refinement 0
+enabled packed survivors 472 after general refinement 0
+Identical indices after refinement. No successful placements.
+narrow (18, 450610) 8f01bde976ecd1cbc8b29516ef2b147a009063fed88ef26752999c030429045c
+disabled packed survivors 10097 after general refinement 0
+enabled packed survivors 1700 after general refinement 0
+Identical indices after refinement. No successful placements.

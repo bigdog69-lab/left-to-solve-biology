@@ -1,0 +1,31 @@
+s100a-families SHA256 e1ab191af1544f4118e1ae6d25b6819db3f663334b9082cf75a0ffaeb9389bac
+s100a-q19 SHA256 05117617b81a5334c1953bc414a0816f4dc00a2c050b64ae28490672de1aae8c
+No early split SHA256 eb403c208c0461c13cedd86c58280c17c285a1f8ec72ed199ca4cde6ac654068
+Shared generation CPU 34.818
+Prior version
+narrow 11 2 0 cpu 0.018
+narrow 973073 812314 8405 cpu 13.34
+narrow 1942563 1532685 14289 cpu 27.244
+narrow after branching 25
+narrow done 2171715 1679890 17944 cpu 32.843
+Nonempty families 1503081 represented pairs 6339112
+Raw pairs 35332053 packed passes 4444773 CPU 32.843 maxrss KiB 822332
+New version
+narrow 11 2 0 cpu 0.015
+narrow 964895 795278 5947 cpu 13.725
+narrow 1908606 1502196 15137 cpu 27.793
+narrow after branching 25
+narrow done 2094775 1621570 17932 cpu 33.988
+Nonempty families 1465552 represented pairs 6095041
+Raw pairs 35332053 packed passes 4280827 CPU 33.988 maxrss KiB 822332
+New version with early split disabled
+narrow 11 2 0 cpu 0.013
+narrow 973073 812314 8405 cpu 12.334
+narrow 1942563 1532685 14289 cpu 22.936
+narrow after branching 25
+narrow done 2171715 1679890 17944 cpu 28.676
+Nonempty families 1503081 represented pairs 6339112
+Raw pairs 35332053 packed passes 4444773 CPU 28.676 maxrss KiB 822332
+Percent reductions vs no early split 3.69 3.54 3.47 0.07 -18.53
+Percent reductions for packed passes, assembled, preliminary, late, CPU 3.69 3.54 3.47 0.07 -3.49
+Comparison of samples only. No global interval.

@@ -1,0 +1,5 @@
+SHA256 05117617b81a5334c1953bc414a0816f4dc00a2c050b64ae28490672de1aae8c
+Group 38 19 9 upper 193701 lower 1672366
+disabled families 812148 represented 399401446 packed 256976301 assembled 97631055 CPU 53.543 maxrss KiB 1012872
+enabled families 752911 represented 308530679 packed 200982208 assembled 76480791 CPU 70.584 maxrss KiB 1012872
+Stopped before complete-board screening and placement. No global interval.

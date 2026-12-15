@@ -1,0 +1,15 @@
+Program SHA256 e1ab191af1544f4118e1ae6d25b6819db3f663334b9082cf75a0ffaeb9389bac
+Program SHA256 05117617b81a5334c1953bc414a0816f4dc00a2c050b64ae28490672de1aae8c
+Frame 9 14 changes 0 layouts 10388 passing 10388 domain sets 117439
+Frame 9 14 changes 1 layouts 10388 passing 5973 domain sets 86759
+Frame 9 14 changes 2 layouts 10388 passing 3954 domain sets 65845
+Frame 9 14 changes 3 layouts 10388 passing 2809 domain sets 52536
+Frame 11 11 changes 0 layouts 9480 passing 9480 domain sets 104323
+Frame 11 11 changes 1 layouts 9480 passing 5652 domain sets 79858
+Frame 11 11 changes 2 layouts 9480 passing 3986 domain sets 63896
+Frame 11 11 changes 3 layouts 9480 passing 3002 domain sets 53078
+Frame 7 18 changes 0 layouts 704 passing 704 domain sets 7732
+Frame 7 18 changes 1 layouts 704 passing 352 domain sets 5049
+Frame 7 18 changes 2 layouts 704 passing 214 domain sets 3586
+Frame 7 18 changes 3 layouts 704 passing 140 domain sets 2754
+All per-round masks, active layout indices and final decisions matched.
