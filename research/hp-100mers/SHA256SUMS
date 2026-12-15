@@ -1,4 +1,4 @@
-2137383ec8a709169f5d89502f659e3ec21dec7d9903a9e205d63ba71264c835  ./README.md
+c23c13bd05efba932ebdea00dcad3d859b7e5dd9c653e4d48f0ffc99af5cbd5e  ./README.md
 045bc9c776cf903cc3220a3420ea865516d99c4b159bd983db0508b7ad279ede  ./controls.sh
 82e109d868efe7cc65ffb3d9a3f43d5d7aa2373a6a3b96c9ce169821e7db656f  ./docs/disconnected.md
 4d663ac18a8ff88c307c0904fba2c37e342adc9051724590d522e7814e8c2f39  ./docs/domains.md
@@ -118,6 +118,20 @@ bfc04ebbf9b74098b2b5bc1cdf2d1d95735c1f69a55f0f3399a7bb6b3f16ad88  ./s100b-fast/s
 9cb57fae47ef4a8817c1749bbe8211ef1dcc59ea1507c3225d4ee63cbc9ae92b  ./s100b-fast/traversal.md
 f1007b559006ae32be81ea3a0b95c37aa190d5e69798ce35af6666d72d226193  ./s100b-fast/v2.h
 0fe1520ab86b798793fb3c4af941a03cc6a5848fb469b8fc3275171da3125461  ./s100b-fast/v2.md
+2f1a830b5b5446729692d0f97956cf803d480df8aec00eaa0474ce9df545d254  ./s100b-perimeter/README.md
+90209a3c4cd01744b1c3f419c2323d2253d9a05bcb7f2e06b98709c98ccef4d4  ./s100b-perimeter/candidate/README.md
+7148763a7b289e5ce902a863294ac9ad181b513bfd60ed5a0272c381ab83621e  ./s100b-perimeter/candidate/claim.json
+081edbc26ff94b63602e981f59b43307bce39c85c7ea350e238b8f5ec5a40559  ./s100b-perimeter/candidate/run.py
+7918e9f6f5237cf275a5f8d04b8e713bd820f263362ab906dcca071b57c9f18b  ./s100b-perimeter/validation/benchmark.py
+d8c5e29daf38ed6cb235bd1e8ae1e8827a4ae9b20de825e8643e53233066c715  ./s100b-perimeter/validation/check_families.py
+4f74fb59b21679bf3bda21df910f9c2a98de7e9221a546cdabcadc196e7a3db6  ./s100b-perimeter/validation/claim.txt
+a5f4f3102624ee8db2766ed0398063b207630de6cde82aa64fe68ab759f4ad10  ./s100b-perimeter/validation/controls.py
+b78cd351b0ba1484328ecb547c0e584e609a1416d19b8042763e0d590abfaa72  ./s100b-perimeter/validation/controls.txt
+82152bc316c826ee0758d979a68b6f5fa632d78867e500bc4e40fc9e6cfc02ed  ./s100b-perimeter/validation/format.txt
+21eace15e448f548ce2173c5fab866af40a32ff2cd2d54878a66751893d5deec  ./s100b-perimeter/validation/join_controls.py
+c25f0bf89e49ffb79d1a8dcfa39d8fbce102531453408b4aea83cbc9d7fb74c4  ./s100b-perimeter/validation/output.txt
+63572c8ba991894aa486463c3c7f49e7bc8a3eb848d0fc2fcb50361a0618fbc6  ./s100b-perimeter/validation/score_controls.py
+4b15ae912d79921a7f738d24454885b5853472b9716ca04bfa2df5d40d31297b  ./s100b-perimeter/validation/timing.txt
 8d5b79b0b566b22b099ddc1492785af7cfa03b1efc490e03018f8e746aef96ed  ./s100b-python/README.md
 c7d3ff8b8e6bd5ec88b432b94dbc1b5a8f0a4e421932600bc914b2e2d683f5bb  ./s100b-python/candidate/README.md
 7148763a7b289e5ce902a863294ac9ad181b513bfd60ed5a0272c381ab83621e  ./s100b-python/candidate/claim.json

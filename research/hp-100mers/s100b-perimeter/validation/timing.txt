@@ -1,0 +1,6 @@
+Linux x86_64 Python 3.12.16 NumPy 2.3.5
+run.py SHA256 081edbc26ff94b63602e981f59b43307bce39c85c7ea350e238b8f5ec5a40559
+emulated time budget 600 s, 1 CPU, address space limit 2147483648 bytes
+At the 600 s limit the run was still in progress. Continuing to measure the full search.
+Last output at limit cut 36 16 12511673 4395551348 461694738 21982031749 461694738 cpu 597.946
+Wall 827.677 s   user 820.352 s   system 5.044 s   maxrss 1003104 KiB   exit 0
