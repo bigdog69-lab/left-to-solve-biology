@@ -1,0 +1,13 @@
+SHA256 d08dccf671c34b4d31f4ab66bd53f97a616f0975f682a0124266ffcfcd290d1e
+Group 31 15 12 stride 8 batches with at least one scheduled entry 13 entries 197133 scheduled before preliminary tests 129627
+Trial 0 sweeps accepted 55419 CPU 1.8125
+Trial 0 table accepted 55395 CPU 1.568
+Trial 1 table accepted 55395 CPU 1.9485
+Trial 1 sweeps accepted 55419 CPU 1.654
+Trial 2 sweeps accepted 55419 CPU 1.4504
+Trial 2 table accepted 55395 CPU 1.2199
+Trial 3 table accepted 55395 CPU 1.3438
+Trial 3 sweeps accepted 55419 CPU 1.4606
+Median sweeps CPU 1.5573
+Median table CPU 1.4559
+Timed the entire half scorer on these batches only. No pair generation or placement.

@@ -1,0 +1,6 @@
+SHA256 d08dccf671c34b4d31f4ab66bd53f97a616f0975f682a0124266ffcfcd290d1e
+_diff_colors sites 192 ordered distinct pairs 3532 masks 5 weight 2
+_sep sites 192 ordered distinct pairs 6264 masks 6 weight 3
+Table bytes 264
+Scheduling classes 16 counts per class 3
+Combined table data bytes 18360

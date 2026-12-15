@@ -1,0 +1,16 @@
+SHA256 d08dccf671c34b4d31f4ab66bd53f97a616f0975f682a0124266ffcfcd290d1e
+Group 31 15 12 stride 8 100993 124657
+sweeps raw 84454645 packed 11626722 accepted in selected batches 55419
+table raw 84454645 packed 11615559 accepted in selected batches 55395
+Half entries removed 30 added 6
+removed packed pair differences 13167
+removed 7236 4676 0 cpu 0.004
+removed after branching 0
+removed done 7236 4676 3 cpu 0.082
+removed direct placements 7236 successful 0
+added packed pair differences 2004
+added 1194 994 0 cpu 0.001
+added after branching 0
+added done 1194 994 33 cpu 0.054
+added direct placements 1194 successful 0
+No differing pair yielded a counterexample. Sample only.

@@ -1,0 +1,6 @@
+Reference scorer with revised endpoint and distance tests
+SHA256 b62e3dee1021abf03afdc9d6e93aa1ae5129f09bfec7e7a95d5802d0b94cbae6
+Candidate scorer
+SHA256 d08dccf671c34b4d31f4ab66bd53f97a616f0975f682a0124266ffcfcd290d1e
+Equal decisions and score vectors 81920 accepted 26293
+Equal branch sites, eligibility, domains, exterior flags and costs 135192 live 56973

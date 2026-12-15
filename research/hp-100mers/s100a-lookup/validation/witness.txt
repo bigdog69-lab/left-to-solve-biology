@@ -1,0 +1,5 @@
+SHA256 d08dccf671c34b4d31f4ab66bd53f97a616f0975f682a0124266ffcfcd290d1e
+Row-mask checks 20480 single-site neighbor masks 100
+Heights [2, 3, 4, 5, 6, 7, 8, 9, 10]
+Half checks 34508 actual Q19 branches 25953 inside 13001 opposite 12952
+Retained position domains 2439582

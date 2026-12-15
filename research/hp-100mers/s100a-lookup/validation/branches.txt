@@ -1,0 +1,10 @@
+SHA256 d08dccf671c34b4d31f4ab66bd53f97a616f0975f682a0124266ffcfcd290d1e
+Group 28 14 13 counters 47985 136515 88731 8578 2251 7112 30044 16863 15432
+Group 31 15 12 counters 48461 138839 90064 9206 2252 7004 29999 16202 16049
+Group 35 17 10 counters 28378 79791 52394 5348 1013 4375 17642 9549 9106
+Group 38 19 9 counters 16095 42844 29329 2621 463 2597 10414 6129 4748
+Nonempty families 1504605 represented pairs 50650051
+Half entries 140919 branches 397989 live 260518
+Rejected 25753 local only 5979 opposite only 21088 either 88099
+Single live local site 48743 multiple 45335
+Repeated half entries are counted in each class. No member pairs generated.

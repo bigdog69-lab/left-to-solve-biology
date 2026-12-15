@@ -1,0 +1,16 @@
+Program SHA256 05117617b81a5334c1953bc414a0816f4dc00a2c050b64ae28490672de1aae8c
+Program SHA256 d08dccf671c34b4d31f4ab66bd53f97a616f0975f682a0124266ffcfcd290d1e
+Frame 9 14 changes 0 layouts 10388 before 10388 after 10388
+Frame 9 14 changes 1 layouts 10388 before 9964 after 9959
+Frame 9 14 changes 2 layouts 10388 before 10020 after 10016
+Frame 9 14 changes 3 layouts 10388 before 10115 after 10113
+Frame 11 11 changes 0 layouts 9480 before 9480 after 9480
+Frame 11 11 changes 1 layouts 9480 before 9126 after 9120
+Frame 11 11 changes 2 layouts 9480 before 9195 after 9191
+Frame 11 11 changes 3 layouts 9480 before 9255 after 9251
+Frame 7 18 changes 0 layouts 704 before 704 after 704
+Frame 7 18 changes 1 layouts 704 before 684 after 684
+Frame 7 18 changes 2 layouts 704 before 689 after 689
+Frame 7 18 changes 3 layouts 704 before 691 after 691
+Matched all 94 masks and decisions on 82288 layouts
+Prior survivors with restricted masks 192 removed 25
