@@ -1,0 +1,8 @@
+30460 walk visits, 413016 active cases, 10636 with remote P, 21356 distinct H boards, best 50
+30460 walk visits, 413016 active cases, 10636 with remote P, 21356 distinct H boards, best 50
+30460 walk visits, 413016 active cases, 10636 with remote P, 21356 distinct H boards, best 50, tested 2478096 envelopes
+0.137s 75M setup 33354 528
+Width 10 passed. Tested 20,036 row pairs, including 20035 legal pairs.
+1.124s 258M setup 7749 200
+Width 11 passed. Tested 20,036 row pairs, including 10070 legal pairs.
+19010 cores, 349477 marked sets, modes 92696 704 1252

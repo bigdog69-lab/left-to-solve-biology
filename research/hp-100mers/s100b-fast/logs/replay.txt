@@ -1,0 +1,88 @@
+ 3.12.16 14.2.0
+[0 s] python3 -I /tmp/hpc/gitwork/s100b-fast/../verify_splits.py
+S100a 48 UUUUURURDDLDRRUUUURDDRRULUURRDRRURDDRDLLULLDRDRRDLLDDLULLURRULLLDDLDRRDDRRURRUURDDDRURULURRURULLDLU
+S100b 50 URRRDRUULLLURRRULLLURURDRUUURRRRDLDDDLUUULDDDDDDDDLDDRRUURRULLURRULLURRUUURDDDRUURDRDLDLDDDDDLUUUUU
+remaining set ('S100a', 19, 53, 9, 26) layouts, conflicts, triples (1234316, 1213310, 21006)
+remaining set ('S100b', 19, 54, 8, 28) layouts, conflicts, triples (288, 288, 0)
+remaining set ('S100a', 18, 52, 8, 25) layouts, conflicts, triples (1576, 1576, 0)
+Area-compatible partition summaries 93
+{"walk_contacts": [48, 50], "disconnected_upper_bounds": [48, 50]}
+[8 s] g++ -std=gnu++17 -O3 -march=native -fopenmp /tmp/hpc/gitwork/s100b-fast/../tests/validate_graph.cpp -o readgraph
+[10 s] g++ -std=gnu++17 -O3 -march=native -fopenmp /tmp/hpc/gitwork/s100b-fast/../ref/dag.cpp -o dag
+[12 s] g++ -std=gnu++17 -O3 -march=native -fopenmp /tmp/hpc/gitwork/s100b-fast/narrow.cpp -o narrow
+[16 s] ./dag 0 22
+0.032349s states 33354 
+3.64661s DP states 1980755 work 67530299 min 19 
+12.8424s colored 5000000 2176119 24304144 11003681 394605 5162645 
+24.4222s colored 10000000 4718339 59420059 28125633 811699 13465840 
+39.8293s colored 15000000 7080234 99420315 46313883 1192148 22481193 
+58.1903s colored 20000000 9613988 144584664 67971385 1612650 33614217 
+79.5388s colored 25000000 12342285 193754776 92787425 2036729 45954104 
+89.4354s paths 179308362334 colored 27068407 13533406 215459783 104286269 2209979 51629393 
+[105 s] ../readgraph 0 22 10
+../dag0-22-10 paths 179308362334 #states 2209979 #arcs 51629392 max outdegree 994 row range 7..17
+[107 s] ./narrow 0 22 9
+cache 363.515 MB
+jobs 1333153 paths 179308362334 after 3.73062
+25000 of 1333153 in 9.44485 paths 3594626658 canonical 356162261 filtered 160487 passed 0
+50000 of 1333153 in 14.5678 paths 6994573106 canonical 746133730 filtered 255596 passed 0
+75000 of 1333153 in 20.2697 paths 10553747835 canonical 1158860655 filtered 451635 passed 0
+100000 of 1333153 in 25.5491 paths 14220935176 canonical 1537848910 filtered 644467 passed 0
+125000 of 1333153 in 30.0309 paths 17591046116 canonical 1897005101 filtered 751618 passed 0
+150000 of 1333153 in 33.9065 paths 20833169778 canonical 2268490515 filtered 947799 passed 0
+175000 of 1333153 in 37.7057 paths 24158204465 canonical 2627789983 filtered 1056644 passed 0
+200000 of 1333153 in 42.2635 paths 27537363291 canonical 3026803426 filtered 1189914 passed 0
+225000 of 1333153 in 46.6786 paths 31106041765 canonical 3395623757 filtered 1351756 passed 0
+250000 of 1333153 in 50.5998 paths 34482430921 canonical 3703927421 filtered 1451571 passed 0
+275000 of 1333153 in 54.4537 paths 37668124741 canonical 4022735961 filtered 1527031 passed 0
+300000 of 1333153 in 58.8432 paths 41126471366 canonical 4403342065 filtered 1671829 passed 0
+325000 of 1333153 in 62.4647 paths 44380661523 canonical 4690001100 filtered 1734282 passed 0
+350000 of 1333153 in 66.5689 paths 47727264439 canonical 5091658418 filtered 1987345 passed 0
+375000 of 1333153 in 70.6416 paths 51115922023 canonical 5418241282 filtered 2109747 passed 0
+400000 of 1333153 in 75.2059 paths 54455659859 canonical 5798228268 filtered 2255752 passed 0
+425000 of 1333153 in 78.902 paths 57651480514 canonical 6106559089 filtered 2368636 passed 0
+450000 of 1333153 in 82.8802 paths 61137612490 canonical 6467183326 filtered 2496031 passed 0
+475000 of 1333153 in 86.2822 paths 64468764166 canonical 6764273233 filtered 2590537 passed 0
+500000 of 1333153 in 89.7792 paths 67659704365 canonical 7063882676 filtered 2749866 passed 0
+525000 of 1333153 in 93.522 paths 71031751205 canonical 7425896963 filtered 2914436 passed 0
+550000 of 1333153 in 97.7542 paths 74435550539 canonical 7801116332 filtered 3085660 passed 0
+575000 of 1333153 in 102.1 paths 78006616381 canonical 8149275331 filtered 3173713 passed 0
+600000 of 1333153 in 106.048 paths 81380199199 canonical 8500133843 filtered 3270631 passed 0
+625000 of 1333153 in 109.874 paths 84589804455 canonical 8804053082 filtered 3391346 passed 0
+650000 of 1333153 in 114.341 paths 87830354473 canonical 9149573250 filtered 3536130 passed 0
+675000 of 1333153 in 117.901 paths 91065250181 canonical 9456657515 filtered 3648167 passed 0
+700000 of 1333153 in 122.077 paths 94478075000 canonical 9830189668 filtered 3824671 passed 0
+725000 of 1333153 in 126.456 paths 97888162508 canonical 10174147633 filtered 3963539 passed 0
+750000 of 1333153 in 130.406 paths 101177532348 canonical 10471643111 filtered 4076374 passed 0
+775000 of 1333153 in 134.316 paths 104471459948 canonical 10794143582 filtered 4201308 passed 0
+800000 of 1333153 in 138.222 paths 107815302693 canonical 11106586938 filtered 4340796 passed 0
+825000 of 1333153 in 142.38 paths 111274831632 canonical 11471997098 filtered 4560406 passed 0
+850000 of 1333153 in 146.13 paths 114423673157 canonical 11801211877 filtered 4750583 passed 0
+875000 of 1333153 in 149.405 paths 117606912620 canonical 12080055481 filtered 4837855 passed 0
+900000 of 1333153 in 153.156 paths 121004398728 canonical 12422574190 filtered 4968999 passed 0
+925000 of 1333153 in 156.971 paths 124453478022 canonical 12771642963 filtered 5053911 passed 0
+950000 of 1333153 in 160.344 paths 127542915444 canonical 13091119757 filtered 5139124 passed 0
+975000 of 1333153 in 164.065 paths 131079478826 canonical 13435495809 filtered 5244656 passed 0
+1000000 of 1333153 in 167.58 paths 134426024619 canonical 13778442594 filtered 5317717 passed 0
+1025000 of 1333153 in 170.926 paths 137669805752 canonical 14091210855 filtered 5415016 passed 0
+1050000 of 1333153 in 174.703 paths 141066224586 canonical 14409821202 filtered 5570803 passed 0
+1075000 of 1333153 in 178.249 paths 144372033108 canonical 14733375459 filtered 5687771 passed 0
+1100000 of 1333153 in 182.978 paths 147810396651 canonical 15130037034 filtered 5828819 passed 0
+1125000 of 1333153 in 187.108 paths 151156014142 canonical 15438965438 filtered 5949666 passed 0
+1150000 of 1333153 in 191.735 paths 154648544846 canonical 15802541155 filtered 6104595 passed 0
+1175000 of 1333153 in 196.012 paths 158107023769 canonical 16156197178 filtered 6219694 passed 0
+1200000 of 1333153 in 201.013 paths 161629134872 canonical 16592656961 filtered 6439919 passed 0
+1225000 of 1333153 in 204.576 paths 164799572575 canonical 16928600083 filtered 6535349 passed 0
+1250000 of 1333153 in 208.863 paths 168584643145 canonical 17329714210 filtered 6716901 passed 0
+1275000 of 1333153 in 211.934 paths 171666190371 canonical 17611876415 filtered 6799604 passed 0
+1300000 of 1333153 in 215.081 paths 174838312062 canonical 17905232300 filtered 6932035 passed 0
+1325000 of 1333153 in 218.643 paths 178110376547 canonical 18188866023 filtered 7019599 passed 0
+1333153 of 1333153 in 220.005 paths 179308362334 canonical 18310655164 filtered 7057630 passed 0
+[327 s] g++ -std=gnu++17 -O3 -march=native -fopenmp /tmp/hpc/gitwork/s100b-fast/square.cpp -o square
+[330 s] ./square
+N 956 edges 21309
+cumulative mode 0 leaves 290885712 canonical 203065455 placements 12970 solutions 0
+cumulative mode 1 leaves 292466184 canonical 204645927 placements 12970 solutions 0
+cumulative mode 2 leaves 306842784 canonical 219022527 placements 12970 solutions 0
+[342 s] S100b complete. Maximum 50.
+wall 342.168 s   user 1556.443 s   system 6.005 s   maxrss 969276 KiB   exit 0

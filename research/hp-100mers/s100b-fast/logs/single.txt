@@ -1,0 +1,57 @@
+ 3.12.16 14.2.0
+[0 s] python3 -I /tmp/hpc/gitwork/s100b-fast/../verify_splits.py
+S100a 48 UUUUURURDDLDRRUUUURDDRRULUURRDRRURDDRDLLULLDRDRRDLLDDLULLURRULLLDDLDRRDDRRURRUURDDDRURULURRURULLDLU
+S100b 50 URRRDRUULLLURRRULLLURURDRUUURRRRDLDDDLUUULDDDDDDDDLDDRRUURRULLURRULLURRUUURDDDRUURDRDLDLDDDDDLUUUUU
+remaining set ('S100a', 19, 53, 9, 26) layouts, conflicts, triples (1234316, 1213310, 21006)
+remaining set ('S100b', 19, 54, 8, 28) layouts, conflicts, triples (288, 288, 0)
+remaining set ('S100a', 18, 52, 8, 25) layouts, conflicts, triples (1576, 1576, 0)
+Area-compatible partition summaries 93
+{"walk_contacts": [48, 50], "disconnected_upper_bounds": [48, 50]}
+[10 s] g++ -std=gnu++17 -O3 -march=native -fopenmp /tmp/hpc/gitwork/s100b-fast/../tests/validate_graph.cpp -o readgraph
+[12 s] g++ -std=gnu++17 -O3 -march=native -fopenmp /tmp/hpc/gitwork/s100b-fast/../ref/dag.cpp -o dag
+[14 s] g++ -std=gnu++17 -O3 -march=native -fopenmp /tmp/hpc/gitwork/s100b-fast/join/paired.cpp -o narrow
+[20 s] ./dag 0 22
+0.042602s states 33354 
+5.24382s DP states 1980755 work 67530299 min 19 
+14.8812s colored 5000000 2176119 24304144 11003681 394605 5162645 
+28.2052s colored 10000000 4718339 59420059 28125633 811699 13465840 
+42.1329s colored 15000000 7080234 99420315 46313883 1192148 22481193 
+62.2191s colored 20000000 9613988 144584664 67971385 1612650 33614217 
+82.9328s colored 25000000 12342285 193754776 92787425 2036729 45954104 
+91.912s paths 179308362334 colored 27068407 13533406 215459783 104286269 2209979 51629393 
+[113 s] ../readgraph 0 22 10
+../dag0-22-10 paths 179308362334 #states 2209979 #arcs 51629392 max outdegree 994 row range 7..17
+[114 s] ./narrow
+179308362334 exp 179308362334 root 0 end 0
+join graph ready 2.41647 s
+22.6325 CPU s 100000 joins 14709113275 paths 35895964 canonical 119815 placements
+79.4351 CPU s 200000 joins 46451985882 paths 231338779 canonical 1058293 placements
+182.75 CPU s 300000 joins 93567326988 paths 606186507 canonical 3035793 placements
+239.485 CPU s 400000 joins 121470258151 paths 768578361 canonical 3817161 placements
+275.599 CPU s 500000 joins 138627210035 paths 848893792 canonical 4337541 placements
+293.514 CPU s 600000 joins 147640461957 paths 879628258 canonical 4544629 placements
+308.518 CPU s 700000 joins 153705352869 paths 908734376 canonical 4780345 placements
+331.985 CPU s 800000 joins 162578856586 paths 943258577 canonical 5136738 placements
+351.056 CPU s 900000 joins 168969812130 paths 966525607 canonical 5464470 placements
+359.212 CPU s 1000000 joins 171519788835 paths 974475324 canonical 5574918 placements
+369.716 CPU s 1100000 joins 174786650325 paths 984399879 canonical 5744033 placements
+373.754 CPU s 1200000 joins 175951478918 paths 986546797 canonical 5781799 placements
+376.616 CPU s 1300000 joins 176785473306 paths 988023186 canonical 5816272 placements
+380.87 CPU s 1400000 joins 177720604146 paths 990918261 canonical 5866342 placements
+382.622 CPU s 1500000 joins 178282333958 paths 991596268 canonical 5881004 placements
+383.671 CPU s 1600000 joins 178622824225 paths 991805097 canonical 5883452 placements
+384.43 CPU s 1700000 joins 178894381170 paths 991968381 canonical 5885982 placements
+385.045 CPU s 1800000 joins 179136910766 paths 992057122 canonical 5888385 placements
+385.291 CPU s 1900000 joins 179228046271 paths 992063750 canonical 5888597 placements
+385.467 CPU s 2000000 joins 179307547953 paths 992064898 canonical 5888607 placements
+385.492 CPU s 2003441 joins 179308362334 paths 992064898 canonical 5888607 placements
+Paired paths after successive reductions 74555363680 17476068739 4092129310
+S100b narrow exclusion completed.
+[501 s] g++ -std=gnu++17 -O3 -march=native -fopenmp /tmp/hpc/gitwork/s100b-fast/square.cpp -o square
+[505 s] ./square
+N 956 edges 21309
+cumulative mode 0 leaves 290885712 canonical 203065455 placements 12970 solutions 0
+cumulative mode 1 leaves 292466184 canonical 204645927 placements 12970 solutions 0
+cumulative mode 2 leaves 306842784 canonical 219022527 placements 12970 solutions 0
+[520 s] S100b complete. Maximum 50.
+wall 520.297 s   user 514.477 s   system 3.785 s   maxrss 776312 KiB   exit 0
