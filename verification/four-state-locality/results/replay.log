@@ -1,0 +1,16 @@
+Checked 9 SHA-256 source pins.
+Six-leaf control ('witness', 1, (17, 10, 4, 32))
+Eight-leaf search ('excluded', 11, 11154, 54)
+shape-0.txt NONE 76 34 2795 245
+shape-1.txt NONE 328 139 2795 245
+shape-2.txt NONE 337 140 2795 245
+shape-3.txt NONE 514 198 2795 245
+nontrivial dual searches 511
+
+Starting full 12-leaf run.
+2203493 pivot orbits, 1916109 nontrivial cover checks
+4736 triangulation checks, 2615 compatible
+Replay agrees with the reference.
+12 taxa. 2,203,493 pivot orbits, 1,916,109 nontrivial covers. All 37 shapes agree with the pinned reference.
+Independent sampled decisions agree on 4,736 subsets. 2,615 are compatible.
+All requested searches passed.
