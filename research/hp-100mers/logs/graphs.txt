@@ -1,0 +1,5 @@
+../dag1-21-10 paths 11812478024 #states 818799 #arcs 11250255 max outdegree 884 row range 7..15
+../dag0-22-10 paths 179308362334 #states 2209979 #arcs 51629392 max outdegree 994 row range 7..17
+../dag0-22-11 paths 98939939182 #states 1115792 #arcs 16229185 max outdegree 282 row range 6..17
+../dag1-22-11 paths 244707377050 #states 1808257 #arcs 28811280 max outdegree 296 row range 6..17
+../dagp1-22-11 paths 243365158764 #states 1804871 #arcs 28762719 max outdegree 290 row range 6..17

@@ -1,0 +1,54 @@
+S100a 48 UUUUURURDDLDRRUUUURDDRRULUURRDRRURDDRDLLULLDRDRRDLLDDLULLURRULLLDDLDRRDDRRURRUURDDDRURULURRURULLDLU
+S100b 50 URRRDRUULLLURRRULLLURURDRUUURRRRDLDDDLUUULDDDDDDDDLDDRRUURRULLURRULLURRUUURDDDRUURDRDLDLDDDDDLUUUUU
+remaining set ('S100a', 19, 53, 9, 26) layouts, conflicts, triples (1234316, 1213310, 21006)
+remaining set ('S100b', 19, 54, 8, 28) layouts, conflicts, triples (288, 288, 0)
+remaining set ('S100a', 18, 52, 8, 25) layouts, conflicts, triples (1576, 1576, 0)
+Area-compatible partition summaries 93
+{"walk_contacts": [48, 50], "disconnected_upper_bounds": [48, 50]}
+A  PPPPPPHQHHPPPPPHHHQHHHHHQHHPPPPHHPPHHQHHHHHQHHHHHHHHHHQHHQHHHHHHHPPPPPPPPPPPHHHHHHHPPHQHHHPPPPPPHQHH 
+End [100] 0 1
+Solo [7, 86, 97] 2 1
+Plain [17, 21, 22, 23, 40, 41, 42, 46, 47, 48, 49, 50, 51, 52, 53, 60, 61, 62, 63, 64, 78, 79, 80, 81, 82, 89] 13 13
+Regular [10, 16, 27, 32, 33, 36, 65, 77, 83, 90] 5 5
+Flank [9, 18, 20, 24, 26, 37, 39, 43, 45, 54, 59, 88, 99] 7 6
+PairFlank [56, 57] 1 1
+Q [8, 19, 25, 38, 44, 87, 98] 3 4
+PairQ [55, 58] 1 1
+MiddleQ [] 0 0
+P [1, 2, 3, 4, 5, 6, 11, 12, 13, 14, 15, 28, 29, 30, 31, 34, 35, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 84, 85, 91, 92, 93, 94, 95, 96] 18 18
+start 55 PairQ
+start 86 Solo
+start 97 Solo
+start 7 Solo
+start 38 Q
+start 44 Q
+start 19 Q
+start 25 Q
+start 77 Regular
+absent [1, 2, 3, 4, 5, 6, 11, 12, 13, 14, 15, 28, 29, 30, 31, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 91, 92, 93, 94, 95, 96]
+QHQ: 0
+B  PPPHHPPHHHHPPHHHQHHQHHQHHHHPPPPPPPPHHHHHHPPHHHHHHPPPPPPPPPHQHHQHHHHHHHHHHHPPHHHQHHQHPPHQHHHPPPPPPHHH 
+End [100] 0 1
+Solo [59, 84, 87] 2 1
+Plain [9, 10, 15, 25, 26, 37, 38, 39, 40, 45, 46, 47, 48, 65, 66, 67, 68, 69, 70, 71, 72, 73, 78, 90, 99] 13 12
+Regular [4, 5, 8, 11, 14, 27, 36, 41, 44, 49, 74, 77, 91, 98] 7 7
+Flank [16, 24, 64, 79, 89] 2 3
+PairFlank [18, 19, 21, 22, 61, 62, 81, 82] 4 4
+Q [88] 0 1
+PairQ [17, 23, 60, 63, 80, 83] 4 2
+MiddleQ [20] 0 1
+P [1, 2, 3, 6, 7, 12, 13, 28, 29, 30, 31, 32, 33, 34, 35, 42, 43, 50, 51, 52, 53, 54, 55, 56, 57, 58, 75, 76, 85, 86, 92, 93, 94, 95, 96, 97] 18 18
+start 84 Solo
+start 59 Solo
+start 20 MiddleQ
+start 98 Regular
+start 36 Regular
+absent [1, 2, 3, 28, 29, 30, 31, 32, 33, 34, 35, 50, 51, 52, 53, 54, 55, 56, 57, 58, 92, 93, 94, 95, 96, 97]
+QHQ: 0
+A 792 passed
+B 1728 passed
+1763 distinct altered S100b boards accepted
+22788 valid walks; 51772 distinct translated/oriented boards passed both filters.
+22788 walks A 105676 B 71976
+boards 16 mask checks 1088
+22788 valid walks; 51772 distinct translated/oriented boards passed both filters.
