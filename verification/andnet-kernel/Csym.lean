@@ -1,0 +1,66 @@
+import Tsym0
+import Tsym1
+import Tsym2
+import Tsym3
+import Tsym4
+import Tsym5
+import Tsym6
+import Tsym7
+import Tsym8
+import Tsym9
+import Tsym10
+import Tsym11
+import Tsym12
+import Tsym13
+import Tsym14
+import Tsym15
+import Tsym16
+import Tsym17
+import Tsym18
+import Tsym19
+import Tsym20
+import Tsym21
+import Tsym22
+import Tsym23
+import Tsym24
+import Tsym25
+import Tsym26
+import Tsym27
+import Tsym28
+import Tsym29
+import Tsym30
+import Tsym31
+import Tsym32
+import Tsym33
+import Tsym34
+import Tsym35
+import Tsym36
+import Tsym37
+import Tsym38
+import Tsym39
+import Tsym40
+import Tsym41
+import Tsym42
+import Tsym43
+import Tsym44
+import Tsym45
+import Tsym46
+import Tsym47
+import Tsym48
+import Tsym49
+import Tsym50
+import Tsym51
+import Tsym52
+import Tsym53
+import Tsym54
+import Tsym55
+import Tsym56
+import Tsym57
+import Tsym58
+namespace Five.sym
+set_option maxHeartbeats 0
+theorem all : Span false db 1 84084 :=
+  (fuse (fuse (fuse (fuse (fuse Tsym0 (fuse Tsym1 Tsym2)) (fuse (fuse Tsym3 Tsym4) (fuse Tsym5 Tsym6))) (fuse (fuse Tsym7 (fuse Tsym8 Tsym9)) (fuse (fuse Tsym10 Tsym11) (fuse Tsym12 Tsym13)))) (fuse (fuse (fuse Tsym14 (fuse Tsym15 Tsym16)) (fuse (fuse Tsym17 Tsym18) (fuse Tsym19 Tsym20))) (fuse (fuse (fuse Tsym21 Tsym22) (fuse Tsym23 Tsym24)) (fuse (fuse Tsym25 Tsym26) (fuse Tsym27 Tsym28))))) (fuse (fuse (fuse (fuse Tsym29 (fuse Tsym30 Tsym31)) (fuse (fuse Tsym32 Tsym33) (fuse Tsym34 Tsym35))) (fuse (fuse (fuse Tsym36 Tsym37) (fuse Tsym38 Tsym39)) (fuse (fuse Tsym40 Tsym41) (fuse Tsym42 Tsym43)))) (fuse (fuse (fuse Tsym44 (fuse Tsym45 Tsym46)) (fuse (fuse Tsym47 Tsym48) (fuse Tsym49 Tsym50))) (fuse (fuse (fuse Tsym51 Tsym52) (fuse Tsym53 Tsym54)) (fuse (fuse Tsym55 Tsym56) (fuse Tsym57 Tsym58))))))
+theorem impossible (t : Table) (g : GoodNet 5 t) (h : Branch false t) : False :=
+  contradiction (k := 84083) all (by decide +kernel) (by decide +kernel) t g h
+end Five.sym

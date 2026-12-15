@@ -1,0 +1,7 @@
+Mon Dec 14 19:01:43 EST 2026
+'TenQuadSAT.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eleven.onlyEleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eleven.bracket11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eleven.two_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+Mon Dec 14 19:02:04 EST 2026
+'Bio.AndNet.current_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
