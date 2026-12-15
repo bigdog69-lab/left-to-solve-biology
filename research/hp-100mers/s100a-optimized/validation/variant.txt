@@ -1,0 +1,16 @@
+SHA256 404882de043491e8b22ce77ede37e7dde0cdecf26f6bdb337392f51f4b91386a
+Witness passed all eight orientations
+narrow 122 70 0 cpu 22.143
+sampled groups 25 raw pairs so far 8699850 cpu 30.252 maxrss 826720
+sampled groups 50 raw pairs so far 18518838 cpu 40.248 maxrss 826720
+sampled groups 75 raw pairs so far 25221626 cpu 47.713 maxrss 826720
+sampled groups 100 raw pairs so far 29918817 cpu 53.543 maxrss 826720
+sampled groups 125 raw pairs so far 32731526 cpu 57.396 maxrss 826720
+sampled groups 150 raw pairs so far 34598305 cpu 60.76 maxrss 826720
+sampled groups 175 raw pairs so far 35124865 cpu 61.877 maxrss 826720
+sampled groups 200 raw pairs so far 35292531 cpu 62.371 maxrss 826720
+sampled groups 225 raw pairs so far 35324787 cpu 62.584 maxrss 826720
+sampled groups 245 raw pairs 35326188 packed passes 12011628 cpu 62.752 maxrss 826720
+narrow after branching 27
+narrow done 5177739 3809828 55336 cpu 62.996
+Systematic sampling complete, no interval reported cpu 63.303 maxrss 826720

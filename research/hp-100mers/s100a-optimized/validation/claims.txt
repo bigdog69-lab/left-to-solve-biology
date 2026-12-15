@@ -1,0 +1,8 @@
+bound49
+certified: the run's interval [48, 49] lies inside the claimed [48, 49] (exact rational comparison)
+needs review: problems/hp-2d-square-benchmark-100mers.json states no machine-readable target, so nothing here checks that the claim answers the problem; a maintainer decides
+Exit 3
+combined
+certified: the run's interval [48, 49] lies inside the claimed [48, 49] (exact rational comparison)
+needs review: problems/hp-2d-square-benchmark-100mers.json states no machine-readable target, so nothing here checks that the claim answers the problem; a maintainer decides
+Exit 3

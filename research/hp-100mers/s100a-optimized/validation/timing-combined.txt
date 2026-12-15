@@ -1,0 +1,4 @@
+Linux x86_64 Python 3.12.16 NumPy 2.3.5
+Program SHA256 8ae75fd78b5b5717d4ed99105b801511e29df87b74939bddcd14d16a39bc2421
+1 CPU, address space limit 2147483648 bytes, monitoring 600 s
+Wall 440.540 s   user 403.518 s   system 7.637 s   maxrss 420584 KiB   exit 0

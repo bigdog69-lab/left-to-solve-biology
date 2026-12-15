@@ -1,0 +1,5 @@
+table 7.634 s build 35.920 s peak 825940 KiB records 99574231
+19a10d98b038079b86bdc6f283331a4306e3a74fc289fd54711f803a1fdf444a ee7ae0fbef72d34b35a27c9e0443ceace2027f8297d0b150f01fac38bbe9ad56
+table 11.069 s build 31.931 s peak 825940 KiB records 99574231
+19a10d98b038079b86bdc6f283331a4306e3a74fc289fd54711f803a1fdf444a ee7ae0fbef72d34b35a27c9e0443ceace2027f8297d0b150f01fac38bbe9ad56
+Same complete cost table and all stored half-layout records.

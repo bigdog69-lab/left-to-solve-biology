@@ -1,0 +1,12 @@
+bound49.txt
+All 206 groups agree with the 21-budget census. 3723144419 pre-score pairs.
+perimeter totals 2466248 914258783 643349815 3723144419 643349815 4956678 143901699 3723144419 225017640 67505653 108503172 41821243
+narrow done 387421465 73664991 11945 cpu 502.015
+elapsed CPU seconds 512.193
+{"interval": ["48", "49"]}
+combined.txt
+All 206 groups agree with the 21-budget census. 3723144419 pre-score pairs.
+narrow after branching 7
+narrow done 129699734 73561707 11945 cpu 399.435
+elapsed CPU seconds 410.925
+{"interval": ["48", "49"]}

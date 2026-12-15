@@ -1,0 +1,32 @@
+Witness passed all eight orientations
+Every witness symmetry and translation 184
+Distinct additional known-valid H layouts 64
+Prior negative placement fixtures 22
+Bad inputs rejected
+compact 13000 distinct H layouts, 350490 checks
+perturb 610 distinct H layouts, 14130 checks
+Packed fields 15 prepacked False pairs 1221269 survivors 156013
+Packed fields 15 prepacked True pairs 1221269 survivors 156013
+preliminary 36676 / 36676
+late 36676 / 36676
+preliminary 9480 / 9480
+late 9480 / 9480
+height 11 walks 4240
+height 13 walks 19692
+height 15 walks 21663
+height 18 walks 22154
+Unique input walks fitting the frame 22154 total projections 67749
+geometrically admissible controls 46
+store [8190503 7155563]
+groups 40 required halves 91 scalar summaries 1200
+28 14 13 589824 46951 4085 0 2318
+28 14 14 589824 51058 4217 0 2333
+31 15 11 589824 21865 1985 5 1157
+31 15 12 589824 22603 2271 24 1413
+31 16 12 589824 24047 2211 19 1333
+31 16 13 589824 23375 2349 0 1412
+35 17 10 589824 23124 1878 0 1098
+36 18 9 589824 18975 1761 0 1027
+36 18 10 589824 24749 2075 0 1134
+totals 5308416 256747 22832 48 13225
+Budget 21 controls passed
