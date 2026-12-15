@@ -1,0 +1,4 @@
+Target metadata check only, independent of program execution
+Base commit 40df138ebc9826807c54e5fa3d291dab0bddc7f5
+against_target(claim, problem) returned 3
+needs review: problems/hp-2d-square-benchmark-100mers.json states no machine-readable target, so nothing here checks that the claim answers the problem; a maintainer decides

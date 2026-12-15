@@ -1,0 +1,10 @@
+check_graph.py
+paths tested 4218
+check_placement.py
+Verified 32 walks, 6 impossible boards and input checks
+check_front.py
+7700 distinct layouts, each with 16 exact and 16 uncertain seams
+check_late.py
+Checked 6508 distinct H layouts, including 256 with a remote P
+check_square.py
+(19010, 349477, [92696, 704, 1252])

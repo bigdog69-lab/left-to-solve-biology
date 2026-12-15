@@ -1,0 +1,48 @@
+(16, 14688, 1039438085, 62772648, 4322936, 1832, 68.2435, 542376)
+         4763666 function calls (3926559 primitive calls) in 68.244 seconds
+
+   Ordered by: cumulative time
+   List reduced from 443 to 56 due to restriction <'test_copy'>
+   List reduced from 56 to 38 due to restriction <38>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.096    0.096   68.218   68.218 test_copy.py:1159(check_boards)
+       86    0.099    0.001   30.184    0.351 test_copy.py:1163(finish)
+       86    0.130    0.002   27.052    0.315 test_copy.py:846(late)
+     3833    0.024    0.000   23.208    0.006 test_copy.py:1193(narrow_boards)
+     3833    0.872    0.000   22.883    0.006 test_copy.py:1807(all_joined)
+     1497    2.391    0.002   20.584    0.014 test_copy.py:1764(join_slices)
+      160    0.263    0.002   14.460    0.090 test_copy.py:823(_lf_arc)
+     3832    0.152    0.000   14.395    0.004 test_copy.py:576(preliminary)
+     1480    9.802    0.007   13.156    0.009 test_copy.py:1729(full_pairs)
+     1118    3.003    0.003   12.222    0.011 test_copy.py:638(_lf_roles)
+     3832    2.091    0.001    8.958    0.002 test_copy.py:485(_boundary)
+     3832    0.692    0.000    4.804    0.001 test_copy.py:479(_coarse)
+      160    3.496    0.022    4.791    0.030 test_copy.py:792(_lf_probe)
+    49816    3.090    0.000    4.105    0.000 test_copy.py:469(_count)
+      801    2.348    0.003    3.925    0.005 test_copy.py:762(_lf_unique)
+     1284    2.928    0.002    3.923    0.003 test_copy.py:728(_lf_sweep)
+    49192    2.429    0.000    3.482    0.000 test_copy.py:609(_lf_near)
+   105464    2.056    0.000    3.346    0.000 test_copy.py:628(_lf_count)
+     1832    0.167    0.000    3.010    0.002 test_copy.py:1002(place)
+840559/3484    2.278    0.000    2.752    0.001 test_copy.py:1090(dfs)
+     7664    2.048    0.000    2.428    0.000 test_copy.py:464(_two)
+     7664    1.915    0.000    2.131    0.000 test_copy.py:457(_degree)
+       46    0.203    0.004    2.060    0.045 test_copy.py:1666(metadata)
+     6708    0.230    0.000    2.042    0.000 test_copy.py:621(_lf_pair)
+    30168    1.498    0.000    2.023    0.000 test_copy.py:1747(row_at)
+    22992    1.963    0.000    1.963    0.000 test_copy.py:444(_near)
+       46    0.925    0.020    1.752    0.038 test_copy.py:1614(count_half_A)
+   200272    1.610    0.000    1.711    0.000 test_copy.py:603(_lf_down)
+    34677    1.526    0.000    1.662    0.000 test_copy.py:1663(relative)
+   200272    1.466    0.000    1.576    0.000 test_copy.py:597(_lf_up)
+    11180    1.297    0.000    1.511    0.000 test_copy.py:612(_lf_two)
+       46    1.092    0.024    1.391    0.030 test_copy.py:1552(halves)
+   129253    0.467    0.000    0.940    0.000 test_copy.py:631(_lf_any)
+     1118    0.037    0.000    0.872    0.001 test_copy.py:634(_lf_compress)
+    24596    0.062    0.000    0.780    0.000 test_copy.py:636(<genexpr>)
+    15328    0.527    0.000    0.596    0.000 test_copy.py:451(_pad)
+      801    0.140    0.000    0.551    0.001 test_copy.py:747(_lf_bundles)
+     2236    0.069    0.000    0.508    0.000 test_copy.py:624(_lf_step)
+
+

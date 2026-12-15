@@ -7,9 +7,11 @@
 | S100b | 50 | 51 | 50 | −50 |
 | S100a | 48 | 50 | 48 | −48 |
 
-These are local exhaustive-search results, pending external verification. They apply to the square-lattice model in the [Left to Solve problem](https://lefttosolve.com/biology/p/hp-2d-square-benchmark-100mers). The repository has a one-core, ten-minute Python runner. The full replay here uses C++17, OpenMP and AVX-512. It has not been accepted by that runner or formalized in Lean.
+These are local exhaustive-search results, pending external verification. They apply to the square-lattice model in the [Left to Solve problem](https://lefttosolve.com/biology/p/hp-2d-square-benchmark-100mers). The repository has a one-core, ten-minute Python runner. The original full replay uses C++17, OpenMP and AVX-512. It has not been accepted by that runner or formalized in Lean.
 
-The [new S100b replay](s100b-fast/README.md) took **461.485 seconds on one logical CPU** with a 2 GiB per-process address-space limit, including compilation. It uses native C++ and AVX-512. This is a local timing result. The standard project runner accepts Python submissions, and independent review remains open. Run `python3 -I s100b-fast/measure.py` from this directory. The [timed logs](s100b-fast/logs/fast.txt) include every stage. The table below preserves the earlier search counts for comparison.
+The [Python and NumPy implementation for S100b](s100b-python/README.md) now covers every branch. The [single-file candidate](s100b-python/candidate/run.py) exceeded 600 seconds locally. A separate [144-part check](s100b-python/validation/partitions.csv) reproduced the narrow search with 9,735.3 aggregate CPU seconds, excluding graph construction. The candidate passed the project's format check and remains development work on this fork.
+
+The [native S100b replay](s100b-fast/README.md) took **461.485 seconds on one logical CPU** with a 2 GiB per-process address-space limit, including compilation. It uses native C++ and AVX-512. This is a local timing result. The standard project runner accepts Python submissions, and independent review remains open. Run `python3 -I s100b-fast/measure.py` from this directory. The [timed logs](s100b-fast/logs/fast.txt) include every stage. The table below preserves the earlier search counts for comparison.
 
 The [S100a replay](round2/README.md) closes the one-contact gap left by the [first package](https://github.com/bigdog69-lab/left-to-solve-biology/tree/6b357c84ab9e6332191e721012f7617523ded9f7/research/hp-100mers). The two older walks attain 48 and 50 contacts. The combined searches exclude any improvement on either. Independent replication and project review are pending. S85 is outside this package.
 
