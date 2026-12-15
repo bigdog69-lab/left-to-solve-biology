@@ -1,0 +1,12 @@
+Completed 0 pairs 1060276828 cpu 1187.299 maxrss 600368
+Completed 1 pairs 1060276831 cpu 1136.71 maxrss 591020
+Completed 2 pairs 1060276829 cpu 1217.077 maxrss 593324
+Completed 3 pairs 1060276970 cpu 1172.525 maxrss 585452
+Completed 4 pairs 1060276859 cpu 1320.438 maxrss 595308
+Completed 5 pairs 1060276961 cpu 1324.086 maxrss 604004
+Completed 6 pairs 1060289828 cpu 1327.802 maxrss 591572
+Completed 7 pairs 1060276831 cpu 1359.059 maxrss 572468
+Completed 8 pairs 1060280136 cpu 1281.611 maxrss 574144
+Connected width seven only. All 195 groups, 9542508073 raw pairs.
+Assembled, preliminary, late, placement 1441544834 1151133274 26014923 12588
+Aggregate CPU seconds 11326.607

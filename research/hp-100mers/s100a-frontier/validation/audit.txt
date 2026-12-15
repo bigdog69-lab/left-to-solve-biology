@@ -1,0 +1,8 @@
+Upper population 45 through 54 groups 58 raw pairs 408048987
+Upper population 42 through 44 groups 32 raw pairs 2219029613
+Upper population 41 through 41 groups 12 raw pairs 1754288528
+Upper population 40 through 40 groups 10 raw pairs 2593275770
+Narrow groups covered 112 of 245
+Raw pair count 6974642898 of 145036294074
+Assembled, preliminary, late, placement 474129696 352762076 8251996 3828
+Upper populations 28 through 39 left by these runs. No global interval.

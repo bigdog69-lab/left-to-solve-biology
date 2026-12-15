@@ -1,0 +1,5 @@
+CPU 30.06 peak KiB 818856 records 99574231
+multiset ed7289757eafc87667234e31ae626e58cfccd81213526012a4b6b39c60fe5e78
+CPU 18.904 peak KiB 864480 records 99574231
+multiset ed7289757eafc87667234e31ae626e58cfccd81213526012a4b6b39c60fe5e78
+Identical counts and half multisets in every bucket.

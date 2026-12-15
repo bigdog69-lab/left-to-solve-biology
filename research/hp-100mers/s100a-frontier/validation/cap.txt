@@ -1,0 +1,3 @@
+valid walks 190216 comparisons, 190216 passed
+random boards 40960 comparisons, 40960 passed
+assembled boards 409545 comparisons, 187392 passed, 222153 rejected

@@ -1,0 +1,19 @@
+Python 3.12.16 NumPy 2.3.5 one CPU, 2 GiB address-space limit
+SHA256 8b228446f32b807391df6bcee7295d1e77ae97ceb9d76f4dcc985145fc64754c
+narrow 1 1 0 cpu 34.38
+cut 40 18 5 303 cpu 34.632
+cut 40 18 6 732485 cpu 34.972
+cut 40 19 6 61484865 cpu 49.547
+cut 40 19 7 291644643 cpu 117.521
+cut 40 20 7 890756628 cpu 474.665
+narrow 118772983 88340824 2361667 cpu 576.389
+cut 40 20 8 915634231 cpu 836.809
+cut 40 21 8 351487750 cpu 924.314
+cut 40 21 9 80365614 cpu 944.968
+cut 40 22 9 1168529 cpu 945.243
+cut 40 22 10 722 cpu 945.257
+narrow after branching 1921
+narrow done 203269696 153240162 4133538 cpu 947.84
+Complete for upper populations 40 through 40 only. No global interval.
+Groups 10 raw pairs 2593275770 packed passes 541772869
+Wall 955.047 CPU 948.092 maxrss KiB 1079232

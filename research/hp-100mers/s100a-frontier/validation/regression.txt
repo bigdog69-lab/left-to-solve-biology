@@ -1,0 +1,12 @@
+Rows (18, 331122) 620c671a6823274828493317a4b6677b384719293ff95502f8ff0bda1b9c7490
+word_late 8658 CPU 1.197
+After branching 0 CPU 1.526
+late 5353 CPU 2.411
+After branching 0 CPU 2.647
+Direct placement ruled out all 419 additional exclusions
+Rows (18, 450610) 8f01bde976ecd1cbc8b29516ef2b147a009063fed88ef26752999c030429045c
+word_late 8908 CPU 1.552
+After branching 0 CPU 1.887
+late 9368 CPU 3.109
+After branching 0 CPU 3.59
+Direct placement ruled out all 2998 additional exclusions
