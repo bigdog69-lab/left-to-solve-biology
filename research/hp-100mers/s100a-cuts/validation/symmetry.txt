@@ -1,0 +1,2 @@
+4 images per test, 65536 boundary tests, 19160 accepted, all matched
+8 images per test, 65536 boundary tests, 10131 accepted, all matched

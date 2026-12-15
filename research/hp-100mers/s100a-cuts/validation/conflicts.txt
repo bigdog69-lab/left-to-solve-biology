@@ -1,0 +1,2 @@
+Vertices 6 edge slots per pair 1 graphs 32768 cases 708608
+Vertices 4 edge slots per pair 2 graphs 4096 cases 40960

@@ -1,0 +1,3 @@
+Weighted decisions 256 of which passed 64
+Pairs of exact signed cut differences 2558
+All matched the scalar calculations

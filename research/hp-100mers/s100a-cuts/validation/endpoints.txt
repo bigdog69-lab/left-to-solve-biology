@@ -1,0 +1,2 @@
+Distinct same-color pairs at lattice distances through four and six 822 1372
+Second-fringe excursion shapes through length four 22

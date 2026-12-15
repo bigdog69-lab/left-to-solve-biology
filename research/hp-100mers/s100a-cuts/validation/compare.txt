@@ -1,0 +1,12 @@
+square (18, 331122) 620c671a6823274828493317a4b6677b384719293ff95502f8ff0bda1b9c7490
+old general 5353
+old packed 8658
+current packed 8784
+Direct placement rejected 412 new exclusions and 119 additional survivors
+Current survivors of last refinement 0 successful placements 0
+narrow (18, 450610) 8f01bde976ecd1cbc8b29516ef2b147a009063fed88ef26752999c030429045c
+old general 9368
+old packed 8908
+current packed 9532
+Direct placement rejected 2905 new exclusions and 531 additional survivors
+Current survivors of last refinement 0 successful placements 0
