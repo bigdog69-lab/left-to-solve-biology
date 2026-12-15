@@ -1,0 +1,20 @@
+SHA256 003275a2e1a6189a1840b19047e1a90a9cdbb6a554dca9b1a5afef1c77837bbc
+Gap 4 frame 9 14 color 0 all retained 12251 with excursions 844
+Gap 4 frame 9 14 color 1 all retained 12251 with excursions 844
+Gap 4 frame 11 11 color 0 all retained 11804 with excursions 800
+Gap 4 frame 11 11 color 1 all retained 11804 with excursions 800
+Gap 4 frame 7 18 color 0 all retained 11725 with excursions 932
+Gap 4 frame 7 18 color 1 all retained 11725 with excursions 932
+Gap 5 frame 9 14 color 0 all retained 31454 with excursions 2868
+Gap 5 frame 9 14 color 1 all retained 31454 with excursions 2868
+Gap 5 frame 11 11 color 0 all retained 30528 with excursions 2824
+Gap 5 frame 11 11 color 1 all retained 30148 with excursions 2600
+Gap 5 frame 7 18 color 0 all retained 29786 with excursions 3180
+Gap 5 frame 7 18 color 1 all retained 29786 with excursions 3180
+Gap 6 frame 9 14 color 0 all retained 82949 with excursions 9940
+Gap 6 frame 9 14 color 1 all retained 82949 with excursions 9940
+Gap 6 frame 11 11 color 0 all retained 80088 with excursions 9384
+Gap 6 frame 11 11 color 1 all retained 80088 with excursions 9384
+Gap 6 frame 7 18 color 0 all retained 77811 with excursions 11052
+Gap 6 frame 7 18 color 1 all retained 77811 with excursions 11052
+Translated segments 736412 including exterior excursions 83424 lost 0

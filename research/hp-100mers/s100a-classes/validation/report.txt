@@ -1,0 +1,12 @@
+Candidate SHA256 003275a2e1a6189a1840b19047e1a90a9cdbb6a554dca9b1a5afef1c77837bbc
+Full search timed out. Reduced interval 48 to 49 reproduced in 177.431 seconds. Review required.
+square sweep admissions 201980 112089 reduction percent 44.5
+narrow sweep admissions 230568 119540 reduction percent 48.15
+dense raw pairs 239561311 mean CPU seconds 88.231 74.2145 reduction percent 15.89
+benchmark raw pairs 35332053 mean CPU seconds 33.8645 33.164 reduction percent 2.07
+Group 38 19 9 with 1763851224 raw pairs, CPU seconds 365.832 296.271 reduction percent 19.01
+Final placement counts 2652 2589 common 2589
+Group repeat CPU seconds 348.877 289.944 two-run mean reduction percent 17.98
+Standalone disconnected cases, witness, square and first revised group sum to 631.694 CPU seconds
+Timed square phase plus the separate first revised group sum to 593.927 CPU seconds
+The partial audits leave 65 complete groups outstanding. No global exact Python interval.

@@ -1,0 +1,5 @@
+Placement SHA256 source d08dccf671c34b4d31f4ab66bd53f97a616f0975f682a0124266ffcfcd290d1e
+Common with multiplicities 2589
+removed occurrences 63 distinct 63 successful placements 0
+added occurrences 0 distinct 0 successful placements 0
+Both final multisets match their first-run hashes.

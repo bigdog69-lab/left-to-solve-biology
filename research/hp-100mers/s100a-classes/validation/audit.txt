@@ -1,0 +1,122 @@
+Upper population 45 through 54 groups 58 raw pairs 408048987
+Upper population 42 through 44 groups 32 raw pairs 2219029613
+Upper population 41 through 41 groups 12 raw pairs 1754288528
+Upper population 40 through 40 groups 10 raw pairs 2593275770
+Narrow groups covered 112 of 245
+Raw pair count 6974642898 of 145036294074
+Assembled, preliminary, late, placement 474129696 352762076 8251996 3828
+Upper populations 28 through 39 left by these runs. No global interval.
+Job 0 piece 0 lower halves 418092 raw pairs 442005362 Wall 208.236 CPU 192.302 maxrss KiB 817868
+Job 0 piece 1 lower halves 418092 raw pairs 437924068 Wall 202.353 CPU 188.263 maxrss KiB 812020
+Job 0 piece 2 lower halves 418091 raw pairs 439189800 Wall 208.246 CPU 191.963 maxrss KiB 815776
+Job 0 piece 3 lower halves 418091 raw pairs 444731994 Wall 207.956 CPU 192.97 maxrss KiB 816656
+Job 1 groups 1 raw pairs 1708435729 Wall 728.366 CPU 663.571 maxrss KiB 1116612
+Job 2 groups 10 raw pairs 1296426187 Wall 516.604 CPU 434.453 maxrss KiB 1124956
+Job 3 groups 4 raw pairs 1297172267 Wall 494.955 CPU 425.212 maxrss KiB 1106520
+Job 4 groups 3 raw pairs 1302138854 Wall 361.275 CPU 346.335 maxrss KiB 1057848
+Job 5 groups 3 raw pairs 1337476949 Wall 413.104 CPU 361.921 maxrss KiB 986024
+Upper H count 38 through 39 groups 22 pairs 8705501210
+Assembled, preliminary, late, placement 609052561 476716874 16131930 9016
+Aggregate CPU seconds 2996.99
+Combined full narrow groups 134 of 245
+Combined raw pairs 15680144108 of 145036294074
+Outstanding upper H populations 28 through 37, without credit for width-specific work.
+No global interval.
+Job 0 raw pairs 1102699153 Wall 439.601 CPU 329.723 maxrss KiB 952116
+Job 1 raw pairs 1105933300 Wall 547.046 CPU 347.566 maxrss KiB 931996
+Job 2 raw pairs 1038576412 Wall 579.54 CPU 315.613 maxrss KiB 898836
+Job 3 raw pairs 1041722293 Wall 396.578 CPU 307.132 maxrss KiB 901860
+Job 4 raw pairs 1218377607 Wall 484.011 CPU 312.346 maxrss KiB 956680
+Job 5 raw pairs 1137030206 Wall 318.965 CPU 269.473 maxrss KiB 873604
+Verified 37 16 6 pieces 1 pairs 0
+Verified 37 16 7 pieces 1 pairs 608
+Verified 37 17 7 pieces 1 pairs 5792907
+Verified 37 17 8 pieces 1 pairs 104220027
+Verified 37 18 8 pieces 1 pairs 986071966
+Verified 37 18 9 pieces 2 pairs 2080298705
+Verified 37 19 9 pieces 2 pairs 2208632453
+Verified 37 19 10 pieces 1 pairs 1114157580
+Verified 37 20 10 pieces 1 pairs 137090989
+Verified 37 20 11 pieces 1 pairs 8071697
+Verified 37 21 11 pieces 1 pairs 2039
+Verified 37 21 12 pieces 1 pairs 0
+Upper population 37 groups 12 pairs 6644338971
+Assembled, preliminary, packed survivors, placement 351680920 312015547 2306169 7730
+Aggregate CPU seconds 1881.853
+Combined full narrow groups 146 of 245
+Combined raw pairs 22324483079 of 145036294074
+Outstanding upper H populations 28 through 36, without credit for width-specific work.
+No global interval.
+Job 0 raw pairs 1477506908 Wall 569.442 CPU 411.359 maxrss KiB 960260
+Job 1 raw pairs 1483863568 Wall 547.589 CPU 415.069 maxrss KiB 963012
+Job 2 raw pairs 1430665237 Wall 453.16 CPU 388.377 maxrss KiB 959140
+Job 3 raw pairs 1441262242 Wall 463.221 CPU 396.777 maxrss KiB 961396
+Job 4 raw pairs 1399836347 Wall 266.868 CPU 225.762 maxrss KiB 1015684
+Job 5 raw pairs 1288587417 Wall 213.812 CPU 193.473 maxrss KiB 965448
+Verified 36 16 7 pieces 1 pairs 1447
+Verified 36 16 8 pieces 1 pairs 4015434
+Verified 36 17 8 pieces 1 pairs 202465417
+Verified 36 17 9 pieces 1 pairs 1025805274
+Verified 36 18 9 pieces 2 pairs 2871927479
+Verified 36 18 10 pieces 2 pairs 2961370476
+Verified 36 19 10 pieces 1 pairs 1197370930
+Verified 36 19 11 pieces 1 pairs 252967600
+Verified 36 20 11 pieces 1 pairs 5793785
+Verified 36 20 12 pieces 1 pairs 3877
+Upper population 36 groups 10 pairs 8521721719
+Assembled, preliminary, packed survivors, placement 435669027 390604040 4532767 10077
+Aggregate CPU seconds 2030.817
+Combined full narrow groups 156 of 245
+Combined raw pairs 30846204798 of 145036294074
+Outstanding upper H populations 28 through 35, without credit for width-specific work.
+No global interval.
+Job 0 raw pairs 1745485721 Wall 449.336 CPU 419.997 maxrss KiB 938032
+Job 1 raw pairs 1750218008 Wall 463.99 CPU 433.35 maxrss KiB 960932
+Job 2 raw pairs 1655000289 Wall 425.501 CPU 399.439 maxrss KiB 948416
+Job 3 raw pairs 1657861117 Wall 624.787 CPU 406.076 maxrss KiB 946396
+Job 4 raw pairs 1921231293 Wall 546.854 CPU 360.918 maxrss KiB 894292
+Job 5 raw pairs 1803721780 Wall 478.09 CPU 319.244 maxrss KiB 874372
+Verified 35 15 7 pieces 1 pairs 0
+Verified 35 15 8 pieces 1 pairs 2182
+Verified 35 16 8 pieces 1 pairs 8959032
+Verified 35 16 9 pieces 1 pairs 182240992
+Verified 35 17 9 pieces 1 pairs 1545790282
+Verified 35 17 10 pieces 2 pairs 3312861406
+Verified 35 18 10 pieces 2 pairs 3495703729
+Verified 35 18 11 pieces 1 pairs 1738990301
+Verified 35 19 11 pieces 1 pairs 236470187
+Verified 35 19 12 pieces 1 pairs 12494945
+Verified 35 20 12 pieces 1 pairs 5152
+Verified 35 20 13 pieces 1 pairs 0
+Upper population 35 groups 12 pairs 10533518208
+Assembled, preliminary, packed survivors, placement 425797967 383202248 5743557 10615
+Aggregate CPU seconds 2339.024
+Combined full narrow groups 168 of 245
+Combined raw pairs 41379723006 of 145036294074
+Outstanding upper H populations 28 through 34, without credit for width-specific work.
+No global interval.
+Job 0 raw pairs 2175453895 Wall 632.091 CPU 569.683 maxrss KiB 964944
+Job 1 raw pairs 2171753023 Wall 646.199 CPU 559.253 maxrss KiB 969760
+Job 2 raw pairs 2107002618 Wall 568.83 CPU 538.167 maxrss KiB 966268
+Job 3 raw pairs 2096889396 Wall 688.8 CPU 551.407 maxrss KiB 962208
+Job 4 raw pairs 2113069890 Wall 371.894 CPU 341.63 maxrss KiB 980716
+Job 5 raw pairs 1955779404 Wall 305.298 CPU 285.88 maxrss KiB 937432
+Verified 34 14 8 pieces 1 pairs 0
+Verified 34 15 8 pieces 1 pairs 2376
+Verified 34 15 9 pieces 1 pairs 7191801
+Verified 34 16 9 pieces 1 pairs 291299920
+Verified 34 16 10 pieces 1 pairs 1575894749
+Verified 34 17 10 pieces 2 pairs 4203892014
+Verified 34 17 11 pieces 2 pairs 4347206918
+Verified 34 18 11 pieces 1 pairs 1821769970
+Verified 34 18 12 pieces 1 pairs 362012579
+Verified 34 19 12 pieces 1 pairs 10672010
+Verified 34 19 13 pieces 1 pairs 5889
+Verified 34 20 13 pieces 1 pairs 0
+Upper population 34 groups 12 pairs 12619948226
+Assembled, preliminary, packed survivors, placement 560692499 508559965 6940112 13324
+Aggregate CPU seconds 2846.02
+Combined full narrow groups 180 of 245
+Combined raw pairs 53999671232 of 145036294074
+Outstanding upper H populations 28 through 33, without credit for width-specific work.
+No global interval.

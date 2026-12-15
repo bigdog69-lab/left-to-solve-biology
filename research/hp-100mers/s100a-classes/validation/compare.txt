@@ -1,0 +1,15 @@
+Previous SHA256 d08dccf671c34b4d31f4ab66bd53f97a616f0975f682a0124266ffcfcd290d1e
+Revised SHA256 003275a2e1a6189a1840b19047e1a90a9cdbb6a554dca9b1a5afef1c77837bbc
+positive 9 14 10388 10388
+positive 11 11 9480 9480
+positive 7 18 704 704
+square (18, 331122) 620c671a6823274828493317a4b6677b384719293ff95502f8ff0bda1b9c7490
+Previous packed survivors 472
+Revised packed survivors 411
+Direct placement rejected 82 new exclusions and 21 additional survivors
+Surviving final refinement 0 successful placements 0
+narrow (18, 450610) 8f01bde976ecd1cbc8b29516ef2b147a009063fed88ef26752999c030429045c
+Previous packed survivors 1700
+Revised packed survivors 1524
+Direct placement rejected 250 new exclusions and 74 additional survivors
+Surviving final refinement 0 successful placements 0
