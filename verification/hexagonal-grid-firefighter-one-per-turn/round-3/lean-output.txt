@@ -1,0 +1,51 @@
+'Bio.hexagonal_grid_firefighter_one_per_turn.Front.first_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bio.hexagonal_grid_firefighter_one_per_turn.Front.first_return' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bio.hexagonal_grid_firefighter_one_per_turn.Front.game_of_no_first_return' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bio.hexagonal_grid_firefighter_one_per_turn.FirstReturn.charge_nonneg' depends on axioms: [propext, Quot.sound]
+'Bio.hexagonal_grid_firefighter_one_per_turn.FirstReturn.parity_classification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bio.hexagonal_grid_firefighter_one_per_turn.FirstReturn.ReturnData.endpoint_burns' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bio.hexagonal_grid_firefighter_one_per_turn.FirstReturn.ReturnData.lag' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bio.hexagonal_grid_firefighter_one_per_turn.FirstReturn.ReturnData.choose_horizon' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bio.hexagonal_grid_firefighter_one_per_turn.FirstReturn.ReturnData.classify' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bio.hexagonal_grid_firefighter_one_per_turn.Front.Last.no_last_E' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bio.hexagonal_grid_firefighter_one_per_turn.Front.Last.no_odd_B_rise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bio.hexagonal_grid_firefighter_one_per_turn.Front.Growth.fresh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Honeycomb.Paths.route_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Honeycomb.Paths.route_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Honeycomb.Paths.route_heights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Honeycomb.Paths.rank_bound' depends on axioms: [propext, Quot.sound]
+'Honeycomb.Paths.Run.path_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Honeycomb.Paths.Run.guard_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Honeycomb.Paths.Run.endpoint_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Honeycomb.Paths.Run.path_injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Honeycomb.LayerCount.count_bSplits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Honeycomb.LayerCount.count_splits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Honeycomb.LayerCount.deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Honeycomb.LayerCount.Data.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Honeycomb.LayerCount.Data.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Honeycomb.LayerCount.Data.layer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Honeycomb.LayerCount.Data.geometric_layer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Honeycomb.LayerCount.Data.Match.paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Honeycomb.LayerCount.Data.useful_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
