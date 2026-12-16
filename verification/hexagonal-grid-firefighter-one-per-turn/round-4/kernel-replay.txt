@@ -1,0 +1,9 @@
+HoneycombProof.lean:8179:4: warning: Unused tactic linter: `unfold Frame.Idle at *` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+
+real	7m2.559s
+user	4m42.473s
+sys	2m10.090s
+replaying HoneycombProof
+'Bio.hexagonal_grid_firefighter_one_per_turn.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
