@@ -1,0 +1,3 @@
+Begin proofs 2026-12-16T05:29:59Z
+End proofs 2026-12-16T05:30:13Z elapsed 14s status 0
+{"verdict": "accepted", "reason": "kernel accepted; proves Statements/ross-macdonald-waning-immunity-global-stability.lean exactly; axioms within propext, Classical.choice, Quot.sound", "log": "BioSubmission_26.lean:1108:0: information: BIO_AUDIT_c518498112ded419a022dcc9f9fc170f\nBioSubmission_26.lean:1109:0: information: 'Bio.ross_macdonald_waning_immunity_global_stability.proof' depends on axioms: [propext, Classical.choice, Quot.sound]"}
