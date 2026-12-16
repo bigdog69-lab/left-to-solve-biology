@@ -1,0 +1,56 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'Bio.hexagonal_grid_firefighter_one_per_turn.Front.strict_growth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying FireGrowth
+'Bio.hexagonal_grid_firefighter_one_per_turn.Rate.fresh_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bio.hexagonal_grid_firefighter_one_per_turn.Rate.boundary_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bio.hexagonal_grid_firefighter_one_per_turn.Rate.exposure_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bio.hexagonal_grid_firefighter_one_per_turn.Rate.total_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bio.hexagonal_grid_firefighter_one_per_turn.Rate.wedge_total' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bio.hexagonal_grid_firefighter_one_per_turn.Rate.wedge_fresh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bio.hexagonal_grid_firefighter_one_per_turn.Rate.turn_optimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bio.hexagonal_grid_firefighter_one_per_turn.Rate.ball_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bio.hexagonal_grid_firefighter_one_per_turn.Rate.mem_saved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bio.hexagonal_grid_firefighter_one_per_turn.Rate.saved_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bio.hexagonal_grid_firefighter_one_per_turn.Rate.wedge_saved' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bio.hexagonal_grid_firefighter_one_per_turn.Rate.exact_saved' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bio.hexagonal_grid_firefighter_one_per_turn.Rate.exact_fraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bio.hexagonal_grid_firefighter_one_per_turn.Rate.universal_limsup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bio.hexagonal_grid_firefighter_one_per_turn.Rate.wedge_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bio.hexagonal_grid_firefighter_one_per_turn.Rate.optimal_rate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bio.hexagonal_grid_firefighter_one_per_turn.Rate.legal_optimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bio.hexagonal_grid_firefighter_one_per_turn.Rate.noncontainment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying OptimalSurvival
+FireGrowth passed 1 axiom checks
+OptimalSurvival passed 18 axiom checks
