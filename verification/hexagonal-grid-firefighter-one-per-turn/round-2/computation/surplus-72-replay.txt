@@ -1,0 +1,203 @@
+turn 1 states 2 groups 2 terminals 0
+turn 2 states 5 groups 5 terminals 0
+turn 3 states 12 groups 12 terminals 0
+turn 4 states 26 groups 26 terminals 0
+turn 5 states 54 groups 50 terminals 0
+turn 6 states 105 groups 87 terminals 0
+turn 7 states 188 groups 154 terminals 0
+turn 8 states 316 groups 250 terminals 0
+turn 9 states 513 groups 394 terminals 0
+turn 10 states 795 groups 594 terminals 0
+turn 11 states 1215 groups 883 terminals 0
+turn 12 states 1794 groups 1272 terminals 0
+turn 13 states 2595 groups 1812 terminals 0
+turn 14 states 3692 groups 2521 terminals 0
+turn 15 states 5151 groups 3463 terminals 0
+turn 16 states 7010 groups 4644 terminals 0
+turn 17 states 9379 groups 6169 terminals 0
+turn 18 states 12374 groups 8018 terminals 0
+turn 19 states 16208 groups 10401 terminals 0
+turn 20 states 21148 groups 13402 terminals 0
+turn 21 states 27216 groups 17104 terminals 0
+turn 22 states 34846 groups 21665 terminals 0
+turn 23 states 44118 groups 27070 terminals 0
+turn 24 states 55458 groups 33710 terminals 0
+turn 25 states 69343 groups 41792 terminals 1
+turn 26 states 85877 groups 51196 terminals 4
+turn 27 states 105128 groups 62236 terminals 8
+turn 28 states 127206 groups 75216 terminals 14
+turn 29 states 150598 groups 89426 terminals 21
+turn 30 states 175910 groups 105614 terminals 30
+turn 31 states 200797 groups 121864 terminals 40
+turn 32 states 227003 groups 140627 terminals 52
+turn 33 states 251998 groups 158300 terminals 65
+turn 34 states 279134 groups 179191 terminals 80
+turn 35 states 304027 groups 197455 terminals 96
+turn 36 states 332170 groups 219611 terminals 114
+turn 37 states 357595 groups 238773 terminals 134
+turn 38 states 386450 groups 261616 terminals 158
+turn 39 states 410678 groups 279399 terminals 187
+turn 40 states 438278 groups 301478 terminals 226
+turn 41 states 459841 groups 316787 terminals 273
+turn 42 states 484614 groups 337274 terminals 324
+turn 43 states 501770 groups 348952 terminals 383
+turn 44 states 521743 groups 366280 terminals 446
+turn 45 states 532923 groups 373478 terminals 518
+turn 46 states 546526 groups 386498 terminals 589
+turn 47 states 550508 groups 388051 terminals 664
+turn 48 states 556349 groups 395541 terminals 735
+turn 49 states 552145 groups 391023 terminals 812
+turn 50 states 549549 groups 392462 terminals 886
+turn 51 states 536856 groups 381718 terminals 962
+turn 52 states 526085 groups 377087 terminals 1026
+turn 53 states 505980 groups 360758 terminals 1085
+turn 54 states 487635 groups 350200 terminals 1141
+turn 55 states 460973 groups 328879 terminals 1180
+turn 56 states 436266 groups 313327 terminals 1200
+turn 57 states 404081 groups 288032 terminals 1164
+turn 58 states 373665 groups 268036 terminals 1107
+turn 59 states 337285 groups 239862 terminals 981
+turn 60 states 303350 groups 216832 terminals 853
+turn 61 states 264925 groups 187717 terminals 642
+turn 62 states 230104 groups 163791 terminals 446
+turn 63 states 192111 groups 135548 terminals 272
+turn 64 states 158624 groups 112138 terminals 118
+turn 65 states 123977 groups 86583 terminals 61
+turn 66 states 94761 groups 66187 terminals 0
+turn 67 states 66186 groups 45619 terminals 0
+turn 68 states 42672 groups 29506 terminals 0
+turn 69 states 22180 groups 15166 terminals 0
+turn 70 states 8033 groups 5537 terminals 0
+turn 71 states 0 groups 0 terminals 0
+back 71 groups 0 transitions 0 vectors 0
+back 70 groups 0 transitions 0 vectors 0
+back 69 groups 0 transitions 0 vectors 0
+back 68 groups 0 transitions 0 vectors 0
+back 67 groups 0 transitions 0 vectors 0
+back 66 groups 0 transitions 0 vectors 0
+back 65 groups 61 transitions 61 vectors 61
+back 64 groups 119 transitions 199 vectors 139
+back 63 groups 313 transitions 410 vectors 391
+back 62 groups 503 transitions 943 vectors 693
+back 61 groups 762 transitions 1401 vectors 1239
+back 60 groups 1000 transitions 2229 vectors 1827
+back 59 groups 1203 transitions 2722 vectors 2628
+back 58 groups 1385 transitions 3441 vectors 3393
+back 57 groups 1539 transitions 3745 vectors 4382
+back 56 groups 1641 transitions 4192 vectors 5242
+back 55 groups 1719 transitions 4250 vectors 6170
+back 54 groups 1762 transitions 4434 vectors 7066
+back 53 groups 1778 transitions 4339 vectors 7797
+back 52 groups 1780 transitions 4362 vectors 8675
+back 51 groups 1780 transitions 4217 vectors 9124
+back 50 groups 1750 transitions 4171 vectors 10045
+back 49 groups 1736 transitions 3978 vectors 10338
+back 48 groups 1693 transitions 3860 vectors 11276
+back 47 groups 1640 transitions 3649 vectors 11360
+back 46 groups 1589 transitions 3493 vectors 12178
+back 45 groups 1530 transitions 3285 vectors 12008
+back 44 groups 1467 transitions 3092 vectors 12552
+back 43 groups 1395 transitions 2871 vectors 12116
+back 42 groups 1320 transitions 2653 vectors 12237
+back 41 groups 1232 transitions 2431 vectors 11555
+back 40 groups 1145 transitions 2213 vectors 11153
+back 39 groups 1051 transitions 2007 vectors 10275
+back 38 groups 982 transitions 1828 vectors 9623
+back 37 groups 912 transitions 1700 vectors 8865
+back 36 groups 853 transitions 1573 vectors 8120
+back 35 groups 788 transitions 1460 vectors 7405
+back 34 groups 731 transitions 1340 vectors 6605
+back 33 groups 665 transitions 1222 vectors 5853
+back 32 groups 610 transitions 1106 vectors 5100
+back 31 groups 550 transitions 991 vectors 4371
+back 30 groups 497 transitions 885 vectors 3679
+back 29 groups 440 transitions 779 vectors 3024
+back 28 groups 389 transitions 681 vectors 2466
+back 27 groups 338 transitions 584 vectors 1977
+back 26 groups 293 transitions 498 vectors 1558
+back 25 groups 251 transitions 421 vectors 1240
+back 24 groups 217 transitions 355 vectors 953
+back 23 groups 184 transitions 299 vectors 735
+back 22 groups 156 transitions 249 vectors 564
+back 21 groups 130 transitions 207 vectors 432
+back 20 groups 110 transitions 171 vectors 327
+back 19 groups 90 transitions 143 vectors 267
+back 18 groups 73 transitions 114 vectors 214
+back 17 groups 57 transitions 89 vectors 173
+back 16 groups 47 transitions 72 vectors 141
+back 15 groups 37 transitions 57 vectors 111
+back 14 groups 26 transitions 41 vectors 80
+back 13 groups 17 transitions 29 vectors 55
+back 12 groups 13 transitions 20 vectors 31
+back 11 groups 9 transitions 15 vectors 22
+back 10 groups 6 transitions 10 vectors 12
+back 9 groups 4 transitions 7 vectors 8
+back 8 groups 4 transitions 5 vectors 6
+back 7 groups 4 transitions 5 vectors 5
+back 6 groups 4 transitions 6 vectors 6
+back 5 groups 3 transitions 5 vectors 5
+back 4 groups 2 transitions 3 vectors 3
+back 3 groups 1 transitions 2 vectors 2
+back 2 groups 1 transitions 2 vectors 2
+back 1 groups 1 transitions 3 vectors 3
+nodes 220894
+exact 1 prefixes 1 tested 3
+exact 2 prefixes 3 tested 6
+exact 3 prefixes 6 tested 12
+exact 4 prefixes 12 tested 18
+exact 5 prefixes 18 tested 30
+exact 6 prefixes 30 tested 42
+exact 7 prefixes 42 tested 48
+exact 8 prefixes 48 tested 54
+exact 9 prefixes 54 tested 90
+exact 10 prefixes 72 tested 108
+exact 11 prefixes 90 tested 186
+exact 12 prefixes 132 tested 276
+exact 13 prefixes 192 tested 420
+exact 14 prefixes 312 tested 534
+exact 15 prefixes 414 tested 786
+exact 16 prefixes 564 tested 1170
+exact 17 prefixes 792 tested 1716
+exact 18 prefixes 1074 tested 2172
+exact 19 prefixes 1368 tested 2958
+exact 20 prefixes 1656 tested 3786
+exact 21 prefixes 1998 tested 5214
+exact 22 prefixes 2472 tested 5298
+exact 23 prefixes 2616 tested 5592
+exact 24 prefixes 2754 tested 7146
+exact 25 prefixes 3414 tested 10704
+exact 26 prefixes 4092 tested 11850
+exact 27 prefixes 3786 tested 10992
+exact 28 prefixes 3348 tested 11160
+exact 29 prefixes 3936 tested 15978
+exact 30 prefixes 5040 tested 18402
+exact 31 prefixes 4302 tested 15942
+exact 32 prefixes 3954 tested 15102
+exact 33 prefixes 4656 tested 19764
+exact 34 prefixes 6162 tested 21006
+exact 35 prefixes 5664 tested 19098
+exact 36 prefixes 5166 tested 16398
+exact 37 prefixes 6306 tested 23316
+exact 38 prefixes 8658 tested 23610
+exact 39 prefixes 7566 tested 21276
+exact 40 prefixes 7092 tested 18870
+exact 41 prefixes 8862 tested 31344
+exact 42 prefixes 12078 tested 32916
+exact 43 prefixes 10296 tested 30330
+exact 44 prefixes 9258 tested 25500
+exact 45 prefixes 10938 tested 43512
+exact 46 prefixes 13488 tested 41928
+exact 47 prefixes 10416 tested 36720
+exact 48 prefixes 8862 tested 28770
+exact 49 prefixes 9288 tested 44508
+exact 50 prefixes 8994 tested 32358
+exact 51 prefixes 6222 tested 28086
+exact 52 prefixes 4254 tested 16704
+exact 53 prefixes 3612 tested 24300
+exact 54 prefixes 2238 tested 10806
+exact 55 prefixes 1236 tested 9510
+exact 56 prefixes 540 tested 2796
+exact 57 prefixes 330 tested 3210
+exact 58 prefixes 84 tested 444
+exact 59 prefixes 36 tested 396
+verified surplus 72

@@ -1,0 +1,110 @@
+turn 1 states 2 groups 2 terminals 0
+turn 2 states 5 groups 5 terminals 0
+turn 3 states 12 groups 12 terminals 0
+turn 4 states 26 groups 26 terminals 0
+turn 5 states 50 groups 50 terminals 0
+turn 6 states 95 groups 87 terminals 0
+turn 7 states 175 groups 154 terminals 0
+turn 8 states 301 groups 250 terminals 0
+turn 9 states 488 groups 394 terminals 0
+turn 10 states 759 groups 594 terminals 0
+turn 11 states 1169 groups 883 terminals 0
+turn 12 states 1739 groups 1272 terminals 0
+turn 13 states 2507 groups 1812 terminals 0
+turn 14 states 3568 groups 2520 terminals 0
+turn 15 states 4983 groups 3450 terminals 0
+turn 16 states 6738 groups 4584 terminals 0
+turn 17 states 8678 groups 5888 terminals 0
+turn 18 states 10777 groups 7354 terminals 0
+turn 19 states 12789 groups 8788 terminals 0
+turn 20 states 15065 groups 10517 terminals 0
+turn 21 states 16950 groups 11935 terminals 0
+turn 22 states 19264 groups 13713 terminals 0
+turn 23 states 20982 groups 14871 terminals 0
+turn 24 states 22933 groups 16487 terminals 0
+turn 25 states 24026 groups 17281 terminals 1
+turn 26 states 25348 groups 18436 terminals 4
+turn 27 states 25601 groups 18524 terminals 8
+turn 28 states 25994 groups 19017 terminals 14
+turn 29 states 25198 groups 18311 terminals 21
+turn 30 states 24497 groups 17969 terminals 30
+turn 31 states 22701 groups 16510 terminals 36
+turn 32 states 21049 groups 15438 terminals 38
+turn 33 states 18474 groups 13421 terminals 35
+turn 34 states 16092 groups 11780 terminals 28
+turn 35 states 13031 groups 9435 terminals 16
+turn 36 states 10452 groups 7578 terminals 0
+turn 37 states 7513 groups 5361 terminals 0
+turn 38 states 5063 groups 3620 terminals 0
+turn 39 states 2669 groups 1878 terminals 0
+turn 40 states 1013 groups 717 terminals 0
+turn 41 states 0 groups 0 terminals 0
+back 41 groups 0 transitions 0 vectors 0
+back 40 groups 0 transitions 0 vectors 0
+back 39 groups 0 transitions 0 vectors 0
+back 38 groups 0 transitions 0 vectors 0
+back 37 groups 0 transitions 0 vectors 0
+back 36 groups 0 transitions 0 vectors 0
+back 35 groups 16 transitions 16 vectors 16
+back 34 groups 29 transitions 49 vectors 34
+back 33 groups 46 transitions 68 vectors 64
+back 32 groups 51 transitions 106 vectors 84
+back 31 groups 56 transitions 105 vectors 106
+back 30 groups 54 transitions 116 vectors 120
+back 29 groups 49 transitions 97 vectors 118
+back 28 groups 50 transitions 92 vectors 126
+back 27 groups 50 transitions 78 vectors 123
+back 26 groups 48 transitions 72 vectors 117
+back 25 groups 46 transitions 60 vectors 107
+back 24 groups 43 transitions 54 vectors 90
+back 23 groups 36 transitions 48 vectors 85
+back 22 groups 34 transitions 43 vectors 69
+back 21 groups 31 transitions 41 vectors 65
+back 20 groups 30 transitions 39 vectors 60
+back 19 groups 26 transitions 36 vectors 57
+back 18 groups 23 transitions 30 vectors 47
+back 17 groups 19 transitions 25 vectors 41
+back 16 groups 16 transitions 21 vectors 33
+back 15 groups 12 transitions 16 vectors 25
+back 14 groups 10 transitions 12 vectors 17
+back 13 groups 8 transitions 10 vectors 13
+back 12 groups 7 transitions 8 vectors 9
+back 11 groups 5 transitions 7 vectors 7
+back 10 groups 4 transitions 5 vectors 6
+back 9 groups 3 transitions 4 vectors 5
+back 8 groups 2 transitions 3 vectors 3
+back 7 groups 1 transitions 2 vectors 2
+back 6 groups 1 transitions 1 vectors 1
+back 5 groups 1 transitions 1 vectors 1
+back 4 groups 1 transitions 1 vectors 1
+back 3 groups 1 transitions 1 vectors 1
+back 2 groups 1 transitions 2 vectors 2
+back 1 groups 1 transitions 3 vectors 3
+nodes 748
+exact 1 prefixes 1 tested 3
+exact 2 prefixes 3 tested 6
+exact 3 prefixes 6 tested 6
+exact 4 prefixes 6 tested 6
+exact 5 prefixes 6 tested 6
+exact 6 prefixes 6 tested 6
+exact 7 prefixes 6 tested 12
+exact 8 prefixes 12 tested 18
+exact 9 prefixes 18 tested 24
+exact 10 prefixes 24 tested 30
+exact 11 prefixes 30 tested 48
+exact 12 prefixes 42 tested 72
+exact 13 prefixes 54 tested 102
+exact 14 prefixes 60 tested 96
+exact 15 prefixes 60 tested 102
+exact 16 prefixes 60 tested 138
+exact 17 prefixes 78 tested 192
+exact 18 prefixes 72 tested 96
+exact 19 prefixes 54 tested 90
+exact 20 prefixes 42 tested 72
+exact 21 prefixes 36 tested 102
+exact 22 prefixes 36 tested 66
+exact 23 prefixes 18 tested 36
+exact 24 prefixes 6 tested 18
+exact 25 prefixes 6 tested 24
+exact 26 prefixes 6 tested 12
+verified surplus 42
